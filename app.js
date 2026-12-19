@@ -73,7 +73,7 @@ function storyCantons(c) {
 }
 function placesFor() {
   const m = {};
-  D.stories.filter(c => inP(c.first)).forEach(c => (c.places || []).forEach(p => {
+  D.stories.filter(c => inP(c.first) && MFILT(c)).forEach(c => (c.places || []).forEach(p => {
     const ix = PL(p); if (!ix) return;
     m[p] = m[p] || {name: p, lat: ix[0], lon: ix[1], canton: ix[2], count: 0, incidents: 0, new: false};
     m[p].count++; if (c.category === 'incident') m[p].incidents++;
@@ -81,16 +81,17 @@ function placesFor() {
   }));
   return Object.values(m).sort((a, b) => b.count - a.count);
 }
+const MFILT = c => METRIC === 'inc' ? c.category === 'incident' : METRIC === 'ai' ? c.ai : true;
 function cantonCounts() {
   const counts = {};
-  D.stories.filter(c => inP(c.first)).forEach(c => storyCantons(c).forEach(k => {
+  D.stories.filter(c => inP(c.first) && MFILT(c)).forEach(c => storyCantons(c).forEach(k => {
     counts[k] = counts[k] || {stories: 0, incidents: 0, places: new Set()};
     counts[k].stories++; if (c.category === 'incident') counts[k].incidents++;
     (c.places || []).forEach(p => { if ((PL(p) || [])[2] === k) counts[k].places.add(p); });
   }));
   return counts;
 }
-function pickCanton(k) { CANTON = k; KIND = 'all'; LIM = 12; renderFeed(); $('#incidents').scrollIntoView({behavior: 'smooth'}); }
+function pickCanton(k) { CANTON = k; KIND = METRIC === 'inc' ? 'incident' : METRIC === 'ai' ? 'ai' : 'all'; LIM = 12; renderFeed(); $('#incidents').scrollIntoView({behavior: 'smooth'}); }
 function cantonMap(counts, places) {
   const el = $('#cmap');
   if (!CMAP) { el.innerHTML = '<div class="empty">Map loading…</div>'; return; }
@@ -130,9 +131,10 @@ function renderCantons() {
     return;
   }
   const rows = Object.entries(counts).sort((a, b) => b[1].stories - a[1].stories);
-  $('#ctable').innerHTML = `<thead><tr><th>#</th><th>Canton</th><th class="num">Stories · ${PERIOD}d</th><th class="num">Incidents</th><th>Locations named</th></tr></thead><tbody>${
+  const what = METRIC === 'inc' ? 'Attacks' : METRIC === 'ai' ? 'AI stories' : 'Stories';
+  $('#ctable').innerHTML = `<thead><tr><th>#</th><th>Canton</th><th class="num">${what} · ${PERIOD}d</th><th class="num">Incidents</th><th>Locations named</th></tr></thead><tbody>${
     rows.length ? rows.map(([k, v], i) => `<tr class="crow" data-c="${k}" style="cursor:pointer"><td class="num">${i + 1}</td><td>${esc(CANTONS[k] || k)} <span class="off">${k}</span></td><td class="num">${v.stories}</td><td class="num">${v.incidents || '–'}</td><td class="desc">${esc([...v.places].join(', ') || '–')}</td></tr>`).join('')
-    : `<tr><td colspan="5"><div class="empty">No canton named in the last ${PERIOD} days.</div></td></tr>`}</tbody>`;
+    : `<tr><td colspan="5"><div class="empty">No canton named in the last ${PERIOD} days${METRIC === 'ai' ? ' for AI-driven attacks: try 30 or 90 days' : ''}.</div></td></tr>`}</tbody>`;
   $$('#ctable .crow').forEach(r => r.onclick = () => pickCanton(r.dataset.c));
 }
 
@@ -166,6 +168,18 @@ function renderFeed() {
   if (CMAP) renderCantons();
   const days = (D.per_day || []).slice(-30);
   barChart($('#chart-days'), days.map(d => dshort(d.date)), [days.map(d => d.incident || 0), days.map(d => d.other || 0)], [CV('--red'), CV('--violet2')], {h: 200});
+}
+
+/* ---------- attaques maintenant ---------- */
+function renderAttacks() {
+  const row = (title, href, ext, date, sub) => `<div class="row"><div><a href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(title)}</a><small>${esc(sub)}</small></div><span class="when">${date ? ago(date) : ''}</span></div>`;
+  const inc = D.stories.filter(c => c.category === 'incident' && inP(c.first, 14)).sort((a, b) => (b.last || '').localeCompare(a.last || '')).slice(0, 6);
+  $('#att-ew').innerHTML = inc.length ? inc.map(c => row(c.title, c.link, true, c.last, [(c.places || []).join(', '), `${(c.sources || []).length} source${(c.sources || []).length > 1 ? 's' : ''}`].filter(Boolean).join(' · '))).join('')
+    : '<div class="empty">No Swiss cyberattack reported in the last 14 days.</div>';
+  const ew = D.stories.filter(c => c.ai && inP(c.first, 14)).map(c => ({t: c.title, h: c.link, d: c.last, s: (c.sources || []).map(SRC).slice(0, 2).join(', ')}));
+  const ai = ((A && A.attacks && A.attacks.ch) || []).map(x => ({t: x.title, h: x.link, d: x.date || x.published, s: 'AI Threat Watch'}));
+  const seen = new Set(), all = [...ai, ...ew].filter(x => { const k = x.t.toLowerCase().slice(0, 60); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 6);
+  $('#att-ai').innerHTML = all.length ? all.map(x => row(x.t, x.h, true, x.d, x.s)).join('') : '<div class="empty">No AI-driven attack reported in Switzerland in the last 14 days.</div>';
 }
 
 /* ---------- IA ---------- */
@@ -260,7 +274,7 @@ function openFromUrl() {
 }
 function renderAll() {
   const safe = f => { try { f(); } catch (e) { console.error(f.name, e); } };
-  [renderHead, renderCantons, renderFeed, renderAI, renderRansomware, renderPhishing, renderExposure, renderVulns, renderWeb, openFromUrl].forEach(safe);
+  [renderHead, renderAttacks, renderCantons, renderFeed, renderAI, renderRansomware, renderPhishing, renderExposure, renderVulns, renderWeb, openFromUrl].forEach(safe);
 }
 $$('#period button').forEach(b => b.onclick = () => { PERIOD = +b.dataset.v; $$('#period button').forEach(x => x.classList.toggle('on', x === b)); renderCantons(); });
 $$('#metric button').forEach(b => b.onclick = () => { METRIC = b.dataset.v; $$('#metric button').forEach(x => x.classList.toggle('on', x === b)); renderCantons(); });
@@ -271,3 +285,16 @@ Promise.all([
   fetch(AI + '/summary.json', {cache: 'no-cache'}).then(r => r.json()).catch(() => null),
 ]).then(([d, a]) => { D = d; A = a; renderAll(); })
   .catch(() => { $('#kpis').innerHTML = '<div class="empty">Data temporarily unavailable, retrying at the next hourly update.</div>'; });
+
+/* ---------- newsletter ---------- */
+(function () {
+  const f = $('#nlf'); if (!f) return;
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const em = f.email.value.trim(), ws = $$('input[name=w]:checked', f).map(x => x.value);
+    if (!em || !ws.length) { alert('Choose at least one newsletter.'); return; }
+    ws.forEach(u => { const d = new FormData(); d.append('email', em); d.append('tag', 'swissthreatwatch'); d.append('embed', '1');
+      fetch('https://buttondown.com/api/emails/embed-subscribe/' + u, {method: 'POST', body: d, mode: 'no-cors'}).catch(() => {}); });
+    f.hidden = true; $('#nlok').hidden = false;
+  });
+})();
