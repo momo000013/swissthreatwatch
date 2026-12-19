@@ -272,7 +272,7 @@ function renderTicker() {
   const items = [];
   D.stories.filter(c => c.category === 'incident').slice().sort((a, b) => (b.last || '').localeCompare(a.last || '')).slice(0, 8)
     .forEach(c => items.push({k: 'incident', l: 'INCIDENT', t: c.title, u: c.link, d: c.last}));
-  D.stories.filter(c => c.official && c.category !== 'incident').slice().sort((a, b) => (b.last || '').localeCompare(a.last || '')).slice(0, 4)
+  D.stories.filter(c => (c.sources || []).some(s => s === 'ncsc' || s === 'admin' || String(s).startsWith('gnews-police')) && c.category !== 'incident').slice().sort((a, b) => (b.last || '').localeCompare(a.last || '')).slice(0, 4)
     .forEach(c => items.push({k: 'advisory', l: 'AUTHORITY', t: c.title, u: c.link, d: c.last}));
   ((D.kev || {}).latest || []).slice(0, 4).forEach(r => items.push({k: 'kev', l: 'EXPLOITED', t: `${r.cve} · ${r.vendor} ${r.product}`, u: `${EW}/?cve=${encodeURIComponent(r.cve)}`, d: (r.added || '') + 'T12:00:00Z'}));
   const rw = D.ransomware || {};
@@ -331,6 +331,38 @@ document.addEventListener('fullscreenchange', () => { if (!document.fullscreenEl
 /* ---------- retour en haut ---------- */
 (() => { const b = $('#totop'); if (!b) return; const upd = () => b.classList.toggle('show', scrollY > 900); addEventListener('scroll', upd, {passive: true}); upd(); b.onclick = () => scrollTo({top: 0, behavior: 'smooth'}); })();
 
+
+/* ---------- maintenant (panneau du haut) ---------- */
+function renderNow() {
+  const by = (f) => D.stories.filter(f).sort((a, b) => (b.last || '').localeCompare(a.last || ''))[0];
+  const AUTHS = s => s === 'ncsc' || s === 'admin' || String(s).startsWith('gnews-police');
+  const inc = by(c => c.category === 'incident'), off = by(c => (c.sources || []).some(AUTHS) && c.category !== 'incident'), ai = by(c => c.ai);
+  const day = D.stories.filter(c => c.category === 'incident' && Date.now() - new Date(c.first) < 864e5).length;
+  const rw = D.ransomware || {}, wk = (rw.weeks || []).slice(-1)[0], ph = ((D.phishing || {}).items || [])[0];
+  const rows = [
+    `<a class="row" href="#incidents"><span class="l">Swiss incidents reported in the last 24 h</span><b class="big2">${day}</b></a>`,
+    inc ? `<a class="row" href="${esc(inc.link)}" target="_blank" rel="noopener"><span class="l">Latest Swiss incident · ${ago(inc.last)}</span><b>${esc(inc.title)}</b></a>` : '',
+    off ? `<a class="row" href="${esc(off.link)}" target="_blank" rel="noopener"><span class="l">Latest official warning · ${ago(off.last)}</span><b>${esc(off.title)}</b></a>` : '',
+    wk ? `<a class="row" href="#ransomware"><span class="l">Ransomware claims this week</span><b>${wk.count} Swiss organisation${wk.count === 1 ? '' : 's'}${rw.top30 ? ` <span class="off" style="font-weight:400">· most active: ${esc(rw.top30.group)}</span>` : ''}</b></a>` : '',
+    ph ? `<a class="row" href="#phishing"><span class="l">Latest phishing domain · imitates ${esc(ph.brand)}</span><b><code>${esc(ph.domain)}</code></b></a>` : '',
+    ai ? `<a class="row" href="#ai"><span class="l">Latest AI-related story · ${ago(ai.last)}</span><b>${esc(ai.title)}</b></a>` : '',
+  ].join('');
+  $('#now').innerHTML = `<h3><span class="livedot"></span> Right now in Switzerland</h3>${rows}`;
+}
+
+/* ---------- infostealers ---------- */
+const STL = /stealer|lumma|vidar|redline|raccoon|rhadamanthys|risepro|\bamos\b|banshee|agent ?tesla|snake ?keylogger|formbook|infostealer|info-stealer|identifiants volés|zugangsdaten|passwörter gestohlen|credenziali rubate/i;
+function renderStealers() {
+  const T = D.threatfox || {}, B = D.abusech || {}, c2 = T.stealers || [], smp = B.bazaar_stealers || [];
+  if (!c2.length && !smp.length) { $('#infostealers').hidden = true; $('#nav a[href="#infostealers"]').hidden = true; return; }
+  const news = D.stories.filter(c => STL.test(c.title)).sort((a, b) => (b.last || '').localeCompare(a.last || '')).slice(0, 6);
+  $('#is-kpis').innerHTML = kpi('Stealer servers on .ch sites · 7 d', fmt(T.stealers_ch), 'hacked Swiss websites, not named', 'var(--red)') + kpi('Stealer command servers · 7 d', fmt(T.stealers7), 'worldwide', 'var(--amber)') +
+    kpi('New stealer samples · 7 d', fmt(B.bazaar_stealers7), 'worldwide', 'var(--amber)') + kpi('Most active family', esc((c2[0] || smp[0] || ['–'])[0]), '', 'var(--violet)');
+  $('#is-c2').innerHTML = hbars(c2.slice(0, 8)); $('#is-smp').innerHTML = hbars(smp.slice(0, 8));
+  $('#is-news').innerHTML = news.length ? news.map(c => `<div class="row"><div><a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.title)}</a><small>${esc((c.sources || []).map(SRC).slice(0, 2).join(', '))}</small></div><span class="when">${ago(c.last)}</span></div>`).join('')
+    : '<div class="empty">No Swiss infostealer story in the last 90 days.</div>';
+}
+
 /* ---------- démarrage ---------- */
 function openFromUrl() {
   const q = new URLSearchParams(location.search), id = q.get('story');
@@ -343,7 +375,7 @@ function openFromUrl() {
 }
 function renderAll() {
   const safe = f => { try { f(); } catch (e) { console.error(f.name, e); } };
-  [renderHead, renderTicker, renderAttacks, renderCantons, renderFeed, renderAI, renderRansomware, renderPhishing, renderExposure, renderVulns, renderWeb, openFromUrl].forEach(safe);
+  [renderHead, renderNow, renderTicker, renderAttacks, renderStealers, renderCantons, renderFeed, renderAI, renderRansomware, renderPhishing, renderExposure, renderVulns, renderWeb, openFromUrl].forEach(safe);
 }
 $$('#period button').forEach(b => b.onclick = () => { PERIOD = +b.dataset.v; $$('#period button').forEach(x => x.classList.toggle('on', x === b)); renderCantons(); });
 $$('#metric button').forEach(b => b.onclick = () => { METRIC = b.dataset.v; $$('#metric button').forEach(x => x.classList.toggle('on', x === b)); renderCantons(); });
