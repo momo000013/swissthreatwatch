@@ -276,6 +276,8 @@ function renderTicker() {
     .forEach(c => items.push({k: 'advisory', l: 'AUTHORITY', t: c.title, u: c.link, d: c.last}));
   const rw = D.ransomware || {};
   if (rw.ok && rw.top30) items.push({k: 'rw', l: 'RANSOMWARE', t: `${rw.count30} Swiss claims in 30 days · most active: ${rw.top30.group}`, u: '#ransomware', d: D.generated});
+  ((D.kev || {}).latest || []).slice(0, 4).forEach(r => items.push({k: 'kev', l: 'EXPLOITED', t: `${r.cve} · ${r.vendor} ${r.product}`, u: `${EW}/?cve=${encodeURIComponent(r.cve)}`, d: (r.added || '') + 'T12:00:00Z'}));
+  ((A && A.attacks && A.attacks.ch) || []).slice(0, 3).forEach(x => items.push({k: 'alert', l: 'AI ATTACK', t: x.title, u: x.link, d: x.date || x.published || D.generated}));
   D.stories.filter(c => c.ai).slice().sort((a, b) => (b.last || '').localeCompare(a.last || '')).slice(0, 2)
     .forEach(c => items.push({k: 'alert', l: 'AI', t: c.title, u: c.link, d: c.last}));
   ((D.phishing || {}).items || []).slice(0, 3).forEach(i => items.push({k: 'alert', l: 'PHISHING', t: `${i.domain} imitates ${i.brand}`, u: '#phishing', d: i.first || D.generated}));
