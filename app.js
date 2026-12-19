@@ -244,9 +244,13 @@ function renderExposure() {
 function renderVulns() {
   const ep = r => r.epss && r.epss.epss != null ? (r.epss.epss * 100).toFixed(1) + ' %' : '–';
   const row = (r, what) => `<div class="row"><div><a href="${EW}/?cve=${encodeURIComponent(r.cve)}" target="_blank" rel="noopener"><b>${esc(r.cve)}</b></a>${r.ransomware ? ' <span class="tag zd">ransomware</span>' : ''}<small>${esc(what)}</small></div><span><span class="badge-c ${sevC(r.cvss || 0)}">${r.cvss ?? '–'}</span> <small class="off">EPSS ${ep(r)}</small></span></div>`;
-  const kev = ((D.kev || {}).latest || []).slice(0, 8), cr = ((D.critical || {}).items || []).slice(0, 8);
+  const kev = ((D.kev || {}).latest || []).slice(0, 8);
   $('#kev').innerHTML = kev.length ? kev.map(r => row(r, [r.vendor, r.product].filter(Boolean).join(' ') + (r.added ? ' · exploited since ' + r.added : ''))).join('') : '<div class="empty">No data</div>';
-  $('#crit').innerHTML = cr.length ? cr.map(r => row(r, (r.watch || '') + (r.published ? ' · published ' + r.published : ''))).join('') : '<div class="empty">No data</div>';
+  const AUTH = s => s === 'ncsc' || s === 'admin' || s.startsWith('gnews-police');
+  const CYB = /cyber|hack|phish|ransom|malware|fraud|betrug|escroq|truffa|piratage|attaque|angriff|attacco|sécurité|sicherheit|sicurezza|vulnerab|faille|lücke|ncsc|bacs|daten|données|dati|password|mot de passe|deepfake|\bia\b|\bki\b|\bai\b/i;
+  const w = D.stories.filter(c => (c.sources || []).some(AUTH) && CYB.test(c.title)).sort((a, b) => (b.last || '').localeCompare(a.last || '')).slice(0, 8);
+  $('#warn').innerHTML = w.length ? w.map(c => `<div class="row"><div><a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.title)}</a><small>${esc((c.sources || []).map(SRC).slice(0, 2).join(', '))}</small></div><span class="when">${ago(c.last)}</span></div>`).join('')
+    : '<div class="empty">No warning from Swiss authorities in the last 90 days.</div>';
 }
 
 /* ---------- web et malware ---------- */
