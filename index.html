@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swiss Threat Watch · Cyber threats in Switzerland</title>
+<meta name="description" content="Free cyber threat intelligence for Switzerland, updated every hour: cyberattacks and incidents by canton, ransomware claims against Swiss organisations, AI-driven attacks, phishing targeting Swiss brands, Internet exposure and vulnerabilities to patch.">
+<link rel="canonical" href="https://swissthreatwatch.ch/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Swiss Threat Watch">
+<meta property="og:title" content="Swiss Threat Watch · Cyber threats in Switzerland">
+<meta property="og:description" content="Cyberattacks by canton, ransomware, AI-driven attacks, phishing and exposure in Switzerland. Updated every hour.">
+<meta property="og:url" content="https://swissthreatwatch.ch/">
+<meta property="og:image" content="https://swissthreatwatch.ch/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0d12">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230d1117%27/%3E%3Crect x=%279%27 y=%275%27 width=%2714%27 height=%2722%27 rx=%272%27 fill=%27%232dd4bf%27 transform=%27rotate(0)%27/%3E%3Crect x=%275%27 y=%279%27 width=%2722%27 height=%2714%27 rx=%272%27 fill=%27%232dd4bf%27/%3E%3Crect x=%2713.5%27 y=%278%27 width=%275%27 height=%2716%27 fill=%27%230d1117%27/%3E%3Crect x=%278%27 y=%2713.5%27 width=%2716%27 height=%275%27 fill=%27%230d1117%27/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Swiss Threat Watch","url":"https://swissthreatwatch.ch/","description":"Cyber threat intelligence for Switzerland, updated every hour: incidents by canton, ransomware, AI-driven attacks, phishing, exposure and vulnerabilities.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"The Threat Watch","url":"https://thethreatwatch.com/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="swiss.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="https://swissthreatwatch.ch/" style="text-decoration:none">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M13 8h6v5h5v6h-5v5h-6v-5H8v-6h5z" fill="currentColor"/></svg>
+    <div><strong>Swiss Threat Watch</strong><span>Cyber threats in Switzerland</span></div>
+  </a>
+  <nav id="nav">
+    <a href="#overview">Overview</a>
+    <a href="#cantons">Cantons</a>
+    <a href="#incidents">Incidents</a>
+    <a href="#ai">AI attacks</a>
+    <a href="#ransomware">Ransomware</a>
+    <a href="#phishing">Phishing</a>
+    <a href="#exposure">Exposure</a>
+    <a href="#vulnerabilities">Vulnerabilities</a>
+    <a href="#web">Web attacks &amp; malware</a>
+  </nav>
+  <div class="pulse" id="pulse"><i></i><span>…</span></div>
+</header>
+<main>
+  <section class="hero" id="overview">
+    <p class="eyebrow">Threat intelligence for Switzerland · updated every hour</p>
+    <h1>What is attacking <em>Switzerland</em>, right now.</h1>
+    <p class="lede">Cyberattacks and incidents down to canton level, ransomware claims against Swiss organisations, AI-driven attacks, phishing that imitates Swiss brands, exposed systems and the vulnerabilities to patch first. Collected every hour from Swiss authorities, Swiss and international press and security sources, with every item linked to its original source.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="fam">
+      <a href="https://thethreatwatch.com/"><i style="background:#e6edf3"></i>The Threat Watch</a>
+      <a href="https://exploitwatch.net/"><i style="background:#58a6ff"></i>ExploitWatch · world, Europe, Switzerland</a>
+      <a href="https://aithreatwatch.net/"><i style="background:#a78bfa"></i>AI Threat Watch</a>
+    </div>
+  </section>
+
+  <section id="cantons">
+    <div class="sec-head">
+      <h2>Cantons</h2>
+      <p>Every city and organisation named in Swiss cyber news, placed on the map and ranked by canton; an organisation is placed where it is headquartered. Click a canton to see its news. Switch to ransomware or web attacks for the national view.</p>
+    </div>
+    <div class="filters">
+      <div class="seg" id="period"><button data-v="7" class="on">7 days</button><button data-v="30">30 days</button><button data-v="90">90 days</button></div>
+      <div class="seg" id="metric"><button data-v="news" class="on">Cyber news</button><button data-v="rw">Ransomware</button><button data-v="cf">Web attacks</button></div>
+    </div>
+    <div class="grid-2 wide-left">
+      <div class="card"><div class="legend" id="cmap-legend" style="margin:0 0 10px"></div><div id="cmap"><div class="empty">Loading…</div></div></div>
+      <div class="card table-wrap"><table id="ctable"></table></div>
+    </div>
+  </section>
+
+  <section id="incidents">
+    <div class="sec-head">
+      <h2>Incidents and news</h2>
+      <p>Cyberattacks on Swiss organisations, alerts from Swiss authorities and Swiss cyber news, each story merged from every outlet that covered it. Coverage is taken from the press as published; Swiss Threat Watch does not confirm the facts.</p>
+    </div>
+    <div class="filters">
+      <div class="seg" id="f-kind"><button data-v="incident" class="on">Incidents</button><button data-v="official">Official alerts</button><button data-v="ai">AI</button><button data-v="all">All news</button></div>
+      <span class="fchip" id="f-canton" hidden></span>
+    </div>
+    <div class="list" id="feed"></div>
+    <button class="more" id="feed-more" hidden></button>
+    <div class="card" style="margin-top:16px">
+      <div class="row-head"><h3>Swiss cyber stories per day · 30 days</h3></div>
+      <div id="chart-days" class="chart"></div>
+      <div class="legend"><span><i class="sq red"></i> incidents</span><span><i class="sq violet"></i> other cyber stories</span></div>
+    </div>
+  </section>
+
+  <section id="ai">
+    <div class="sec-head">
+      <h2>AI-driven attacks</h2>
+      <p>Swiss stories about attacks that use or target artificial intelligence (deepfake fraud, AI-written phishing, attacks on AI tools and agents), and the flaws in AI tools most likely to be exploited. Full coverage on <a href="https://aithreatwatch.net/">AI Threat Watch</a>.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card"><h3>In Switzerland</h3><div class="mini" id="ai-ch"></div></div>
+      <div class="card"><h3>Flaws in AI tools to patch first</h3><div class="mini" id="ai-cves"></div><p class="src"><a href="https://aithreatwatch.net/#cves">All AI vulnerabilities →</a></p></div>
+    </div>
+  </section>
+
+  <section id="ransomware">
+    <div class="sec-head">
+      <h2>Ransomware in Switzerland</h2>
+      <p>What extortion gangs claim on their leak sites about Swiss organisations. A claim is the gang’s own assertion and may be exaggerated or false. Organisations are never named here: only volumes, gangs and sectors.</p>
+    </div>
+    <div class="kpis small" id="rw-kpis" style="margin-bottom:16px"></div>
+    <div class="grid-2">
+      <div class="card"><h3>Claims per week</h3><div id="chart-rw" class="chart"></div></div>
+      <div class="card"><div class="bars-2"><div><h4 style="margin-top:0">Groups · 90 days</h4><div id="rw-groups"></div></div><div><h4 style="margin-top:0">Sectors · 90 days</h4><div id="rw-sectors"></div></div></div></div>
+    </div>
+    <h3 style="margin:26px 0 12px">Groups that hit Switzerland · 90 days</h3>
+    <div class="gcards" id="groups"></div>
+    <p class="src">Source: <a href="https://www.ransomware.live/">Ransomware.live</a> · world and European comparison on <a href="https://exploitwatch.net/#ransomware">ExploitWatch</a></p>
+  </section>
+
+  <section id="phishing">
+    <div class="sec-head">
+      <h2>Phishing targeting Swiss brands</h2>
+      <p>Domains imitating Swiss brands (Swiss Post, PostFinance, SBB CFF FFS, Swisscom, Swiss banks and public services): phishing URLs reported by public feeds and newly issued TLS certificates that often appear days before the first e-mail. Domains are defanged; a certificate match is a lead, not proof of malicious intent.</p>
+    </div>
+    <div class="grid-2 wide-left">
+      <div class="card table-wrap"><table id="ph-table"></table></div>
+      <div class="card"><h3>By brand</h3><div id="ph-brands"></div><p class="src">Sources: <a href="https://openphish.com/">OpenPhish</a>, <a href="https://github.com/mitchellkrogza/Phishing.Database">Phishing.Database</a>, <a href="https://crt.sh/">crt.sh</a></p></div>
+    </div>
+  </section>
+
+  <section id="exposure">
+    <div class="sec-head">
+      <h2>Internet exposure in Switzerland</h2>
+      <p>Swiss hosts exposing remote-access and edge products that are frequent ransomware entry points. Counts from Internet-wide scans, refreshed daily. Aggregate figures only, no IP addresses.</p>
+    </div>
+    <div class="card table-wrap"><table id="ex-table"></table></div>
+    <p class="src">Source: <a href="https://www.shodan.io/">Shodan</a></p>
+  </section>
+
+  <section id="vulnerabilities">
+    <div class="sec-head">
+      <h2>Vulnerabilities to patch</h2>
+      <p>Flaws confirmed as exploited in the wild (CISA KEV) and new critical flaws in products widely used in Swiss organisations. CVSS = severity (0–10) · EPSS = probability of exploitation in the next 30 days.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card"><h3>Newly exploited in the wild</h3><div class="mini" id="kev"></div><p class="src"><a href="https://exploitwatch.net/#exploited">All exploited CVEs →</a></p></div>
+      <div class="card"><h3>New critical flaws</h3><div class="mini" id="crit"></div><p class="src"><a href="https://exploitwatch.net/#vulnerabilities">My stack and all vulnerabilities →</a></p></div>
+    </div>
+  </section>
+
+  <section id="web">
+    <div class="sec-head">
+      <h2>Web attacks and malware</h2>
+      <p>Share of the world’s mitigated web attacks aimed at Switzerland (Cloudflare Radar), and malware infrastructure seen on Swiss domains (abuse.ch ThreatFox).</p>
+    </div>
+    <div class="grid-2">
+      <div class="card"><h3>Switzerland’s share of web attacks · daily</h3><p class="big" id="cf-big"></p><div id="chart-cf" class="chart"></div></div>
+      <div class="card"><h3>Malware on Swiss domains · 7 days</h3><p class="big" id="tf-big"></p><div id="tf-fam"></div><p class="src">Source: <a href="https://threatfox.abuse.ch/">abuse.ch ThreatFox</a>. Compromised sites are not named.</p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <p class="srcnote">Content is collected automatically from public sources and depends on their accuracy and availability; always check the original source before acting. <a href="privacy.html#6">Disclaimer</a>.</p>
+  <span style="display:none" data-ref="ttw-ch">ttw-ch-swissthreatwatch</span><span>Swiss Threat Watch · <a href="mailto:contact@thethreatwatch.com">contact@thethreatwatch.com</a></span>
+  <span>Part of <a href="https://thethreatwatch.com/">The Threat Watch</a> · <a href="https://exploitwatch.net/">ExploitWatch</a> · <a href="https://aithreatwatch.net/">AI Threat Watch</a> · <a href="privacy.html">Privacy &amp; disclaimer</a> · <a href="privacy.html#terms">Terms of use</a> · Headlines © their publishers · No tracking</span>
+</footer>
+<dialog id="gdlg"><div id="gdlg-body"></div><form method="dialog"><button class="more">Close</button></form></dialog>
+<script src="app.js"></script>
+</body>
+</html>

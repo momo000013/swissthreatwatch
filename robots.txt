@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://swissthreatwatch.ch/sitemap.xml

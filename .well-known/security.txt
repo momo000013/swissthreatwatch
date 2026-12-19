@@ -1,0 +1,4 @@
+Contact: mailto:contact@thethreatwatch.com
+Expires: 2027-12-31T23:00:00.000Z
+Preferred-Languages: en, fr, de
+Canonical: https://swissthreatwatch.ch/.well-known/security.txt

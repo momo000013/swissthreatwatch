@@ -1,0 +1,30 @@
+/* Swiss Threat Watch : turquoise sur le gabarit ExploitWatch */
+:root{--violet:#2dd4bf;--violet2:#0d9488;--onacc:#fff}
+:root[data-theme=light]{--violet:#0f766e;--violet2:#0f766e}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--violet:#0f766e;--violet2:#0f766e}}
+.brand svg{color:var(--violet)}
+.fam{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.fam a{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted)}
+.fam a:hover{color:var(--text);text-decoration:none;border-color:var(--violet2)}
+.fam i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.fchip{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--violet2);color:var(--violet);border-radius:999px;padding:4px 12px;font-size:13px}
+.fchip button{background:none;border:0;color:inherit;cursor:pointer;font:inherit}
+.list{display:grid;gap:8px}
+.list .it[hidden]{display:none}
+.mini .row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.mini .row:first-child{border-top:0}
+.mini .row a{color:var(--text)}.mini .row small{display:block;color:var(--muted);font:12px var(--mono);margin-top:2px}
+.badge-c{font:600 12px var(--mono);padding:2px 7px;border-radius:6px;border:1px solid var(--line);white-space:nowrap}
+.badge-c.crit{color:var(--red);border-color:color-mix(in srgb,var(--red) 50%,var(--line))}
+.badge-c.high{color:var(--amber);border-color:color-mix(in srgb,var(--amber) 50%,var(--line))}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.gcards .card h3{margin-bottom:4px}.gcards .card p{margin:4px 0;color:var(--muted);font-size:13px}
+.cantonmap{width:100%;height:auto;display:block}
+.cantonmap .cn{stroke:var(--bg,#0a0d12);stroke-width:1.2;cursor:pointer}.cantonmap .cn:hover{filter:brightness(1.25);stroke:var(--text)}
+.cantonmap .cn.sel{stroke:var(--violet);stroke-width:2.5}
+.cantonmap .lbl text{font:600 11px var(--mono);fill:#fff;pointer-events:none;paint-order:stroke;stroke:rgba(0,0,0,.55);stroke-width:3px}
+.cantonmap .pin{cursor:pointer}
+.legend .grad i{display:inline-block;width:46px;height:8px;border-radius:4px;background:linear-gradient(90deg,rgba(248,81,73,.22),rgba(248,81,73,.94));vertical-align:middle}
+.legend .pinlg{display:inline-block;width:10px;height:10px;border-radius:50%;border:2px solid #fff;vertical-align:middle}
+.wide{grid-column:1/-1}
