@@ -33,3 +33,16 @@
 .nl-ch{flex:1 1 100%;display:grid;gap:6px;font-size:13.5px;color:var(--muted);margin-bottom:4px}.nl-ch label{display:flex;gap:8px;align-items:flex-start;cursor:pointer}.nl-ch input{flex:none;margin-top:3px;accent-color:var(--violet2)}.nl-ok{font-size:14px;color:var(--green);margin-top:10px}
 
 .chipl{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:4px 11px;font-size:12.5px;color:var(--muted);text-decoration:none}.chipl:hover{color:var(--text);border-color:var(--violet2);text-decoration:none}
+
+/* menu groupé */
+nav#nav{overflow:visible}
+.dd{position:relative}
+.dd>button{background:none;border:0;color:var(--muted);padding:6px 9px;border-radius:8px;font:13.5px var(--sans);cursor:pointer;white-space:nowrap}
+.dd>button:hover,.dd:focus-within>button,.dd.on>button{color:var(--text);background:var(--panel2)}
+.dd .car{font-size:10px;opacity:.7}
+.ddm{display:none;position:absolute;top:100%;left:0;min-width:210px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px;box-shadow:0 12px 30px rgba(0,0,0,.45);z-index:1001}
+.dd:hover .ddm,.dd:focus-within .ddm{display:grid}
+.ddm a{display:block;padding:7px 10px;border-radius:7px}
+.dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}
+.dd:has(a.on)>button{color:var(--text);background:var(--panel2)}
+.top .brand{flex:none}.top .brand span{white-space:nowrap}
