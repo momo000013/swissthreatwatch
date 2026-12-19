@@ -121,6 +121,7 @@ main > section:nth-of-type(even){background:var(--bg2);border-top:1px solid var(
 .cat.policy{background:color-mix(in srgb,var(--violet) 16%,transparent);color:var(--violet)}
 .cat.threat{background:color-mix(in srgb,var(--red) 10%,transparent);color:var(--red)}
 .cat.other{background:var(--panel2);color:var(--muted)}
+.cat.claim{background:transparent;color:var(--amber);border:1px dashed var(--amber)}
 .tag{font:10px var(--mono);font-weight:600;padding:2px 6px;border-radius:5px;background:var(--panel2);color:var(--muted);margin-left:6px;vertical-align:1px}
 .tag.vs{background:var(--red);color:#fff;margin:0}
 .tag.w{background:color-mix(in srgb,var(--amber) 16%,transparent);color:var(--amber)}

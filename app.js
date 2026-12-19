@@ -6,7 +6,7 @@ const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const fmt = n => n == null ? '–' : Number(n).toLocaleString('en-GB');
 const CV = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const CAT = {incident: 'Incident', law: 'Law enforcement', advisory: 'Advisory', threat: 'Threat intel', policy: 'Policy', other: 'Other'};
+const CAT = {incident: 'Incident', claim: 'Claimed · not confirmed', law: 'Law enforcement', advisory: 'Advisory', threat: 'Threat intel', policy: 'Policy', other: 'Other'};
 const CANTONS = {AG: 'Aargau', AI: 'Appenzell I.', AR: 'Appenzell A.', BE: 'Bern', BL: 'Basel-Land', BS: 'Basel-Stadt', FR: 'Fribourg', GE: 'Geneva', GL: 'Glarus', GR: 'Graubünden', JU: 'Jura', LU: 'Lucerne', NE: 'Neuchâtel', NW: 'Nidwalden', OW: 'Obwalden', SG: 'St. Gallen', SH: 'Schaffhausen', SO: 'Solothurn', SZ: 'Schwyz', TG: 'Thurgau', TI: 'Ticino', UR: 'Uri', VD: 'Vaud', VS: 'Valais', ZG: 'Zug', ZH: 'Zurich'};
 let D = null, A = null, CMAP = null, PERIOD = 7, METRIC = 'news', KIND = 'incident', CANTON = null, LIM = 12;
 const SRC = s => ((D && D.source_names) || {})[s] || s;
