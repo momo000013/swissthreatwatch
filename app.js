@@ -360,7 +360,7 @@ Promise.all([
   const f = $('#nlf'); if (!f) return;
   f.addEventListener('submit', e => {
     e.preventDefault();
-    const em = f.email.value.trim(), ws = $$('input[name=w]:checked', f).map(x => x.value);
+    const em = f.email.value.trim(), ws = $$('input[name=w]', f).filter(x => x.type === 'hidden' || x.checked).map(x => x.value);
     if (!em || !ws.length) { alert('Choose at least one newsletter.'); return; }
     ws.forEach(u => { const d = new FormData(); d.append('email', em); d.append('tag', 'swissthreatwatch'); d.append('embed', '1');
       fetch('https://buttondown.com/api/emails/embed-subscribe/' + u, {method: 'POST', body: d, mode: 'no-cors'}).catch(() => {}); });
