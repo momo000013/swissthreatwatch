@@ -35,6 +35,7 @@
     <a href="#incidents">Incidents</a>
     <a href="#ai">AI attacks</a>
     <a href="#ransomware">Ransomware</a>
+    <a href="#hit">Hit by ransomware?</a>
     <a href="#infostealers">Infostealers</a>
     <a href="#phishing">Phishing</a>
     <a href="#exposure">Exposure</a>
@@ -132,6 +133,26 @@
     <div class="gcards" id="groups"></div>
     <div class="card" style="margin-top:16px"><h3>Go further on Ransomware.live</h3><p class="hint" style="margin:0 0 8px">Independent leak-site monitoring we use as a source. Their pages, their data:</p><div class="chips static"><a class="chipl" href="https://www.ransomware.live/countrymap/CH" target="_blank" rel="noopener">Swiss victims map</a><a class="chipl" href="https://www.ransomware.live/cyberattacks" target="_blank" rel="noopener">Cyberattacks in the press</a><a class="chipl" href="https://www.ransomware.live/nego" target="_blank" rel="noopener">Ransom negotiations</a><a class="chipl" href="https://www.ransomware.live/8k" target="_blank" rel="noopener">SEC 8-K disclosures</a><a class="chipl" href="https://www.ransomware.live/groups" target="_blank" rel="noopener">All groups</a><a class="chipl" href="https://www.ransomware.live/countrymap" target="_blank" rel="noopener">Country map</a><a class="chipl" href="https://map.ransomware.live/" target="_blank" rel="noopener">Attack map</a></div></div>
     <p class="src">Source: <a href="https://www.ransomware.live/">Ransomware.live</a> · <a href="https://www.ransomware.live/countrymap/CH" target="_blank" rel="noopener">Swiss victims map on Ransomware.live →</a> · world and European comparison on <a href="https://exploitwatch.net/#ransomware">ExploitWatch</a></p>
+  </section>
+
+  <section id="hit">
+    <div class="sec-head">
+      <h2>Hit by ransomware?</h2>
+      <p>First steps, free tools to identify the ransomware and recover files, and a lookup of ransom-note file names. We never publish the text of ransom notes: they contain the criminals’ contact details.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card"><h3>What to do first</h3><ol style="margin:0;padding-left:20px;line-height:1.7">
+        <li><b>Isolate</b> the infected computers: unplug the network cable and Wi-Fi, but do not switch them off (evidence stays in memory).</li>
+        <li><b>Do not pay and do not contact</b> the attackers before getting professional advice.</li>
+        <li><b>Keep</b> the ransom note and one encrypted file: they identify the ransomware.</li>
+        <li><b>Report it.</b> In Switzerland: <a href="https://www.report.ncsc.admin.ch/en/" target="_blank" rel="noopener">NCSC reporting form</a> and your cantonal police (emergency 117). Critical infrastructures must report to the NCSC within 24 h.</li>
+        <li><b>Check for a free decryptor</b> before anything else (links below).</li></ol>
+        <div class="chips static" style="margin-top:12px"><a class="chipl" href="https://www.nomoreransom.org/crypto-sheriff.php" target="_blank" rel="noopener">No More Ransom · free decryptors</a><a class="chipl" href="https://id-ransomware.malwarehunterteam.com/" target="_blank" rel="noopener">ID Ransomware · identify it</a><a class="chipl" href="https://www.ransomware.live/ransomnotes" target="_blank" rel="noopener">Ransom notes (Ransomware.live)</a></div></div>
+      <div class="card"><h3>Which group uses this ransom note?</h3><p class="hint" style="margin:0 0 10px">Type the file name of the note you found (for example <code>README.txt</code> or <code>RECOVER</code>).</p>
+        <input id="rn-q" type="search" placeholder="Ransom note file name…" autocomplete="off" style="width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font:14px var(--sans)">
+        <div class="mini" id="rn-res" style="margin-top:10px"></div>
+        <p class="src">File names from <a href="https://github.com/threatlabz/ransomware_notes" target="_blank" rel="noopener">Zscaler ThreatLabz ransomware_notes</a> (MIT licence); only the names are used. A name can be shared by several groups: confirm with ID Ransomware.</p></div>
+    </div>
   </section>
 
   <section id="infostealers">

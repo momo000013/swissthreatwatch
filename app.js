@@ -367,6 +367,21 @@ function renderStealers() {
     : '<div class="empty">No Swiss infostealer story in the last 90 days.</div>';
 }
 
+
+/* --- note de rançon : quel groupe ? --- */
+function renderNotes() {
+  const R = D.rnotes || {}, q = document.getElementById('rn-q'), out = document.getElementById('rn-res');
+  if (!q || !out) return;
+  if (!R.ok) { document.getElementById('hit').querySelector('#rn-q').closest('.card').hidden = true; return; }
+  const run = () => {
+    const t = q.value.trim().toLowerCase().replace(/[\[\]]/g, '');
+    const rows = (t.length < 3 ? R.rows.slice(0, 8) : R.rows.filter(([n]) => n.toLowerCase().replace(/[\[\]]/g, '').includes(t))).slice(0, 12);
+    out.innerHTML = rows.length ? rows.map(([n, g]) => `<div class="row"><div><code>${esc(n)}</code><small>${g.map(x => `<a href="https://www.ransomware.live/group/${encodeURIComponent(x)}" target="_blank" rel="noopener">${esc(x)}</a>`).join(' · ')}</small></div><span class="when">${g.length} group${g.length > 1 ? 's' : ''}</span></div>`).join('')
+      : '<div class="empty">No known group uses this file name. Try ID Ransomware.</div>';
+  };
+  q.oninput = run; run();
+}
+
 /* ---------- démarrage ---------- */
 function openFromUrl() {
   const q = new URLSearchParams(location.search), id = q.get('story');
@@ -379,7 +394,7 @@ function openFromUrl() {
 }
 function renderAll() {
   const safe = f => { try { f(); } catch (e) { console.error(f.name, e); } };
-  [renderHead, renderNow, renderTicker, renderAttacks, renderStealers, renderCantons, renderFeed, renderAI, renderRansomware, renderPhishing, renderExposure, renderVulns, renderWeb, openFromUrl].forEach(safe);
+  [renderHead, renderNow, renderTicker, renderAttacks, renderStealers, renderNotes, renderCantons, renderFeed, renderAI, renderRansomware, renderPhishing, renderExposure, renderVulns, renderWeb, openFromUrl].forEach(safe);
 }
 $$('#period button').forEach(b => b.onclick = () => { PERIOD = +b.dataset.v; $$('#period button').forEach(x => x.classList.toggle('on', x === b)); renderCantons(); });
 $$('#metric button').forEach(b => b.onclick = () => { METRIC = b.dataset.v; $$('#metric button').forEach(x => x.classList.toggle('on', x === b)); renderCantons(); });
