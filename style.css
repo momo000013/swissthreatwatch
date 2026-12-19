@@ -414,3 +414,6 @@ footer .srcnote{flex-basis:100%;margin:0 0 8px;font-size:12px;color:var(--muted)
 tr.spot td{background:color-mix(in srgb,var(--violet2,#2f81f7) 14%,transparent)}tr.spot td:first-child{box-shadow:inset 3px 0 var(--violet2,#2f81f7)}
 @keyframes spotp{0%{box-shadow:0 0 0 0 rgba(47,129,247,.55)}100%{box-shadow:0 0 0 14px rgba(47,129,247,0)}}
 @media (prefers-reduced-motion:reduce){.spot{animation:none}}
+
+.chipl{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:4px 11px;font-size:12.5px;color:var(--muted);text-decoration:none}.chipl:hover{color:var(--text);border-color:var(--violet2);text-decoration:none}
+.fam{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}.fam a{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted)}.fam a:hover{color:var(--text);text-decoration:none;border-color:var(--violet2)}.fam i{width:8px;height:8px;border-radius:50%;display:inline-block}

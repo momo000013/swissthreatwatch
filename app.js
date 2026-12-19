@@ -266,6 +266,71 @@ function renderWeb() {
   $('#tf-fam').innerHTML = hbars(Object.entries(fam).sort((a, b) => b[1] - a[1]).slice(0, 8));
 }
 
+
+/* ---------- bandeau LIVE ---------- */
+function renderTicker() {
+  const items = [];
+  D.stories.filter(c => c.category === 'incident').slice().sort((a, b) => (b.last || '').localeCompare(a.last || '')).slice(0, 8)
+    .forEach(c => items.push({k: 'incident', l: 'INCIDENT', t: c.title, u: c.link, d: c.last}));
+  D.stories.filter(c => c.official && c.category !== 'incident').slice().sort((a, b) => (b.last || '').localeCompare(a.last || '')).slice(0, 4)
+    .forEach(c => items.push({k: 'advisory', l: 'AUTHORITY', t: c.title, u: c.link, d: c.last}));
+  ((D.kev || {}).latest || []).slice(0, 4).forEach(r => items.push({k: 'kev', l: 'EXPLOITED', t: `${r.cve} · ${r.vendor} ${r.product}`, u: `${EW}/?cve=${encodeURIComponent(r.cve)}`, d: (r.added || '') + 'T12:00:00Z'}));
+  const rw = D.ransomware || {};
+  if (rw.ok && rw.top30) items.push({k: 'rw', l: 'RANSOMWARE', t: `${rw.count30} Swiss claims in 30 days · most active: ${rw.top30.group}`, u: '#ransomware', d: D.generated});
+  const ph = (D.phishing || {}).ch || {};
+  if (ph.active) items.push({k: 'alert', l: 'PHISHING', t: `${ph.active} active domains imitating Swiss brands`, u: '#phishing', d: D.generated});
+  items.sort((a, b) => String(b.d).localeCompare(String(a.d)));
+  if (!items.length) { $('#ticker').hidden = true; return; }
+  const h = items.map(i => `<a href="${esc(i.u)}"${i.u.startsWith('#') ? '' : ' target="_blank" rel="noopener"'}><span class="k ${i.k}">${esc(i.l)}</span>${esc(i.t)}</a>`).join('');
+  const mv = $('#tk-move'); mv.innerHTML = h + h; mv.style.setProperty('--tk-dur', `${Math.max(40, items.length * 7)}s`);
+}
+
+/* ---------- recherche (Ctrl K) ---------- */
+let SIDX = [], sSel = 0;
+function buildIndex() {
+  SIDX = [];
+  D.stories.forEach(c => SIDX.push({t: c.title, s: `${CAT[c.category] || ''} · ${(c.places || []).join(', ')} · ${ago(c.last)}`, u: c.link, ext: true}));
+  Object.entries(CANTONS).forEach(([k, n]) => SIDX.push({t: `${n} (${k})`, s: 'Canton · show its news', act: () => pickCanton(k)}));
+  ((D.kev || {}).latest || []).forEach(r => SIDX.push({t: `${r.cve} · ${r.vendor} ${r.product}`, s: 'Exploited vulnerability', u: `${EW}/?cve=${encodeURIComponent(r.cve)}`, ext: true}));
+  (D.groups || []).forEach(g => SIDX.push({t: g.name, s: `Ransomware group · ${g.ch90} Swiss claims · 90 days`, u: g.url, ext: true}));
+  ((D.phishing || {}).items || []).forEach(i => SIDX.push({t: i.domain, s: `Phishing · imitates ${i.brand}`, u: '#phishing'}));
+  ((D.rvm || {}).rows || []).forEach(r => SIDX.push({t: `${r.cves.join(', ')} · ${r.product}`, s: `Used by ransomware: ${r.groups.slice(0, 3).join(', ')}`, u: `${EW}/#entrypoints`, ext: true}));
+}
+function runSearch() {
+  const q = $('#sq').value.trim().toLowerCase(), terms = q.split(/\s+/).filter(Boolean);
+  const res = terms.length ? SIDX.filter(x => terms.every(t => (x.t + ' ' + x.s).toLowerCase().includes(t))).slice(0, 40) : [];
+  sSel = 0;
+  $('#sres').innerHTML = res.length ? res.map((x, i) => `<a class="sr${i ? '' : ' on'}" data-i="${i}" href="${esc(x.u || '#')}"${x.ext ? ' target="_blank" rel="noopener"' : ''}>${esc(x.t)}<small>${esc(x.s)}</small></a>`).join('') : (q ? '<div class="empty">No result.</div>' : '');
+  $$('#sres .sr').forEach((a, i) => a.onclick = e => { const x = res[i]; if (x.act) { e.preventDefault(); x.act(); } $('#sdlg').close(); });
+  $('#sres')._res = res;
+}
+function openSearch() { if (!SIDX.length) buildIndex(); $('#sdlg').showModal(); $('#sq').value = ''; runSearch(); $('#sq').focus(); }
+$('#sbtn').onclick = openSearch;
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (D) openSearch(); } });
+$('#sq').addEventListener('input', runSearch);
+$('#sq').addEventListener('keydown', e => {
+  const a = $$('#sres .sr'); if (!a.length) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sSel = (sSel + (e.key === 'ArrowDown' ? 1 : a.length - 1)) % a.length; a.forEach((x, i) => x.classList.toggle('on', i === sSel)); a[sSel].scrollIntoView({block: 'nearest'}); }
+  if (e.key === 'Enter') { e.preventDefault(); a[sSel].click(); }
+});
+
+/* ---------- mode mur ---------- */
+let wallT = null;
+function wall(on) {
+  document.body.classList.toggle('wall', on); clearInterval(wallT);
+  if (!on) { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); return; }
+  try { document.documentElement.requestFullscreen(); } catch (e) {}
+  const views = ['#overview', '#attacks', '#cantons', '#ransomware', '#phishing', '#vulnerabilities'];
+  let i = 0; const go = () => { $(views[i % views.length]).scrollIntoView({behavior: 'smooth'}); i++; };
+  go(); wallT = setInterval(go, 20000);
+}
+$('#wallbtn').onclick = () => wall(!document.body.classList.contains('wall'));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('wall')) wall(false); });
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('wall')) wall(false); });
+
+/* ---------- retour en haut ---------- */
+(() => { const b = $('#totop'); if (!b) return; const upd = () => b.classList.toggle('show', scrollY > 900); addEventListener('scroll', upd, {passive: true}); upd(); b.onclick = () => scrollTo({top: 0, behavior: 'smooth'}); })();
+
 /* ---------- démarrage ---------- */
 function openFromUrl() {
   const q = new URLSearchParams(location.search), id = q.get('story');
@@ -278,7 +343,7 @@ function openFromUrl() {
 }
 function renderAll() {
   const safe = f => { try { f(); } catch (e) { console.error(f.name, e); } };
-  [renderHead, renderAttacks, renderCantons, renderFeed, renderAI, renderRansomware, renderPhishing, renderExposure, renderVulns, renderWeb, openFromUrl].forEach(safe);
+  [renderHead, renderTicker, renderAttacks, renderCantons, renderFeed, renderAI, renderRansomware, renderPhishing, renderExposure, renderVulns, renderWeb, openFromUrl].forEach(safe);
 }
 $$('#period button').forEach(b => b.onclick = () => { PERIOD = +b.dataset.v; $$('#period button').forEach(x => x.classList.toggle('on', x === b)); renderCantons(); });
 $$('#metric button').forEach(b => b.onclick = () => { METRIC = b.dataset.v; $$('#metric button').forEach(x => x.classList.toggle('on', x === b)); renderCantons(); });

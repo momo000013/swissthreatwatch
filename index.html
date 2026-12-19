@@ -41,8 +41,11 @@
     <a href="#web">Web attacks &amp; malware</a>
     <a href="#subscribe">Subscribe</a>
   </nav>
+  <button class="sbtn" id="sbtn" title="Search everything (Ctrl+K)"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+  <button class="sbtn" id="wallbtn" title="Wall mode: full screen, views rotate every 20 s (Esc to exit)"><svg viewBox="0 0 24 24" width="16" height="16"><rect x="3" y="4" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Wall</span></button>
   <div class="pulse" id="pulse"><i></i><span>…</span></div>
 </header>
+<div class="ticker" id="ticker" aria-label="Latest headlines"><span class="tk-label">LIVE</span><div class="tk-track"><div class="tk-move" id="tk-move"></div></div></div>
 <main>
   <section class="hero" id="overview">
     <p class="eyebrow">Threat intelligence for Switzerland · updated every hour</p>
@@ -185,7 +188,9 @@
   <span style="display:none" data-ref="ttw-ch">ttw-ch-swissthreatwatch</span><span>Swiss Threat Watch · <a href="mailto:contact@swissthreatwatch.ch">contact@swissthreatwatch.ch</a></span>
   <span>Part of <a href="https://thethreatwatch.com/">The Threat Watch</a> · <a href="https://exploitwatch.net/">ExploitWatch</a> · <a href="https://aithreatwatch.net/">AI Threat Watch</a> · <a href="privacy.html">Privacy &amp; disclaimer</a> · <a href="privacy.html#terms">Terms of use</a> · Headlines © their publishers · No tracking</span>
 </footer>
+<dialog id="sdlg"><input id="sq" type="search" placeholder="Search Swiss news, cantons, CVEs, ransomware groups, phishing…" autocomplete="off"><div id="sres"></div><p class="hint" style="margin:10px 0 0">↑ ↓ to move · Enter to open · Esc to close</p></dialog>
 <dialog id="gdlg"><div id="gdlg-body"></div><form method="dialog"><button class="more">Close</button></form></dialog>
+<button id="totop" aria-label="Back to top" title="Back to top">↑</button>
 <script src="app.js"></script>
 </body>
 </html>
