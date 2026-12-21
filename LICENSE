@@ -1,0 +1,11 @@
+Copyright (c) 2026 The Threat Watch. All rights reserved.
+
+This repository is public so that its work can be read and checked. No licence is granted:
+the code, configuration, texts, designs and images may not be copied, modified, published,
+distributed or used, in whole or in part, without prior written permission from The Threat Watch
+(contact@thethreatwatch.com).
+
+Third-party content keeps its own licence and credit: headlines and articles belong to their
+publishers; data from public sources (CISA KEV, NVD, FIRST EPSS, Ransomware.live, abuse.ch and
+others) is used under their own terms, as credited on the sites; the Inter and JetBrains Mono
+fonts are under the SIL Open Font License 1.1.
