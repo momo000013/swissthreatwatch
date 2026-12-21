@@ -46,6 +46,3 @@ nav#nav{overflow:visible}
 .dd::after{content:"";position:absolute;left:0;right:0;top:100%;height:8px}
 .dd:has(a.on)>button{color:var(--text);background:var(--panel2)}
 .top .brand{flex:none}.top .brand span{white-space:nowrap}
-
-.vt{font:600 10px var(--mono,monospace);margin-left:6px;opacity:.7;white-space:nowrap}
-.vt:hover{opacity:1}
