@@ -260,7 +260,7 @@ function renderVulns() {
   const ep = r => r.epss && r.epss.epss != null ? (r.epss.epss * 100).toFixed(1) + ' %' : '–';
   const row = (r, what) => `<div class="row"><div><a href="${EW}/?cve=${encodeURIComponent(r.cve)}" target="_blank" rel="noopener"><b>${esc(r.cve)}</b></a>${r.ransomware ? ' <span class="tag zd">ransomware</span>' : ''}<small>${esc(what)}</small></div><span><span class="badge-c ${sevC(r.cvss || 0)}">${r.cvss ?? '–'}</span> <small class="off">EPSS ${ep(r)}</small></span></div>`;
   const kev = ((D.kev || {}).latest || []).slice(0, 8);
-  $('#kev').innerHTML = kev.length ? kev.map(r => row(r, [r.vendor, r.product].filter(Boolean).join(' ') + (r.added ? ' · exploited since ' + r.added : ''))).join('') : '<div class="empty">No data</div>';
+  $('#kev').innerHTML = kev.length ? kev.map(r => row(r, [r.vendor, r.product].filter(Boolean).join(' ') + (r.added ? ' · added to KEV ' + r.added : ''))).join('') : '<div class="empty">No data</div>';
   const AUTH = s => s === 'ncsc' || s === 'admin' || s.startsWith('gnews-police');
   const CYB = /cyber|hack|phish|ransom|malware|fraud|betrug|escroq|truffa|piratage|attaque|angriff|attacco|sécurité|sicherheit|sicurezza|vulnerab|faille|lücke|ncsc|bacs|daten|données|dati|password|mot de passe|deepfake|\bia\b|\bki\b|\bai\b/i;
   const w = D.stories.filter(c => (c.sources || []).some(AUTH) && CYB.test(c.title)).sort((a, b) => (b.last || '').localeCompare(a.last || '')).slice(0, 8);
