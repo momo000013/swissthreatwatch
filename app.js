@@ -347,7 +347,7 @@ function renderNow() {
     `<a class="row" href="#incidents"><span class="l">Swiss incidents reported in the last 24 h</span><b class="big2">${day}</b></a>`,
     inc ? `<a class="row" href="${esc(inc.link)}" target="_blank" rel="noopener"><span class="l">Latest Swiss incident · ${ago(inc.last)}</span><b>${esc(inc.title)}</b></a>` : '',
     off ? `<a class="row" href="${esc(off.link)}" target="_blank" rel="noopener"><span class="l">Latest official warning · ${ago(off.last)}</span><b>${esc(off.title)}</b></a>` : '',
-    wk ? `<a class="row" href="#ransomware"><span class="l">Ransomware claims this week</span><b>${wk.count} Swiss organisation${wk.count === 1 ? '' : 's'}${rw.top30 ? ` <span class="off" style="font-weight:400">· most active: ${esc(rw.top30.group)}</span>` : ''}</b></a>` : '',
+    wk ? `<a class="row" href="#ransomware"><span class="l">Ransomware claims · last 7 days</span><b>${rw.count7 ?? wk.count} Swiss organisation${(rw.count7 ?? wk.count) === 1 ? '' : 's'}${rw.top30 ? ` <span class="off" style="font-weight:400">· most active: ${esc(rw.top30.group)}</span>` : ''}</b></a>` : '',
     ph ? `<a class="row" href="#phishing"><span class="l">Latest phishing domain · imitates ${esc(ph.brand)}</span><b><code>${esc(ph.domain)}</code></b></a>` : '',
     ai ? `<a class="row" href="#ai"><span class="l">Latest AI-related story · ${ago(ai.last)}</span><b>${esc(ai.title)}</b></a>` : '',
   ].join('');
