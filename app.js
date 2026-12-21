@@ -12,6 +12,21 @@ let D = null, A = null, CMAP = null, PERIOD = 7, METRIC = 'news', KIND = 'incide
 const SRC = s => ((D && D.source_names) || {})[s] || s;
 const inP = (iso, days = PERIOD) => Date.now() - new Date(iso) <= days * 864e5;
 const PL = n => (D.place_index || {})[n];
+
+/* lien « vérifier sur VirusTotal » (simple lien vers leur site, aucune donnée de leur API) */
+function vtUrl(v) {
+  v = String(v || '').trim().replace(/\[\.\]|\(\.\)|\[dot\]/gi, '.').replace(/^hxxp/i, 'http'); if (!v) return '';   // adresses « désarmées » (evil[.]ch)
+  const h = v.replace(/:\d+$/, '');
+  let p;
+  if (/^[a-f0-9]{32}$|^[a-f0-9]{40}$|^[a-f0-9]{64}$/i.test(v)) p = 'file/' + v;
+  else if (/^\d{1,3}(\.\d{1,3}){3}$/.test(h)) p = 'ip-address/' + h;
+  else if (/^https?:\/\//i.test(v)) p = 'search/' + encodeURIComponent(v);
+  else if (/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(h)) p = 'domain/' + h.toLowerCase();
+  else return '';
+  return 'https://www.virustotal.com/gui/' + p;
+}
+function vt(v) { const u = vtUrl(v); return u ? ` <a class="vt" href="${esc(u)}" target="_blank" rel="noopener nofollow" title="Check on VirusTotal">VT ↗</a>` : ''; }
+
 function ago(iso) {
   const s = (Date.now() - new Date(iso)) / 1000;
   if (s < 3600) return `${Math.max(1, Math.round(s / 60))} min ago`;
@@ -219,7 +234,7 @@ function renderPhishing() {
   const fresh = i => i.baseline ? '<span class="off">listed</span>' : ago(i.first);
   const src = i => String(i.issuer || '').startsWith('reported') ? String(i.issuer).split('· ').pop() : 'new certificate';
   $('#ph-table').innerHTML = `<thead><tr><th>Domain (defanged)</th><th>Imitates</th><th>Source</th><th class="num">Seen</th></tr></thead><tbody>${
-    items.length ? items.slice(0, phAll ? 40 : 8).map(i => `<tr><td><code>${esc(i.domain)}</code></td><td>${esc(i.brand)}</td><td class="desc">${esc(src(i))}</td><td class="num">${fresh(i)}</td></tr>`).join('')
+    items.length ? items.slice(0, phAll ? 40 : 8).map(i => `<tr><td><code>${esc(i.domain)}</code>${vt(i.domain)}</td><td>${esc(i.brand)}</td><td class="desc">${esc(src(i))}</td><td class="num">${fresh(i)}</td></tr>`).join('')
     : '<tr><td colspan="4"><div class="empty">No new domain imitating a Swiss brand right now.</div></td></tr>'}</tbody>` +
     (items.length > 8 ? `<tbody><tr><td colspan="4"><button class="more" id="ph-more" style="margin:8px auto">${phAll ? 'Show fewer' : `Show all ${items.length}`}</button></td></tr></tbody>` : '');
   const b = $('#ph-more'); if (b) b.onclick = () => { phAll = !phAll; renderPhishing(); };
