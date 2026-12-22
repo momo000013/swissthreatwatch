@@ -191,7 +191,7 @@ function renderAttacks() {
   const inc = D.stories.filter(c => c.category === 'incident' && inP(c.first, 14)).sort((a, b) => (b.last || '').localeCompare(a.last || '')).slice(0, 6);
   $('#att-ew').innerHTML = inc.length ? inc.map(c => row(c.title, c.link, true, c.last, [(c.places || []).join(', '), `${(c.sources || []).length} source${(c.sources || []).length > 1 ? 's' : ''}`].filter(Boolean).join(' · '))).join('')
     : '<div class="empty">No Swiss cyberattack reported in the last 14 days.</div>';
-  const ew = D.stories.filter(c => c.ai && inP(c.first, 14)).map(c => ({t: c.title, h: c.link, d: c.last, s: (c.sources || []).map(SRC).slice(0, 2).join(', ')}));
+  const ew = D.stories.filter(c => c.ai && ['incident', 'claim'].includes(c.category) && inP(c.first, 14)).map(c => ({t: c.title, h: c.link, d: c.last, s: (c.sources || []).map(SRC).slice(0, 2).join(', ')}));
   const ai = ((A && A.attacks && A.attacks.ch) || []).map(x => ({t: x.title, h: x.link, d: x.date || x.published, s: 'AI Threat Watch'}));
   const seen = new Set(), all = [...ai, ...ew].filter(x => { const k = x.t.toLowerCase().slice(0, 60); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 6);
   $('#att-ai').innerHTML = all.length ? all.map(x => row(x.t, x.h, true, x.d, x.s)).join('') : '<div class="empty">No AI-driven attack reported in Switzerland in the last 14 days.</div>';
@@ -199,7 +199,7 @@ function renderAttacks() {
 
 /* ---------- IA ---------- */
 function renderAI() {
-  const ew = D.stories.filter(c => c.ai).map(c => ({title: c.title, link: '#s-' + c.id, ext: false, date: c.last, src: (c.sources || []).map(SRC).slice(0, 2).join(', ')}));
+  const ew = D.stories.filter(c => c.ai && ['incident', 'claim'].includes(c.category)).map(c => ({title: c.title, link: '#s-' + c.id, ext: false, date: c.last, src: (c.sources || []).map(SRC).slice(0, 2).join(', ')}));
   const ai = ((A && A.attacks && A.attacks.ch) || []).map(x => ({title: x.title, link: x.link, ext: true, date: x.date || x.published, src: 'AI Threat Watch'}));
   const seen = new Set(), rows = [...ai, ...ew].filter(x => { const k = x.title.toLowerCase().slice(0, 60); if (seen.has(k)) return false; seen.add(k); return true; })
     .sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).slice(0, 8);
@@ -293,7 +293,7 @@ function renderTicker() {
   if (rw.ok && rw.top30) items.push({k: 'rw', l: 'RANSOMWARE', t: `${rw.count30} Swiss claims in 30 days · most active: ${rw.top30.group}`, u: '#ransomware', d: D.generated});
   ((D.kev || {}).latest || []).slice(0, 4).forEach(r => items.push({k: 'kev', l: 'EXPLOITED', t: `${r.cve} · ${r.vendor} ${r.product}`, u: `${EW}/?cve=${encodeURIComponent(r.cve)}`, d: (r.added || '') + 'T12:00:00Z'}));
   ((A && A.attacks && A.attacks.ch) || []).slice(0, 3).forEach(x => items.push({k: 'alert', l: 'AI ATTACK', t: x.title, u: x.link, d: x.date || x.published || D.generated}));
-  D.stories.filter(c => c.ai).slice().sort((a, b) => (b.last || '').localeCompare(a.last || '')).slice(0, 2)
+  D.stories.filter(c => c.ai && ['incident', 'claim'].includes(c.category)).slice().sort((a, b) => (b.last || '').localeCompare(a.last || '')).slice(0, 2)
     .forEach(c => items.push({k: 'alert', l: 'AI', t: c.title, u: c.link, d: c.last}));
   ((D.phishing || {}).items || []).slice(0, 3).forEach(i => items.push({k: 'alert', l: 'PHISHING', t: `${i.domain} imitates ${i.brand}`, u: '#phishing', d: i.first || D.generated}));
   const ph = (D.phishing || {}).ch || {};
