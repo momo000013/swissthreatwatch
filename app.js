@@ -161,13 +161,17 @@ function renderCantons() {
 }
 
 /* ---------- incidents ---------- */
+// an older incident with a new article: dated by its first article, with a quiet "covered again" mark
+const againTag = c => c.category === 'incident' && new Date(c.last) - new Date(c.first) > 3 * 864e5 ? `<span class="tag" title="The incident began on ${esc(dshort(c.first))}; this is a new article about it">covered again · began ${esc(dshort(c.first))}</span>` : '';
+// a place given only as the organisation's head office (not where it was hit)
+const placeTxt = c => (c.places || []).map(p => (c.places_hq || []).includes(p) ? p + ' (head office)' : p).join(', ');
 function storyItem(c) {
   const srcs = (c.sources || []).map(SRC), arts = c.articles || [];
   const more = arts.length > 1 ? `<details><summary>${arts.length} articles · ${srcs.length} sources</summary><ul>${arts.map(a => `<li><a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title)}</a> · ${esc(SRC(a.source))} · ${ago(a.published)}</li>`).join('')}</ul></details>` : '';
-  const tags = (c.official ? '<span class="tag off">official</span>' : '') + (c.status ? `<span class="tag ${c.status === 'suspected' ? 'w' : 'off'}">${{confirmed: 'Confirmed', reported: 'Reported', suspected: 'Suspected'}[c.status]}</span>` : '') + (c.ai ? '<span class="tag w">AI</span>' : '') + (c.zeroday ? '<span class="tag zd">0-day</span>' : '');
+  const tags = (c.official ? '<span class="tag off">official</span>' : '') + (c.status ? `<span class="tag ${c.status === 'suspected' ? 'w' : 'off'}">${{confirmed: 'Confirmed', reported: 'Reported', suspected: 'Suspected'}[c.status]}</span>` : '') + (c.ai ? '<span class="tag w">AI</span>' : '') + (c.zeroday ? '<span class="tag zd">0-day</span>' : '') + againTag(c);
   return `<div class="it" id="s-${esc(c.id)}"><span class="cat ${c.category}">${CAT[c.category] || 'Other'}</span>
     <div><a class="title" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.title)}</a><span class="lang">${esc((c.lang || '').toUpperCase())}</span>${tags}
-    <div class="sub">${esc(srcs.slice(0, 4).join(', '))}${srcs.length > 4 ? ` +${srcs.length - 4}` : ''}${(c.places || []).length ? ' · ' + esc(c.places.join(', ')) : ''}</div>${more}</div>
+    <div class="sub">${esc(srcs.slice(0, 4).join(', '))}${srcs.length > 4 ? ` +${srcs.length - 4}` : ''}${(c.places || []).length ? ' · ' + esc(placeTxt(c)) : ''}</div>${more}</div>
     <span class="when">${ago(c.last)}</span></div>`;
 }
 // secteur reconnu sur le titre et le résumé (FR, DE, IT, EN) ; une histoire peut en toucher plusieurs
@@ -230,8 +234,14 @@ function renderAttacks() {
   const inc = D.stories.filter(c => c.category === 'incident' && inP(c.first, 14)).sort((a, b) => (b.last || '').localeCompare(a.last || '')).slice(0, 6);
   const infra = D.stories.filter(c => inP(c.first, 30) && inSector(c, 'infra')).sort((a, b) => (b.last || '').localeCompare(a.last || '')).slice(0, 6);
   $('#infra-list').innerHTML = infra.length ? infra.map(c => row(c.title, c.link, true, c.last, [(c.places || []).join(', '), `${(c.sources || []).length} source${(c.sources || []).length > 1 ? 's' : ''}`].filter(Boolean).join(' · '))).join('') : '<div class="empty">No story on critical infrastructure in the last 30 days.</div>';
-  $('#att-ew').innerHTML = inc.length ? inc.map(c => row(c.title, c.link, true, c.last, [(c.places || []).join(', '), `${(c.sources || []).length} source${(c.sources || []).length > 1 ? 's' : ''}`].filter(Boolean).join(' · '))).join('')
+  const sub = c => [placeTxt(c), new Date(c.last) - new Date(c.first) > 3 * 864e5 ? `began ${dshort(c.first)}, covered again` : '', `${(c.sources || []).length} source${(c.sources || []).length > 1 ? 's' : ''}`].filter(Boolean).join(' · ');
+  $('#att-ew').innerHTML = inc.length ? inc.map(c => row(c.title, c.link, true, c.last, sub(c))).join('')
     : emptyOrLate('No Swiss cyberattack reported in the last 14 days.');
+  if (inc.length < 3) {   // a quiet fortnight: the last incidents before it, shown below and never counted
+    const early = D.stories.filter(c => c.category === 'incident' && !inP(c.first, 14)).sort((a, b) => (b.first || '').localeCompare(a.first || '')).slice(0, 3);
+    if (early.length) $('#att-ew').insertAdjacentHTML('beforeend', '<p class="hint" style="margin:12px 0 4px">Earlier · not counted in the last 14 days</p>' +
+      early.map(c => row(c.title, c.link, true, c.first, placeTxt(c))).join(''));
+  }
   const ew = D.stories.filter(c => c.ai && ['incident', 'claim'].includes(c.category) && inP(c.first, 14)).map(c => ({t: c.title, h: c.link, d: c.last, s: (c.sources || []).map(SRC).slice(0, 2).join(', ')}));
   const ai = ((A && A.attacks && A.attacks.ch) || []).map(x => ({t: x.title, h: x.link, d: x.date || x.published, s: 'AI Threat Watch'}));
   const seen = new Set(), all = [...ai, ...ew].filter(x => { const k = x.t.toLowerCase().slice(0, 60); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 6);
@@ -261,6 +271,12 @@ function renderRansomware() {
     kpi('Most active group · 30 d', esc((rw.top30 || {}).group || '–'), (rw.top30 || {}).count ? `${rw.top30.count} claims` : '', 'var(--violet)');
   const wk = rw.weeks || [];
   barChart($('#chart-rw'), wk.map(x => dshort(x.week)), [wk.map(x => x.count)], [CV('--amber')], {h: 220});
+  const l24 = (rw.last24 || []).filter(x => Date.now() - new Date(x.when) < 864e5), r24 = $('#rw-24h');
+  if (r24) {
+    r24.hidden = !l24.length;
+    r24.innerHTML = l24.length ? `<span class="tag w" style="margin:0 6px 0 0">${l24.length} new · 24 h</span>` +
+      l24.map(x => `${esc(x.group)}${x.sector && !/^not\s/i.test(x.sector) ? ' · ' + esc(x.sector) : ''} (${ago(x.when)})`).join(', ') : '';
+  }
   $('#rw-groups').innerHTML = hbars((rw.groups90 || []).slice(0, 8));
   $('#rw-sectors').innerHTML = hbars((rw.sectors90 || []).filter(x => !/^not\s/i.test(x[0])).slice(0, 8));
   const gs = (D.groups || []).slice().sort((a, b) => b.ch90 - a.ch90).slice(0, 9);
