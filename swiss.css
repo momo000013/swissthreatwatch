@@ -59,3 +59,4 @@ nav#nav{flex-wrap:wrap;min-width:0}
 @media (max-width:700px){#rules table{min-width:620px}}
 @media (max-width:700px){#rules table{min-width:0}#rules thead{display:none}#rules tr,#rules td{display:block;text-align:left}#rules tr{padding:10px 0;border-bottom:1px solid var(--line)}#rules td{border:0;padding:3px 0}}
 @media (max-width:700px){#rules .table-wrap{padding-left:16px;padding-right:16px}}
+#rules ul.list{margin:0;padding-left:18px}#rules ul.list li{margin:0 0 6px}

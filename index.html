@@ -21,8 +21,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230d1117%27/%3E%3Cpath d=%27M4 25 12.5 9l5 8.5 3-4.5L28 25z%27 fill=%27none%27 stroke=%27%232dd4bf%27 stroke-width=%272.6%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Swiss Threat Watch","url":"https://swissthreatwatch.ch/","description":"Cyber threat intelligence for Switzerland, updated every hour: incidents by canton, ransomware, AI-driven attacks, phishing, exposure and vulnerabilities.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"The Threat Watch","url":"https://thethreatwatch.com/"}}</script>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=202612221600">
-<link rel="stylesheet" href="swiss.css?v=202612221556">
+<link rel="stylesheet" href="style.css?v=202612221610">
+<link rel="stylesheet" href="swiss.css?v=202612221610">
 </head>
 <body>
 <header class="top">
@@ -211,7 +211,7 @@
   <section id="rules">
     <div class="sec-head">
       <h2>Regulation: who must report what</h2>
-      <p>The main Swiss reporting duties after a cyber incident, checked on 22 December 2026. A short orientation, not legal advice: the official text applies.</p>
+      <p>The main Swiss reporting duties after a cyber incident, last checked on 22 December 2026. A short orientation, not legal advice: the official text applies.</p>
     </div>
     <div class="card table-wrap"><table>
       <thead><tr><th>Who</th><th>What to report</th><th>To whom · deadline</th><th>Official source</th></tr></thead>
@@ -223,6 +223,24 @@
       </tbody>
     </table></div>
     <p class="src"><b>Coming:</b> on 25 September 2026 the Federal Council asked for a draft Cybersecurity Act, to be put into consultation by June 2027; the reporting obligation is to move there. <a href="https://www.bacs.admin.ch/en/26-cybersicherheitsgesetz-en" target="_blank" rel="noopener">Official announcement →</a></p>
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card"><h3>Calendar</h3><ul class="list">
+        <li><b>1 Sep 2023</b> · revised data protection act (FADP) and ordinance (DPO) in force</li>
+        <li><b>17 Oct 2024</b> · EU deadline to transpose NIS2 into national law</li>
+        <li><b>1 Apr 2025</b> · Swiss reporting duty for critical infrastructure in force</li>
+        <li><b>1 Oct 2025</b> · fines apply for not reporting</li>
+        <li><b>11 Sep 2026</b> · EU Cyber Resilience Act: manufacturers must report</li>
+        <li><b>June 2027</b> · draft Swiss Cybersecurity Act due for consultation</li>
+        <li><b>11 Dec 2027</b> · main obligations of the Cyber Resilience Act apply</li>
+      </ul></div>
+      <div class="card"><h3>EU rules that can reach Swiss firms</h3>
+        <p><b>NIS2.</b> Not Swiss law. It can concern a Swiss firm that provides covered services in the EU, and EU customers may ask their suppliers to meet it. <a href="https://digital-strategy.ec.europa.eu/en/policies/nis2-directive" target="_blank" rel="noopener">European Commission →</a></p>
+        <p><b>Cyber Resilience Act.</b> Manufacturers of digital products sold in the EU must report actively exploited vulnerabilities and severe incidents. <a href="https://digital-strategy.ec.europa.eu/en/policies/cra-reporting" target="_blank" rel="noopener">European Commission →</a></p>
+        <h3>A breach notice to the FDPIC contains</h3>
+        <p>Type of breach, time and duration, data and people concerned, consequences and risks, measures taken, contact person (DPO, art. 15). Missing details can follow. Keep a record of the breach for at least two years.</p>
+        <p class="src">Official contacts: <a href="https://www.ncsc.admin.ch/" target="_blank" rel="noopener">NCSC / BACS</a> · <a href="https://www.govcert.ch/" target="_blank" rel="noopener">GovCERT.ch</a> · <a href="https://www.edoeb.admin.ch/" target="_blank" rel="noopener">FDPIC</a> · <a href="https://www.finma.ch/" target="_blank" rel="noopener">FINMA</a></p>
+      </div>
+    </div>
     <div class="card" style="margin-top:16px"><h3>Critical infrastructure · latest incidents, 30 days</h3><div class="mini" id="infra-list"></div><p class="src">Energy, water, transport and telecom stories recognised from their title and summary. <a href="#incidents" onclick="KIND='all';CANTON=null;SECTOR='infra';LIM=12;renderFeed()">All of them →</a></p></div>
   </section>
 
