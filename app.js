@@ -99,7 +99,7 @@ function placesFor() {
     const ix = PL(p); if (!ix) return;
     m[p] = m[p] || {name: p, lat: ix[0], lon: ix[1], canton: ix[2], count: 0, incidents: 0, new: false};
     m[p].count++; if (c.category === 'incident') m[p].incidents++;
-    if (Date.now() - new Date(c.last) < 864e5) m[p].new = true;
+    if (Date.now() - new Date(c.first) < 864e5) m[p].new = true;   // the incident began in the last 24 h (not one more article on an old one)
   }));
   return Object.values(m).sort((a, b) => b.count - a.count);
 }
