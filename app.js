@@ -163,18 +163,45 @@ function storyItem(c) {
     <div class="sub">${esc(srcs.slice(0, 4).join(', '))}${srcs.length > 4 ? ` +${srcs.length - 4}` : ''}${(c.places || []).length ? ' · ' + esc(c.places.join(', ')) : ''}</div>${more}</div>
     <span class="when">${ago(c.last)}</span></div>`;
 }
+// secteur reconnu sur le titre et le résumé (FR, DE, IT, EN) ; une histoire peut en toucher plusieurs
+const SECTORS = [
+  ['health', 'Hospitals & health', /hospital|clinic|medical|patient|h[oô]pita|h[oô]pitaux|clinique|m[eé]dic|spital|klinik|arztpraxis|gesundheit|ospedal|clinica|\bCHUV\b|\bHUG\b/i],
+  ['finance', 'Banks & insurance', /\bbank|banqu|banca|insur|assuranc|versicher|assicuraz|finma|raiffeisen|postfinance|\bUBS\b|fintech|crypto/i],
+  ['public', 'Communes & administration', /commune|municipal|gemeinde|comune|canton|kanton|cantone|administration|verwaltung|amministraz|government|[eé]tat\b|staat|fonctionnaire|police|polizei|polizia|federal|f[eé]d[eé]ral|bundes|parlement|tribunal|justice|justiz/i],
+  ['infra', 'Critical infrastructure', /energ|[eé]lectri|strom|power grid|water|wasserversorg|transports?\b|railway|\bSBB\b|\bCFF\b|airport|a[eé]roport|flughafen|tunnel|telecom|swisscom|sunrise|infrastru/i],
+  ['education', 'Schools & research', /school|universit|[eé]cole|schule|hochschule|scuola|\bEPFL\b|\bETH\b|\bHES\b|research|recherche|forschung/i],
+  ['it', 'IT providers', /IT-Dienstleister|prestataire|it (service )?provider|service informatique|h[eé]bergeur|hosting|software|fornitore it/i],
+  ['business', 'Companies', /rolex|nestl[eé]|restaurant|gastro|hotel|h[oô]tel|shop|boutique|group\b|company|entreprise|soci[eé]t[eé]|firma|unternehmen|azienda|\bPME\b|\bKMU\b|\bSA\b|\bAG\b|retail|galaxus|industri/i],
+];
+let SECTOR = null;
+const inSector = (c, k) => SECTORS.find(s => s[0] === k)[2].test(`${c.title} ${c.summary || ''}`);
+function renderSectors() {
+  const base = D.stories.filter(c => inP(c.first, 30) && (KIND === 'all' || (KIND === 'incident' ? c.category === 'incident' : KIND === 'official' ? c.official : c.ai)));
+  $('#f-sector').innerHTML = `<button class="${SECTOR ? '' : 'on'}" data-v="">All sectors</button>` + SECTORS.map(([k, l]) => `<button class="${SECTOR === k ? 'on' : ''}" data-v="${k}">${l} · ${base.filter(c => inSector(c, k)).length}</button>`).join('');
+  $$('#f-sector button').forEach(b => b.onclick = () => { SECTOR = b.dataset.v || null; LIM = 12; renderFeed(); });
+}
+function renderMonths() {
+  const now = {}, prev = {};
+  D.stories.filter(c => inP(c.first, 60)).forEach(c => storyCantons(c).forEach(k => { const m = inP(c.first, 30) ? now : prev; m[k] = (m[k] || 0) + 1; }));
+  const keys = [...new Set([...Object.keys(now), ...Object.keys(prev)])].sort((a, b) => (now[b] || 0) - (now[a] || 0));
+  // pas de comparaison tant que l'historique ne couvre pas la période précédente
+  const enough = D.stories.some(c => !inP(c.first, 45));
+  $('#cmonth').innerHTML = `<thead><tr><th>Canton</th><th class="num">Last 30 d</th><th class="num">30 d before</th><th class="num">Change</th></tr></thead><tbody>${keys.slice(0, 26).map(k => { const d = (now[k] || 0) - (prev[k] || 0); return `<tr><td>${esc(CANTONS[k] || k)}</td><td class="num">${now[k] || 0}</td><td class="num">${enough ? prev[k] || 0 : '–'}</td><td class="num">${!enough ? '–' : d > 0 ? '▲ +' + d : d < 0 ? '▼ ' + d : '='}</td></tr>`; }).join('')}</tbody>`;
+}
 function feedStories() {
   let s = D.stories.slice();
   if (KIND === 'incident') s = s.filter(c => c.category === 'incident');
   else if (KIND === 'official') s = s.filter(c => c.official);
   else if (KIND === 'ai') s = s.filter(c => c.ai);
   if (CANTON) s = s.filter(c => storyCantons(c).has(CANTON));
+  if (SECTOR) s = s.filter(c => inSector(c, SECTOR));
   return s.sort((a, b) => (b.last || '').localeCompare(a.last || ''));
 }
 function renderFeed() {
   $$('#f-kind button').forEach(b => b.classList.toggle('on', b.dataset.v === KIND));
   const ch = $('#f-canton'); ch.hidden = !CANTON;
   if (CANTON) { ch.innerHTML = `📍 ${esc(CANTONS[CANTON] || CANTON)} <button aria-label="Remove canton filter">✕</button>`; $('button', ch).onclick = () => { CANTON = null; renderFeed(); renderCantons(); }; }
+  renderSectors();
   const s = feedStories();
   $('#feed').innerHTML = s.length ? s.slice(0, LIM).map(storyItem).join('') : '<div class="empty">Nothing in the last 90 days for this filter.</div>';
   const b = $('#feed-more'); b.hidden = s.length <= 12;
@@ -409,7 +436,7 @@ function openFromUrl() {
 }
 function renderAll() {
   const safe = f => { try { f(); } catch (e) { console.error(f.name, e); } };
-  [renderHead, renderNow, renderTicker, renderAttacks, renderStealers, renderNotes, renderCantons, renderFeed, renderAI, renderRansomware, renderPhishing, renderExposure, renderVulns, renderWeb, openFromUrl].forEach(safe);
+  [renderHead, renderNow, renderTicker, renderAttacks, renderStealers, renderNotes, renderCantons, renderMonths, renderFeed, renderAI, renderRansomware, renderPhishing, renderExposure, renderVulns, renderWeb, openFromUrl].forEach(safe);
 }
 $$('#period button').forEach(b => b.onclick = () => { PERIOD = +b.dataset.v; $$('#period button').forEach(x => x.classList.toggle('on', x === b)); renderCantons(); });
 $$('#metric button').forEach(b => b.onclick = () => { METRIC = b.dataset.v; $$('#metric button').forEach(x => x.classList.toggle('on', x === b)); renderCantons(); });

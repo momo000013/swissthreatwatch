@@ -21,8 +21,8 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230d1117%27/%3E%3Cpath d=%27M4 25 12.5 9l5 8.5 3-4.5L28 25z%27 fill=%27none%27 stroke=%27%232dd4bf%27 stroke-width=%272.6%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Swiss Threat Watch","url":"https://swissthreatwatch.ch/","description":"Cyber threat intelligence for Switzerland, updated every hour: incidents by canton, ransomware, AI-driven attacks, phishing, exposure and vulnerabilities.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"The Threat Watch","url":"https://thethreatwatch.com/"}}</script>
 <link rel="stylesheet" href="/fonts/fonts.css">
-<link rel="stylesheet" href="style.css?v=202612211340">
-<link rel="stylesheet" href="swiss.css?v=202612211340">
+<link rel="stylesheet" href="style.css?v=202612221000">
+<link rel="stylesheet" href="swiss.css?v=202612221000">
 </head>
 <body>
 <header class="top">
@@ -83,6 +83,7 @@
       <div class="card"><div class="legend" id="cmap-legend" style="margin:0 0 10px"></div><div id="cmap"><div class="empty">Loading…</div></div></div>
       <div class="card table-wrap"><table id="ctable"></table></div>
     </div>
+    <details class="card table-wrap" style="margin-top:16px"><summary><b>Month against month, canton by canton</b></summary><table id="cmonth"></table><p class="hint">Stories naming the canton. History starts when collection started, so older figures can be incomplete.</p></details>
   </section>
 
   <section id="incidents">
@@ -94,6 +95,7 @@
       <div class="seg" id="f-kind"><button data-v="incident" class="on">Incidents</button><button data-v="official">Official alerts</button><button data-v="ai">AI</button><button data-v="all">All news</button></div>
       <span class="fchip" id="f-canton" hidden></span>
     </div>
+    <div class="filters"><div class="seg" id="f-sector" style="flex-wrap:wrap"></div></div>
     <div class="list" id="feed"></div>
     <button class="more" id="feed-more" hidden></button>
     <div class="card" style="margin-top:16px">
@@ -226,7 +228,7 @@
 <dialog id="sdlg"><input id="sq" type="search" placeholder="Search Swiss news, cantons, CVEs, ransomware groups, phishing…" autocomplete="off"><div id="sres"></div><p class="hint" style="margin:10px 0 0">↑ ↓ to move · Enter to open · Esc to close</p></dialog>
 <dialog id="gdlg"><div id="gdlg-body"></div><form method="dialog"><button class="more">Close</button></form></dialog>
 <button id="totop" aria-label="Back to top" title="Back to top">↑</button>
-<script src="app.js?v=202612211340"></script>
+<script src="app.js?v=202612221000"></script>
 <script data-goatcounter="https://thethreatwatch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
