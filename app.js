@@ -221,6 +221,8 @@ function renderFeed() {
 function renderAttacks() {
   const row = (title, href, ext, date, sub) => `<div class="row"><div><a href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(title)}</a><small>${esc(sub)}</small></div><span class="when">${date ? ago(date) : ''}</span></div>`;
   const inc = D.stories.filter(c => c.category === 'incident' && inP(c.first, 14)).sort((a, b) => (b.last || '').localeCompare(a.last || '')).slice(0, 6);
+  const infra = D.stories.filter(c => inP(c.first, 30) && inSector(c, 'infra')).sort((a, b) => (b.last || '').localeCompare(a.last || '')).slice(0, 6);
+  $('#infra-list').innerHTML = infra.length ? infra.map(c => row(c.title, c.link, true, c.last, [(c.places || []).join(', '), `${(c.sources || []).length} source${(c.sources || []).length > 1 ? 's' : ''}`].filter(Boolean).join(' · '))).join('') : '<div class="empty">No story on critical infrastructure in the last 30 days.</div>';
   $('#att-ew').innerHTML = inc.length ? inc.map(c => row(c.title, c.link, true, c.last, [(c.places || []).join(', '), `${(c.sources || []).length} source${(c.sources || []).length > 1 ? 's' : ''}`].filter(Boolean).join(' · '))).join('')
     : '<div class="empty">No Swiss cyberattack reported in the last 14 days.</div>';
   const ew = D.stories.filter(c => c.ai && ['incident', 'claim'].includes(c.category) && inP(c.first, 14)).map(c => ({t: c.title, h: c.link, d: c.last, s: (c.sources || []).map(SRC).slice(0, 2).join(', ')}));

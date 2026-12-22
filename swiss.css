@@ -49,3 +49,12 @@ nav#nav{overflow:visible}
 
 .vt{font:600 10px var(--mono,monospace);margin-left:6px;opacity:.7;white-space:nowrap}
 .vt:hover{opacity:1}
+
+/* 22.12 : l'en-tête ne doit jamais élargir la page (téléphone et portable) */
+.top{flex-wrap:wrap;row-gap:6px}
+nav#nav{flex-wrap:wrap;min-width:0}
+@media (max-width:1350px){.top nav#nav{order:9;flex-basis:100%}.top .pulse{margin-left:auto}}
+@media (max-width:900px){.top .dd{position:static}.top .dd::after{display:none}.top .ddm{left:16px;right:16px;top:calc(100% - 4px)}.top .brand span{display:none}.top nav#nav{flex-wrap:nowrap;overflow-x:auto}.top .pulse{margin-left:0}}
+#rules td{vertical-align:top}
+@media (max-width:700px){#rules table{min-width:620px}}
+@media (max-width:700px){#rules table{min-width:0}#rules thead{display:none}#rules tr,#rules td{display:block;text-align:left}#rules tr{padding:10px 0;border-bottom:1px solid var(--line)}#rules td{border:0;padding:3px 0}}
