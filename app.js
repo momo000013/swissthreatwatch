@@ -33,6 +33,13 @@ function ago(iso) {
   if (s < 86400) return `${Math.round(s / 3600)} h ago`;
   const d = Math.round(s / 86400); return d === 1 ? 'yesterday' : `${d} days ago`;
 }
+
+/* données en retard (R6) : la collecte tourne toutes les 30 min ; au-delà de LATE_H heures sans mise à jour, le site le dit,
+   pour que « aucun incident » ne soit jamais confondu avec « collecte arrêtée » */
+const LATE_H = 2;
+const isLate = () => !!(D && D.generated) && Date.now() - Date.parse(D.generated) > LATE_H * 3600e3;
+const lateWhen = () => new Date(D.generated).toLocaleString('en-GB', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
+const emptyOrLate = msg => isLate() ? `<div class="empty"><b>Data late</b>: last update ${lateWhen()}. ${msg} (in the data we have)</div>` : `<div class="empty">${msg}</div>`;
 const dshort = iso => new Date(iso).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'});
 const kpi = (l, v, s = '', c = 'var(--violet)') => `<div class="kpi" style="--c:${c}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
 function hbars(rows) {
@@ -68,8 +75,8 @@ const sevC = v => v >= 9 ? 'crit' : v >= 7 ? 'high' : '';
 /* ---------- en-tête et chiffres clés ---------- */
 function renderHead() {
   const p = $('#pulse'), st = D.status || {};
-  p.className = 'pulse ' + (st.state || 'operational');
-  $('span', p).textContent = `${st.sources_ok}/${st.sources_total} sources · ${ago(D.generated)}`;
+  p.className = 'pulse ' + (isLate() ? 'degraded' : (st.state || 'operational'));
+  $('span', p).textContent = isLate() ? `Data late · last update ${ago(D.generated)}` : `${st.sources_ok}/${st.sources_total} sources · ${ago(D.generated)}`;
   const s30 = D.stories.filter(c => inP(c.first, 30)), inc30 = s30.filter(c => c.category === 'incident').length;
   const rw = D.ransomware || {}, w = rw.world || {}, cf = D.cloudflare || {}, ph = (D.phishing || {}).ch || {};
   $('#kpis').innerHTML =
@@ -208,7 +215,7 @@ function renderFeed() {
   if (CANTON) { ch.innerHTML = `📍 ${esc(CANTONS[CANTON] || CANTON)} <button aria-label="Remove canton filter">✕</button>`; $('button', ch).onclick = () => { CANTON = null; renderFeed(); renderCantons(); }; }
   renderSectors();
   const s = feedStories();
-  $('#feed').innerHTML = s.length ? s.slice(0, LIM).map(storyItem).join('') : '<div class="empty">Nothing in the last 90 days for this filter.</div>';
+  $('#feed').innerHTML = s.length ? s.slice(0, LIM).map(storyItem).join('') : emptyOrLate('Nothing in the last 90 days for this filter.');
   const b = $('#feed-more'); b.hidden = s.length <= 12;
   b.textContent = LIM >= s.length ? 'Show fewer' : `Show more (${s.length - LIM} left)`;
   b.onclick = () => { LIM = LIM >= s.length ? 12 : LIM + 24; renderFeed(); };
@@ -224,7 +231,7 @@ function renderAttacks() {
   const infra = D.stories.filter(c => inP(c.first, 30) && inSector(c, 'infra')).sort((a, b) => (b.last || '').localeCompare(a.last || '')).slice(0, 6);
   $('#infra-list').innerHTML = infra.length ? infra.map(c => row(c.title, c.link, true, c.last, [(c.places || []).join(', '), `${(c.sources || []).length} source${(c.sources || []).length > 1 ? 's' : ''}`].filter(Boolean).join(' · '))).join('') : '<div class="empty">No story on critical infrastructure in the last 30 days.</div>';
   $('#att-ew').innerHTML = inc.length ? inc.map(c => row(c.title, c.link, true, c.last, [(c.places || []).join(', '), `${(c.sources || []).length} source${(c.sources || []).length > 1 ? 's' : ''}`].filter(Boolean).join(' · '))).join('')
-    : '<div class="empty">No Swiss cyberattack reported in the last 14 days.</div>';
+    : emptyOrLate('No Swiss cyberattack reported in the last 14 days.');
   const ew = D.stories.filter(c => c.ai && ['incident', 'claim'].includes(c.category) && inP(c.first, 14)).map(c => ({t: c.title, h: c.link, d: c.last, s: (c.sources || []).map(SRC).slice(0, 2).join(', ')}));
   const ai = ((A && A.attacks && A.attacks.ch) || []).map(x => ({t: x.title, h: x.link, d: x.date || x.published, s: 'AI Threat Watch'}));
   const seen = new Set(), all = [...ai, ...ew].filter(x => { const k = x.t.toLowerCase().slice(0, 60); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 6);
@@ -441,9 +448,25 @@ function openFromUrl() {
     <ul class="plain">${(c.articles || []).map(a => `<li><a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title)}</a> <span class="desc">· ${esc(SRC(a.source))}</span></li>`).join('')}</ul>`;
   $('#gdlg').showModal();
 }
+
+/* annonces obligatoires au NCSC (R3) : chiffres officiels par mois, cachés tant qu'il n'y en a pas */
+function renderOfcs() {
+  const o = D.ofcs_reports || {}, card = $('#ofcs-card');
+  if (!card) return;
+  card.hidden = !o.ok;
+  if (!o.ok) return;
+  const rows = o.months.slice(-12);
+  const mlabel = k => new Date(k + '-01T12:00:00Z').toLocaleDateString('en-GB', {month: 'short', year: '2-digit'});
+  const ml = k => new Date(k + '-01T12:00:00Z').toLocaleDateString('en-GB', {month: 'long', year: 'numeric'});
+  const prev = o.months.length > 1 ? o.months[o.months.length - 2].count : null;
+  $('#ofcs-sum').innerHTML = `<b>${fmt(o.last.count)}</b> attacks reported in ${ml(o.last.month)}${prev != null ? ` ${delta(o.last.count, prev)} vs the month before` : ''}.`;
+  barChart($('#chart-ofcs'), rows.map(r => mlabel(r.month)), [rows.map(r => r.count)], [CV('--violet')], {h: 200});
+  $('#ofcs-types').innerHTML = (o.types || []).length ? `<h4 style="margin:0 0 6px">Types of attack · ${esc(o.types_year)} (%)</h4>` + hbars(o.types.map(t => [t.type, t.percent])) : '';
+  $('#ofcs-when').textContent = o.read_at ? `Figures checked ${dshort(o.read_at)}.` : '';
+}
 function renderAll() {
   const safe = f => { try { f(); } catch (e) { console.error(f.name, e); } };
-  [renderHead, renderNow, renderTicker, renderAttacks, renderStealers, renderNotes, renderCantons, renderMonths, renderFeed, renderAI, renderRansomware, renderPhishing, renderExposure, renderVulns, renderWeb, openFromUrl].forEach(safe);
+  [renderHead, renderNow, renderTicker, renderAttacks, renderStealers, renderNotes, renderCantons, renderMonths, renderFeed, renderAI, renderRansomware, renderPhishing, renderExposure, renderVulns, renderWeb, renderOfcs, openFromUrl].forEach(safe);
 }
 $$('#period button').forEach(b => b.onclick = () => { PERIOD = +b.dataset.v; $$('#period button').forEach(x => x.classList.toggle('on', x === b)); renderCantons(); });
 $$('#metric button').forEach(b => b.onclick = () => { METRIC = b.dataset.v; $$('#metric button').forEach(x => x.classList.toggle('on', x === b)); renderCantons(); });

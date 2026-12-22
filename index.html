@@ -241,6 +241,9 @@
         <p class="src">Official contacts: <a href="https://www.ncsc.admin.ch/" target="_blank" rel="noopener">NCSC / BACS</a> · <a href="https://www.govcert.ch/" target="_blank" rel="noopener">GovCERT.ch</a> · <a href="https://www.edoeb.admin.ch/" target="_blank" rel="noopener">FDPIC</a> · <a href="https://www.finma.ch/" target="_blank" rel="noopener">FINMA</a></p>
       </div>
     </div>
+    <div class="card" style="margin-top:16px" id="ofcs-card" hidden><h3>Attacks reported to the NCSC under the legal duty · per month</h3>
+      <p class="hint" id="ofcs-sum" style="margin:0 0 8px"></p><div id="chart-ofcs" class="chart"></div><div id="ofcs-types" style="margin-top:12px"></div>
+      <p class="src">Official figures of the National Cyber Security Centre (NCSC / BACS): every cyberattack that operators of critical infrastructure had to report. Many of them never reach the press. <span id="ofcs-when"></span> <a href="https://www.bacs.admin.ch/en/statistics-reporting-obligation" target="_blank" rel="noopener">Official statistics →</a></p></div>
     <div class="card" style="margin-top:16px"><h3>Critical infrastructure · latest incidents, 30 days</h3><div class="mini" id="infra-list"></div><p class="src">Energy, water, transport and telecom stories recognised from their title and summary. <a href="#incidents" onclick="KIND='all';CANTON=null;SECTOR='infra';LIM=12;renderFeed()">All of them →</a></p></div>
   </section>
 
@@ -260,12 +263,12 @@
   <p class="srcnote">Content is collected automatically from public sources and depends on their accuracy and availability; always check the original source before acting. <a href="privacy.html#6">Disclaimer</a> · <a href="methodology.html">Methodology</a>.</p>
   <span style="display:none" data-ref="ttw-ch">ttw-ch-swissthreatwatch</span><span>Swiss Threat Watch · <a href="mailto:contact@swissthreatwatch.ch">contact@swissthreatwatch.ch</a></span>
   <span style="margin-left:auto"><a href="https://x.com/TheThreatWatch" target="_blank" rel="noopener me" aria-label="Follow The Threat Watch on X" style="display:inline-block;padding:3px 10px;border:1px solid currentColor;border-radius:999px;text-decoration:none;font-weight:600;margin-right:8px">𝕏 Follow</a> <a href="https://www.linkedin.com/company/thethreatwatch/" target="_blank" rel="noopener me" aria-label="The Threat Watch on LinkedIn" style="display:inline-block;padding:3px 10px;border:1px solid currentColor;border-radius:999px;text-decoration:none;font-weight:600;margin-right:8px">in Follow</a> <a class="bmc" href="https://buymeacoffee.com/thethreatwatch" target="_blank" rel="noopener" style="display:inline-block;padding:3px 10px;border:1px solid currentColor;border-radius:999px;text-decoration:none;font-weight:600">🍕 Support us · helps cover hosting costs</a></span>
-  <span style="flex-basis:100%">Part of <a href="https://thethreatwatch.com/">The Threat Watch</a> · <a href="https://exploitwatch.net/">ExploitWatch</a> · <a href="https://aithreatwatch.net/">AI Threat Watch</a> · <a href="https://cyberlabx.ch/">CyberLabX</a> · <a href="privacy.html">Privacy &amp; disclaimer</a> · <a href="privacy.html#terms">Terms of use</a> · Headlines © their publishers · No tracking</span>
+  <span style="flex-basis:100%">Part of <a href="https://thethreatwatch.com/">The Threat Watch</a> · <a href="https://exploitwatch.net/">ExploitWatch</a> · <a href="https://aithreatwatch.net/">AI Threat Watch</a> · <a href="https://cyberlabx.ch/">CyberLabX</a> · <a href="https://thethreatwatch.com/changelog.html">What's new</a> · <a href="privacy.html">Privacy &amp; disclaimer</a> · <a href="privacy.html#terms">Terms of use</a> · Headlines © their publishers · No tracking</span>
 </footer>
 <dialog id="sdlg"><input id="sq" type="search" placeholder="Search Swiss news, cantons, CVEs, ransomware groups, phishing…" autocomplete="off"><div id="sres"></div><p class="hint" style="margin:10px 0 0">↑ ↓ to move · Enter to open · Esc to close</p></dialog>
 <dialog id="gdlg"><div id="gdlg-body"></div><form method="dialog"><button class="more">Close</button></form></dialog>
 <button id="totop" aria-label="Back to top" title="Back to top">↑</button>
-<script src="app.js?v=202612221552"></script>
+<script src="app.js?v=202612221800"></script>
 <script data-goatcounter="https://thethreatwatch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
