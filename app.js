@@ -157,7 +157,7 @@ function renderCantons() {
 function storyItem(c) {
   const srcs = (c.sources || []).map(SRC), arts = c.articles || [];
   const more = arts.length > 1 ? `<details><summary>${arts.length} articles · ${srcs.length} sources</summary><ul>${arts.map(a => `<li><a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title)}</a> · ${esc(SRC(a.source))} · ${ago(a.published)}</li>`).join('')}</ul></details>` : '';
-  const tags = (c.official ? '<span class="tag off">official</span>' : '') + (c.ai ? '<span class="tag w">AI</span>' : '') + (c.zeroday ? '<span class="tag zd">0-day</span>' : '');
+  const tags = (c.official ? '<span class="tag off">official</span>' : '') + (c.status ? `<span class="tag ${c.status === 'suspected' ? 'w' : 'off'}">${{confirmed: 'Confirmed', reported: 'Reported', suspected: 'Suspected'}[c.status]}</span>` : '') + (c.ai ? '<span class="tag w">AI</span>' : '') + (c.zeroday ? '<span class="tag zd">0-day</span>' : '');
   return `<div class="it" id="s-${esc(c.id)}"><span class="cat ${c.category}">${CAT[c.category] || 'Other'}</span>
     <div><a class="title" href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.title)}</a><span class="lang">${esc((c.lang || '').toUpperCase())}</span>${tags}
     <div class="sub">${esc(srcs.slice(0, 4).join(', '))}${srcs.length > 4 ? ` +${srcs.length - 4}` : ''}${(c.places || []).length ? ' · ' + esc(c.places.join(', ')) : ''}</div>${more}</div>

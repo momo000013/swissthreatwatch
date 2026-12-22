@@ -1,0 +1,23 @@
+name: Static figures
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  figures:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 .github/scripts/static_figures.py
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "Swiss Threat Watch"; git config user.email "contact@thethreatwatch.com"
+          git diff --quiet index.html && exit 0
+          git commit -qm "figures update" index.html
+          git pull -q --rebase && git push -q
+          gh api -X POST repos/${{ github.repository }}/pages/builds
