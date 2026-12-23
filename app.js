@@ -11,7 +11,8 @@ const CANTONS = {AG: 'Aargau', AI: 'Appenzell I.', AR: 'Appenzell A.', BE: 'Bern
 let D = null, A = null, CMAP = null, PERIOD = 7, METRIC = 'news', KIND = 'incident', CANTON = null, LIM = 12;
 const SRC = s => ((D && D.source_names) || {})[s] || s;
 const span = (d = PERIOD) => d === 1 ? '24 hours' : `${d} days`;
-const inP = (iso, days = PERIOD) => Date.now() - new Date(iso) <= days * 864e5;
+const inP = (iso, days = PERIOD) => { const s = String(iso || '');   // a date without an hour (CISA KEV): whole calendar days, same count as The Threat Watch
+  return s.length === 10 ? s >= new Date(Date.now() - days * 864e5).toISOString().slice(0, 10) : Date.now() - new Date(s) <= days * 864e5; };
 const PL = n => (D.place_index || {})[n];
 
 /* lien « vérifier sur VirusTotal » (simple lien vers leur site, aucune donnée de leur API) */
@@ -370,6 +371,9 @@ function renderTicker() {
   ((D.phishing || {}).items || []).slice(0, 3).forEach(i => items.push({k: 'alert', l: 'PHISHING', t: `${i.domain} imitates ${i.brand}`, u: '#phishing', d: i.first || D.generated}));
   const ph = (D.phishing || {}).ch || {};
   if (ph.active) items.push({k: 'alert', l: 'PHISHING', t: `${ph.active} active domains imitating Swiss brands`, u: '#phishing', d: D.generated});
+  // the same attack never runs twice in the band
+  const news = oneEach(items.filter(i => ['INCIDENT', 'AI', 'AI ATTACK'].includes(i.l)));
+  items.splice(0, items.length, ...items.filter(i => !['INCIDENT', 'AI', 'AI ATTACK'].includes(i.l) || news.includes(i)));
   items.sort((a, b) => String(b.d).localeCompare(String(a.d)));
   if (!items.length) { $('#ticker').hidden = true; return; }
   const h = items.map(i => `<a href="${esc(i.u)}"${i.u.startsWith('#') ? '' : ' target="_blank" rel="noopener"'}><span class="k ${i.k}">${esc(i.l)}</span>${esc(i.t)}</a>`).join('');
