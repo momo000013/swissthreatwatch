@@ -60,3 +60,14 @@ nav#nav{flex-wrap:wrap;min-width:0}
 @media (max-width:700px){#rules table{min-width:0}#rules thead{display:none}#rules tr,#rules td{display:block;text-align:left}#rules tr{padding:10px 0;border-bottom:1px solid var(--line)}#rules td{border:0;padding:3px 0}}
 @media (max-width:700px){#rules .table-wrap{padding-left:16px;padding-right:16px}}
 #rules ul.list{margin:0;padding-left:18px}#rules ul.list li{margin:0 0 6px}
+
+/* 23.12 : barre du haut centrée sur la même largeur que la page, une seule ligne, tout à la même hauteur */
+.top{flex-wrap:wrap;row-gap:6px;gap:6px 14px;padding-left:max(28px,calc((100% - 1320px)/2 + 28px));padding-right:max(28px,calc((100% - 1320px)/2 + 28px))}
+.top nav#nav{overflow:visible;align-items:center;justify-content:center;flex:1 0 auto;min-width:0}
+.top nav#nav>a,.top .dd>button{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 8px;font-size:13px;line-height:1;box-sizing:border-box}
+.top .dd{display:flex;align-items:center}
+.top .sbtn{flex:none}
+@media (min-width:901px){.top .brand span,.top .sbtn kbd,.top #wallbtn span{display:none}}
+@media (min-width:1351px){.top{flex-wrap:nowrap}.top nav#nav{flex-wrap:nowrap}.top .pulse{flex:0 1 auto;min-width:0;font-size:11px}.top .pulse span{overflow:hidden;text-overflow:ellipsis}.top .pulse i{flex:none}}
+@media (min-width:901px) and (max-width:1350px){.top nav#nav{order:9;flex:1 1 100%;flex-wrap:wrap}.top .pulse{margin-left:auto}.top .sbtn:first-of-type{margin-left:auto}.top .pulse{margin-left:0}}
+@media (max-width:900px){.top{padding-left:16px;padding-right:16px;gap:6px 12px}.top nav#nav{order:9;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}.top .brand span,.top #wallbtn{display:none}.top .sbtn{margin-left:auto}}
