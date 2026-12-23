@@ -247,15 +247,27 @@ function renderAttacks() {
   }
   const ew = D.stories.filter(c => c.ai && ['incident', 'claim'].includes(c.category) && inP(c.first, 14)).map(c => ({t: c.title, h: c.link, d: c.last, s: (c.sources || []).map(SRC).slice(0, 2).join(', ')}));
   const ai = ((A && A.attacks && A.attacks.ch) || []).map(x => ({t: x.title, h: x.link, d: x.date || x.published, s: 'AI Threat Watch'}));
-  const seen = new Set(), all = [...ai, ...ew].filter(x => { const k = x.t.toLowerCase().slice(0, 60); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 6);
+  const all = oneEach([...ew, ...ai]).sort((a, b) => String(b.d || '').localeCompare(String(a.d || ''))).slice(0, 6);
   $('#att-ai').innerHTML = all.length ? all.map(x => row(x.t, x.h, true, x.d, x.s)).join('') : '<div class="empty">No AI-driven attack reported in Switzerland in the last 14 days.</div>';
+}
+
+/* same attack told by both feeds (« La Vaudoise… » / « Cyberattaque Vaudoise… »): one line. Same organisation name within 5 days */
+const NOT_ORG = /^(cyber.*|hacker.*|hack.*|angriff.*|attacke|attaque.*|attack.*|daten.*|donn.*|data|mehr|opfer|europa|europe|swiss|suisse|schweiz.*|switzerland|svizzera|assurances?|versicherung|banks?|banque|insurance|threats?|breaks|record|assisted|intensify|artificial|intelligence|lausanne|gen[eè]ve|geneva|genf|zurich|z[uü]rich|basel|b[aâ]le|bern|berne|valais|wallis|luzern|lucerne|lugano|ticino|tessin|vaud|winterthur|anche|nach|kunden|unternehmen)$/i;
+const orgNames = t => new Set((String(t).match(/[A-ZÀ-Ý][A-Za-zÀ-ÿ&]{3,}/g) || []).filter(w => !NOT_ORG.test(w)).map(w => w.toLowerCase()));
+function oneEach(rows) {   // rows: {t, d}; the first one wins
+  const kept = [];
+  rows.forEach(x => {
+    const n = orgNames(x.t), k = x.t.toLowerCase().slice(0, 60);
+    if (!kept.some(y => y.k === k || (Math.abs(new Date(x.d) - new Date(y.x.d)) < 5 * 864e5 && [...n].some(w => y.n.has(w))))) kept.push({x, n, k});
+  });
+  return kept.map(y => y.x);
 }
 
 /* ---------- IA ---------- */
 function renderAI() {
   const ew = D.stories.filter(c => c.ai && ['incident', 'claim'].includes(c.category)).map(c => ({title: c.title, link: '#s-' + c.id, ext: false, date: c.last, src: (c.sources || []).map(SRC).slice(0, 2).join(', ')}));
   const ai = ((A && A.attacks && A.attacks.ch) || []).map(x => ({title: x.title, link: x.link, ext: true, date: x.date || x.published, src: 'AI Threat Watch'}));
-  const seen = new Set(), rows = [...ai, ...ew].filter(x => { const k = x.title.toLowerCase().slice(0, 60); if (seen.has(k)) return false; seen.add(k); return true; })
+  const rows = oneEach([...ew, ...ai].map(x => ({...x, t: x.title, d: x.date})))
     .sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).slice(0, 8);
   $('#ai-ch').innerHTML = rows.length ? rows.map(x => `<div class="row"><div><a href="${esc(x.link)}"${x.ext ? ' target="_blank" rel="noopener"' : ` onclick="KIND='ai';CANTON=null;LIM=12;renderFeed()"`}>${esc(x.title)}</a><small>${esc(x.src)}</small></div><span class="when">${x.date ? ago(x.date) : ''}</span></div>`).join('')
     : '<div class="empty">No AI-related Swiss story in the last 90 days.</div>';
