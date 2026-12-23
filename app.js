@@ -10,6 +10,7 @@ const CAT = {incident: 'Incident', claim: 'Claimed · not confirmed', law: 'Law 
 const CANTONS = {AG: 'Aargau', AI: 'Appenzell I.', AR: 'Appenzell A.', BE: 'Bern', BL: 'Basel-Land', BS: 'Basel-Stadt', FR: 'Fribourg', GE: 'Geneva', GL: 'Glarus', GR: 'Graubünden', JU: 'Jura', LU: 'Lucerne', NE: 'Neuchâtel', NW: 'Nidwalden', OW: 'Obwalden', SG: 'St. Gallen', SH: 'Schaffhausen', SO: 'Solothurn', SZ: 'Schwyz', TG: 'Thurgau', TI: 'Ticino', UR: 'Uri', VD: 'Vaud', VS: 'Valais', ZG: 'Zug', ZH: 'Zurich'};
 let D = null, A = null, CMAP = null, PERIOD = 7, METRIC = 'news', KIND = 'incident', CANTON = null, LIM = 12;
 const SRC = s => ((D && D.source_names) || {})[s] || s;
+const span = (d = PERIOD) => d === 1 ? '24 hours' : `${d} days`;
 const inP = (iso, days = PERIOD) => Date.now() - new Date(iso) <= days * 864e5;
 const PL = n => (D.place_index || {})[n];
 
@@ -132,7 +133,7 @@ function cantonMap(counts, places) {
     const b = pa.getBBox(); if (b.width < 28 && v.stories < max / 3) return;
     lbl.insertAdjacentHTML('beforeend', `<text x="${(b.x + b.width / 2).toFixed(0)}" y="${(b.y + b.height / 2 + 5).toFixed(0)}" text-anchor="middle">${k} · ${v.stories}</text>`); });
   $$('.pin', svg).forEach(g => g.onclick = () => pickCanton(g.dataset.c));
-  $('#cmap-legend').innerHTML = `<span class="grad"><i></i> fewer → more stories · ${PERIOD} days</span><span><i class="pinlg"></i> organisation attacked</span><span class="off">click a canton to see its news · map © swisstopo</span>`;
+  $('#cmap-legend').innerHTML = `<span class="grad"><i></i> fewer → more stories · ${span()}</span><span><i class="pinlg"></i> organisation attacked</span><span class="off">click a canton to see its news · map © swisstopo</span>`;
 }
 function renderCantons() {
   const counts = cantonCounts();
@@ -154,9 +155,9 @@ function renderCantons() {
   }
   const rows = Object.entries(counts).sort((a, b) => b[1].stories - a[1].stories);
   const what = METRIC === 'inc' ? 'Attacks' : METRIC === 'ai' ? 'AI stories' : 'Stories';
-  $('#ctable').innerHTML = `<thead><tr><th>#</th><th>Canton</th><th class="num">${what} · ${PERIOD}d</th><th class="num">Incidents</th><th>Locations named</th></tr></thead><tbody>${
+  $('#ctable').innerHTML = `<thead><tr><th>#</th><th>Canton</th><th class="num">${what} · ${PERIOD === 1 ? '24h' : PERIOD + 'd'}</th><th class="num">Incidents</th><th>Locations named</th></tr></thead><tbody>${
     rows.length ? rows.map(([k, v], i) => `<tr class="crow" data-c="${k}" style="cursor:pointer"><td class="num">${i + 1}</td><td>${esc(CANTONS[k] || k)} <span class="off">${k}</span></td><td class="num">${v.stories}</td><td class="num">${v.incidents || '–'}</td><td class="desc">${esc([...v.places].join(', ') || '–')}</td></tr>`).join('')
-    : `<tr><td colspan="5"><div class="empty">No canton named in the last ${PERIOD} days${METRIC === 'ai' ? ' for AI-driven attacks: try 30 or 90 days' : ''}.</div></td></tr>`}</tbody>`;
+    : `<tr><td colspan="5"><div class="empty">No canton named in the last ${span()}${METRIC === 'ai' ? ' for AI-driven attacks: try 30 or 90 days' : ''}.</div></td></tr>`}</tbody>`;
   $$('#ctable .crow').forEach(r => r.onclick = () => pickCanton(r.dataset.c));
 }
 
