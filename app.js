@@ -159,7 +159,7 @@ function renderCantons() {
     rows.length ? rows.map(([k, v], i) => `<tr class="crow" data-c="${k}" style="cursor:pointer"><td class="num">${i + 1}</td><td>${esc(CANTONS[k] || k)} <span class="off">${k}</span></td><td class="num">${v.stories}</td><td class="num">${v.incidents || '–'}</td><td class="desc">${esc([...v.places].join(', ') || '–')}</td></tr>`).join('')
     : `<tr><td colspan="5"><div class="empty">No canton named in the last ${span()}${METRIC === 'ai' ? ' for AI-driven attacks: try 30 or 90 days' : ''}.</div></td></tr>`}</tbody>`;
   const all = D.stories.filter(c => inP(c.first) && MFILT(c)), loc = all.filter(c => storyCantons(c).size).length, w1 = METRIC === 'inc' ? ['incident', 'incidents'] : METRIC === 'ai' ? ['AI-related story', 'AI-related stories'] : ['story', 'stories'];
-  $('#ctable').insertAdjacentHTML('beforeend', `<tbody><tr><td colspan="5"><p class="hint" style="margin:8px 0 0">${loc} of ${all.length} Swiss ${w1[all.length === 1 ? 0 : 1]} name${loc === 1 ? 's' : ''} a canton or a place · ${span()}. The others concern the whole country or give no location, so they are not on the map.</p></td></tr></tbody>`);
+  $('#ctable').insertAdjacentHTML('beforeend', `<tbody><tr><td colspan="5"><p class="hint" style="margin:8px 0 0">${loc} of ${all.length} Swiss ${w1[all.length === 1 ? 0 : 1]} name${loc === 1 ? 's' : ''} a canton or a place · ${span()}.${loc < all.length ? ' The others concern the whole country or give no location, so they are not on the map.' : ''}</p></td></tr></tbody>`);
   $$('#ctable .crow').forEach(r => r.onclick = () => pickCanton(r.dataset.c));
 }
 
