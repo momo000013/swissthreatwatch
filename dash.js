@@ -1,0 +1,150 @@
+/* Dashboards (ExploitWatch, AI Threat Watch, Swiss Threat Watch) : même fichier dans les trois dépôts */
+'use strict';
+{
+const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),f=n=>n.toLocaleString('en-US');
+const LAST=90,REG={all:'World',eu:'Europe',na:'North America',la:'Latin America',as:'Asia',me:'Middle East',af:'Africa',oc:'Oceania',ch:'Switzerland'};
+const CT={ZH:'Zurich',BE:'Bern',LU:'Lucerne',UR:'Uri',SZ:'Schwyz',OW:'Obwalden',NW:'Nidwalden',GL:'Glarus',ZG:'Zug',FR:'Fribourg',SO:'Solothurn',BS:'Basel-Stadt',BL:'Basel-Land',SH:'Schaffhausen',AR:'Appenzell A.',AI:'Appenzell I.',SG:'St. Gallen',GR:'Graubünden',AG:'Aargau',TG:'Thurgau',TI:'Ticino',VD:'Vaud',VS:'Valais',NE:'Neuchâtel',GE:'Geneva',JU:'Jura'};
+const RGB={red:'--red',amber:'--amber',blue:'--blue',teal:'--teal',acc:'--acc'};
+const site=document.body.dataset.site,BASE=document.body.dataset.base||'';
+let D,W,C,LST=null,LIM=10,reg='all',days=30,cty=null,can=null,grp=null;
+const col=c=>`var(${RGB[c]})`,date=i=>new Date(Date.parse(D.t0+'T12:00Z')+Math.floor(i)*864e5).toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'});
+const from=()=>LAST-days,inT=r=>r[0]>=D.nowd-days,inK=r=>r[0]>=from();
+const inR=s=>{const a=s?s.split(' '):[];if(cty)return a.includes(cty);if(site==='ch'||reg==='ch')return a.includes('CH');return reg==='all'||a.some(c=>D.cc[c]&&D.cc[c][1]===reg)};
+const inC=r=>!can||(r[2]||'').split(' ').includes(can);
+const perDay=(rows,v=()=>1)=>{const o=Array(days+1).fill(0);rows.forEach(r=>o[Math.floor(r[0])-from()]+=v(r));return o};
+const rank=(rows,key,n=8)=>{const m=new Map();rows.forEach(r=>[].concat(key(r)).forEach(k=>k&&m.set(k,(m.get(k)||0)+1)));return[...m].sort((a,b)=>b[1]-a[1]).slice(0,n)};
+const nice=(m,pct)=>{if(pct)return Math.ceil(m/.2)*.2;const p=10**Math.floor(Math.log10(Math.max(1,m)));return[1,1.2,1.6,2,2.4,2.8,3.2,4,6,8,10,12].map(x=>Math.round(x*p)).find(x=>x>=m&&x%4===0)||4};
+
+const panel=(w,t,d,body)=>`<section class="p ${w}"><h2>${t}</h2><p class="d">${d}</p>${body}</section>`;
+const jobs=[];
+const chart=(v,c,unit,o={})=>{jobs.push({v,c,unit,...o});return v.some(x=>x)?`<svg class="c" data-j="${jobs.length-1}" role="img" aria-label="${esc(unit)} per day"></svg>`:'<div class="empty">Nothing in this selection</div>'};
+function bars(rows,c,o={}){if(!rows.length)return'<div class="empty">Nothing in this selection</div>';const m=rows[0][1];
+  return'<div>'+rows.map(([k,n])=>{const t=o.name?o.name(k):k,tag=o.click?'button':'div',e=o.extra?o.extra(k,n):'';return`<${tag} class="r${o.extra?' x':''}${o.sel===k?' sel':''}"${o.click?` data-${o.click===1?'cc':o.click}="${esc(k)}"`:''} title="${esc(t)}"><span>${esc(t)}</span><i style="width:${(n/m*100).toFixed(1)}%;background:${col(c)}"></i><b>${f(n)}</b>${e}</${tag}>`}).join('')+'</div>'}
+const HUE=['#338ced','#e76624','#00a888','#d28e05','#e24d8b'];
+function ring(rows,name){const t=rows.reduce((a,x)=>a+x[1],0);if(!t)return'<div class="empty">Nothing in this selection</div>';
+  const top=rows.slice(0,5),o=t-top.reduce((a,x)=>a+x[1],0);if(o)top.push(['',o]);let a=0;const R=42,L=2*Math.PI*R;
+  return`<div class="ring"><svg viewBox="0 0 120 120" role="img" aria-label="Share">`+top.map(([k,n],i)=>{const q=n/t*L,s=`<circle cx="60" cy="60" r="${R}" fill="none" stroke="${k?HUE[i]:'#6b7787'}" stroke-width="17" stroke-dasharray="${Math.max(.5,q-(top.length>1?1.5:0))} ${L}" stroke-dashoffset="${-a}" transform="rotate(-90 60 60)" data-tip="${esc(k?name(k):'Other')}|${f(n)}"/>`;a+=q;return s}).join('')+`<text x="60" y="66" text-anchor="middle" class="tot">${f(t)}</text></svg><div>`+top.map(([k,n],i)=>`<p><i style="background:${k?HUE[i]:'#6b7787'}"></i><span>${esc(k?name(k):'Other')}</span><b>${Math.round(n/t*100)} %</b></p>`).join('')+'</div></div>'}
+function map(M,shapes,counts,c,names,click,word){const max=Math.max(1,...counts.values());let vb=[0,0,M.W,M.H];
+  const box={eu:[[71,-25],[34,45]],na:[[72,-168],[24,-52]],la:[[33,-118],[-56,-34]],as:[[55,60],[-11,150]],me:[[42,25],[12,63]],af:[[38,-20],[-36,52]],oc:[[0,110],[-48,180]]}[reg];
+  if(site!=='ch'&&box&&reg!=='all'){const[a,b]=box.map(([la,lo])=>[(lo-M.lon0)*M.k*M.S,(M.lat1-la)*M.S]);vb=[a[0],a[1],b[0]-a[0],b[1]-a[1]]}
+  return`<svg class="m" viewBox="${vb.join(' ')}" style="max-height:340px" role="img" aria-label="Map">`+Object.entries(shapes).map(([k,d])=>{const n=counts.get(k)||0;
+  return`<path class="land${n&&click?' on':''}${k===(can||cty)?' sel':''}" d="${d}" data-tip="${esc(names(k))}|${f(n)} ${word}"${n&&click?` data-cc="${k}"`:''}${n?` style="fill:color-mix(in srgb,${col(c)} ${Math.round(28+72*Math.sqrt(n/max))}%,var(--land))"`:''}/>`}).join('')+'</svg>'}
+function draw(){document.querySelectorAll('svg.c').forEach(s=>{if(s.clientWidth<80)return;const j=jobs[s.dataset.j],w=s.clientWidth,h=Math.max(90,s.clientHeight||230),L=38,B=24,T=8,n=j.v.length,m=nice(Math.max(...j.v),j.pct),x=i=>L+(w-L)*i/n,bw=(w-L)/n,y=v=>T+(h-T-B)*(1-v/m);let g='';
+  for(let i=0;i<=4;i++){const v=m*i/4;g+=`<line class="g" x1="${L}" x2="${w}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-7}" y="${y(v)+4}" text-anchor="end">${j.pct?+v.toFixed(2):f(v)}</text>`}
+  const st=Math.max(1,Math.ceil(n/Math.max(2,Math.floor(w/85))));for(let i=0;i<n;i+=st)if(x(i)+bw/2<w-18)g+=`<text x="${x(i)+bw/2}" y="${h-6}" text-anchor="middle">${date(from()+i)}</text>`;
+  const cut=j.partial?D.start-from():0;
+  if(j.line){const P=j.v.map((v,i)=>[x(i)+bw/2,y(v)]);g+=`<path d="M${P[0][0]},${y(0)}L${P.join('L')}L${P[n-1][0]},${y(0)}Z" fill="${col(j.c)}" opacity=".13"/><path d="M${P.join('L')}" fill="none" stroke="${col(j.c)}" stroke-width="2" stroke-linejoin="round"/>`}
+  else j.v.forEach((v,i)=>{if(!v)return;const X=x(i)+1,ww=Math.max(1.5,bw-2),Y=y(v),r=Math.min(4,ww/2,y(0)-Y);g+=`<path d="M${X},${y(0)}V${Y+r}q0,${-r} ${r},${-r}h${ww-2*r}q${r},0 ${r},${r}V${y(0)}Z" fill="${col(j.c)}"${i<cut?' opacity=".35"':''}/>`});
+  if(cut>0&&cut<n)g+=`<line x1="${x(cut)}" x2="${x(cut)}" y1="${T}" y2="${y(0)}" stroke="var(--muted)"/><text x="${x(cut)-6}" y="${T+11}" text-anchor="end">Before 15 Dec: partial</text>`;
+  j.v.forEach((v,i)=>g+=`<rect x="${x(i)}" y="${T}" width="${bw}" height="${h-T-B}" fill="transparent" data-tip="${date(from()+i)}|${j.pct?v.toFixed(2)+' %':f(v)} ${esc(j.unit)}"/>`);
+  s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.innerHTML=g})}
+const spark=(v,c)=>{const m=Math.max(1,...v),n=v.length,P=v.map((y,i)=>`${(i/(n-1||1)*100).toFixed(1)},${(32-y/m*28).toFixed(1)}`);return`<svg viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0,34L${P.join('L')}L100,34Z" fill="${col(c)}" opacity=".15"/><path d="M${P.join('L')}" fill="none" stroke="${col(c)}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`};
+const kpi=(t,v,s,c,cmp)=>`<div class="k"><span>${t}</span><b>${v}</b><small>${cmp||''}</small>${s?spark(s,c):''}</div>`;
+/* période d'avant : même durée, juste avant ; jamais montrée si les données d'avant ne sont pas complètes */
+const before=(all,keep,whole)=>all.filter(r=>(whole?r[0]>=from()-days-1&&r[0]<from():r[0]>=D.nowd-2*days&&r[0]<D.nowd-days)&&keep(r));
+const delta=(n,p,first)=>{if(D.nowd-2*days<first)return first===D.start?'Comparison from '+date(D.start+2*days):'';
+  const d=n-p;if(!d)return'Same as the '+days+' days before';return`<b>${d>0?'▲':'▼'} ${p>=20?Math.round(Math.abs(d)/p*100)+' %':f(Math.abs(d))}</b> vs the ${days} days before`};
+const sum=a=>a.reduce((x,r)=>x+r[2],0);
+const count=(rows,i=1)=>new Map(rank(rows,r=>r[i]?r[i].split(' '):[],999));
+
+const link=u=>/^https?:\/\//.test(u)?esc(u):'#';
+async function load(){if(LST||load.on)return;load.on=1;try{const j=await(await fetch(BASE+document.body.dataset.list,{cache:'no-cache'})).json();LST=j.items;LST.t0=j.t0}catch(e){load.on=0}list()}
+function list(){const el=$('#list');if(!el)return;if(!LST){el.innerHTML='<div class="empty">Loading the articles…</div>';lo.observe(el);return}
+  const sh=(Date.parse(LST.t0)-Date.parse(D.t0))/864e5,a=LST.filter(r=>r[0]+sh>=D.nowd-days&&inR(r[1])&&inC(r));
+  el.innerHTML=(a.length?'<button class="more" id="csvl">Download this list (CSV)</button>':'')+a.slice(0,LIM).map(r=>`<div class="li"><time>${date(r[0]+sh)}</time><a href="${link(r[4])}" target="_blank" rel="noopener">${esc(r[3])}</a><span>${esc((site==='ch'||reg==='ch')?(r[2]?r[2].split(' ').map(x=>CT[x]||x).join(', '):''):r[1].split(' ').filter(Boolean).slice(0,3).map(x=>D.cc[x]?D.cc[x][0]:x).join(', '))}</span></div>`).join('')+(a.length>LIM?`<button class="more" id="more">Show more · ${f(a.length-LIM)} left</button>`:'')||'<div class="empty">No article in this selection</div>'}
+/* CSV pour Excel : point-virgule et BOM ; un texte qui commence par = + - @ n'est jamais lu comme une formule. Ransomware : totaux par jour seulement */
+const iso=i=>new Date(Date.parse(D.t0+'T00:00Z')+Math.floor(i)*864e5).toISOString().slice(0,10);
+function csv(name,rows){const q=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v)&&isNaN(v))v="'"+v;return/[";\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const u=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n')+'\r\n'],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');
+  a.href=u;a.download=[{ew:'exploitwatch',ai:'aithreatwatch',ch:'swissthreatwatch'}[site],name,(can||cty||(reg==='all'?(site==='ch'?'switzerland':'world'):REG[reg])).toLowerCase().replace(/ /g,'-'),days+'d',iso(D.nowd)].join('_')+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
+const picked=()=>{const sh=(Date.parse(LST.t0)-Date.parse(D.t0))/864e5;return LST.filter(r=>r[0]+sh>=D.nowd-days&&inR(r[1])&&inC(r)).map(r=>[iso(r[0]+sh),r[1].split(' ').filter(Boolean).map(x=>D.cc[x]?D.cc[x][0]:x).join(', '),(r[2]||'').split(' ').filter(Boolean).map(x=>CT[x]||x).join(', '),r[3],/^https?:/.test(r[4])?r[4]:''])};
+function daily(){const d=(rows,keep)=>{const o=Array(days+1).fill(0);rows.filter(keep).forEach(r=>{const i=Math.floor(r[0])-from();if(i>=0&&i<=days)o[i]++});return o},in1=r=>inT(r)&&inR(r[1]);
+  const cols=site==='ai'?[['AI-driven attacks',d(D.ai,r=>r[2]==='attack'&&in1(r))],['AI security stories',d(D.ai,in1)],['New flaws in AI tools (worldwide)',d(D.cve,inK)]]:[['Attacks reported',d(D.inc,r=>in1(r)&&inC(r))],['Ransomware claims, not confirmed'+(can?' (Switzerland)':''),d(D.rw,r=>in1(r)&&(!grp||r[2]===grp))],...(site==='ew'?[['Exploited flaws (worldwide)',d(D.kev,inK)]]:[])];
+  if(site==='ch'){const m=new Map(D.cf.map(r=>[r[0],r[1]]));cols.push(['Share of world web attacks (%)',Array.from({length:days+1},(_,i)=>m.get(from()+i)??'')])}
+  return[['Date',...cols.map(c=>c[0])],...Array.from({length:days+1},(_,i)=>[iso(from()+i),...cols.map(c=>c[1][i])])]}
+const lo=new IntersectionObserver(e=>e.some(x=>x.isIntersecting)&&load(),{rootMargin:'600px'});
+/* la vue choisie est dans l'adresse : le lien partagé ouvre la même vue */
+function state(){const q=new URLSearchParams();if(reg!=='all'&&site!=='ch')q.set('region',reg);if(cty)q.set('country',cty);if(can)q.set('canton',can);if(grp)q.set('group',grp);if(days!==30)q.set('days',days);const s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:''))}
+{const q=new URLSearchParams(location.search),d=+q.get('days');if([7,14,30,90].includes(d))days=d;if(site!=='ai'&&q.get('group'))grp=q.get('group').slice(0,60);if(site==='ch'&&CT[q.get('canton')])can=q.get('canton');if(site!=='ch'){if(REG[q.get('region')]&&(site==='ew'||q.get('region')!=='ch'))reg=q.get('region');if(/^[A-Z]{2}$/.test(q.get('country')||''))cty=q.get('country')}}
+function age(){const m=Math.max(0,Math.round((Date.now()-Date.parse(D.now))/6e4)),u=$('#upd');u.textContent='Updated '+(m<60?m+' min':Math.floor(m/60)+' h '+m%60+' min')+' ago';u.classList.toggle('late',m>180)}
+/* groupes : nombre de revendications et écart avec la période d'avant (60 jours gardés, donc 30 jours au plus) */
+const groups=(rows,prev,n=8)=>{const b=prev&&new Map(rank(prev,r=>r[2],999));return bars(rank(rows,r=>r[2],n),'amber',{click:'grp',sel:grp,extra:b?(k,c)=>{const d=c-(b.get(k)||0);return`<em title="${f(b.get(k)||0)} in the ${days} days before">${b.has(k)?(d?`${d>0?'▲':'▼'} ${f(Math.abs(d))}`:'='):'new'}</em>`}:()=>'<em></em>'})};
+/* calendrier : un carré par jour sur 13 semaines, du lundi au dimanche */
+const attacks=()=>site==='ai'?D.ai.filter(r=>r[2]==='attack'):D.inc;
+function calendar(){const n=Array(LAST+1).fill(0);attacks().forEach(r=>{const i=Math.floor(r[0]);if(i>=0&&i<=LAST&&inR(r[1])&&inC(r))n[i]++});
+  const wd=i=>(new Date(Date.parse(D.t0+'T12:00Z')+i*864e5).getUTCDay()+6)%7,o=wd(0),m=Math.max(1,...n.slice(D.start)),w=Math.ceil((LAST+1+o)/7);let g='';
+  ['Mon','','Wed','','Fri','','Sun'].forEach((t,i)=>{if(t)g+=`<text x="0" y="${22+i*17+10}">${t}</text>`});
+  let lm=date(0).split(' ')[1],lx=0;for(let i=0;i<=LAST;i++){const x=34+Math.floor((i+o)/7)*17,y=22+wd(i)*17,mo=date(i).split(' ')[1];if(mo!==lm&&wd(i)===0){if(x-lx>=34)g+=`<text x="${x}" y="12">${mo}</text>`,lx=x;lm=mo}
+    const v=n[i],q=Math.min(1,v/m);g+=`<rect x="${x}" y="${y}" width="14" height="14" rx="3" ${v?`style="fill:color-mix(in srgb,var(--red) ${Math.round(22+78*Math.sqrt(q))}%,var(--land))"`:'fill="var(--land)"'}${i<D.start?' opacity=".45"':''} data-tip="${date(i)}${i<D.start?' · partial':''}|${f(v)} ${v===1?'attack':'attacks'}"/>`}
+  return`<svg class="cal" viewBox="0 0 ${34+w*17} 144" role="img" aria-label="Attacks per day, calendar">${g}</svg>`}
+/* comparaison de deux pays (ou cantons) */
+let pair=null;
+function compare(){const N=site==='ch'?CT:Object.fromEntries(Object.entries(D.cc).map(([k,v])=>[k,v[0]])),has=(r,k)=>(site==='ch'?r[2]||'':r[1]).split(' ').includes(k);
+  if(!pair){const t=rank(attacks().filter(inT),r=>(site==='ch'?r[2]||'':r[1]).split(' '),2).map(x=>x[0]);pair=[t[0]||Object.keys(N)[0],t[1]||Object.keys(N)[1]]}
+  const opt=k=>Object.entries(N).sort((a,b)=>a[1].localeCompare(b[1])).map(([c,t])=>`<option value="${esc(c)}"${c===k?' selected':''}>${esc(t)}</option>`).join('');
+  const cnt=(rows,d,k)=>rows.filter(r=>r[0]>=D.nowd-d&&has(r,k)).length,R=[7,30,90].map(d=>[`Attacks · ${d} days`,...pair.map(k=>cnt(attacks(),d,k))]);
+  if(site==='ew')R.push(['Ransomware claims · 30 days',...pair.map(k=>cnt(D.rw,30,k))]);if(site==='ai')R.push(['All AI stories · 30 days',...pair.map(k=>cnt(D.ai,30,k))]);
+  return`<div class="cs">${pair.map((k,i)=>`<label><i style="background:${HUE[i]}"></i><select id="cmp${i}" aria-label="Compare ${i+1}">${opt(k)}</select></label>`).join('')}</div>`+R.map(([t,...v])=>{const m=Math.max(1,...v);return`<div class="cr"><span>${t}</span>${v.map((x,i)=>`<div><i style="width:${(x/m*100).toFixed(1)}%;background:${HUE[i]}"></i><b>${f(x)}</b></div>`).join('')}</div>`}).join('')}
+function render(){
+  jobs.length=0;const nm=k=>D.cc[k]?D.cc[k][0]:k,place=can?CT[can]:cty?nm(cty):site==='ch'?'Switzerland':REG[reg],rwp=site==='ch'?(can?'All of Switzerland, no canton given':'Switzerland'):place,P=days+' days';
+  const seg=(o,cur,a)=>`<div class="seg">${o.map(([k,t])=>`<button data-${a}="${k}" aria-pressed="${k==cur}">${t}</button>`).join('')}</div>`;
+  $('#bar').innerHTML=seg([[7,'7 days'],[14,'14 days'],[30,'30 days'],[90,'90 days']],days,'days')+(site==='ch'?'':seg(Object.entries(REG).filter(([k])=>site==='ew'||k!=='ch'),reg,'reg'))+(site==='ch'?`<select id="canton" aria-label="Canton"><option value="">All cantons</option>${Object.entries(CT).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,v])=>`<option value="${k}"${k===can?' selected':''}>${v}</option>`).join('')}</select>${can?`<button class="chip" data-clear="1">${CT[can]} ×</button>`:''}`:`<select id="country" aria-label="Country"><option value="">All countries</option>${Object.entries(D.cc).sort((a,b)=>a[1][0].localeCompare(b[1][0])).map(([k,v])=>`<option value="${esc(k)}"${k===cty?' selected':''}>${esc(v[0])}</option>`).join('')}</select>`)+(cty?`<button class="chip" data-clear="1">${esc(nm(cty))} ×</button>`:'')+(grp?`<button class="chip" data-ungrp="1">Group: ${esc(grp)} ×</button>`:'');
+  D.inc=D.inc||[];D.rw=D.rw||[];D.kev=D.kev||[];D.br=D.br||[];D.cf=D.cf||[];
+  const inc=D.inc.filter(r=>inT(r)&&inR(r[1])&&inC(r)),rwa=D.rw.filter(r=>inT(r)&&inR(r[1])),rw=grp?rwa.filter(r=>r[2]===grp):rwa,rwb=days<=30?before(D.rw,r=>inR(r[1])):null,kev=D.kev.filter(inK),br=D.br.filter(inT),cf=D.cf.filter(inK);
+  const rwNote=days>60?`${rwp} · last 60 days only, the source keeps no more`:`${rwp} · posted by the gangs, not confirmed`;
+  const RW=panel(site==='ew'?'w5':'w6',grp?'Claims by '+esc(grp)+' per day':'Ransomware claims per day',rwNote,chart(perDay(rw),'amber','claims',{line:1})),INC=(w,t='Attacks per day')=>panel(w,t,`${place} · reported by the press`,chart(perDay(inc),'red','attacks',{partial:1}));
+  const kI=kpi('Attacks reported',f(inc.length),perDay(inc),'red',delta(inc.length,before(D.inc,r=>inR(r[1])&&inC(r)).length,D.start)),kR=kpi(grp?'Claims by '+esc(grp):can?'Ransomware claims · Switzerland':'Ransomware claims',f(rw.length),perDay(rw),'amber',delta(rw.length,before(D.rw,r=>inR(r[1])&&(!grp||r[2]===grp)).length,D.nowd-60.01));
+  const share=cf.length?cf.reduce((a,r)=>a+r[1],0)/cf.length:0,cv=Array(days+1).fill(0);cf.forEach(r=>cv[r[0]-from()]=r[1]);while(cv.length&&!cv[cv.length-1])cv.pop();
+  const CF=w=>panel(w,'Web attacks aimed at Switzerland','Share of all web attacks blocked in the world, per day',chart(cv,'teal','of world web attacks',{line:1,pct:1}));
+  const acc=br.reduce((a,r)=>a+r[2],0);let k,g;
+  if(site==='ew'){
+    k=kI+kR+kpi('Exploited flaws · worldwide',f(kev.length),perDay(kev),'blue',delta(kev.length,before(D.kev,()=>1,1).length,-999))+kpi('Accounts leaked · worldwide',acc>=1e6?(acc/1e6).toFixed(1)+' M':f(acc),perDay(br,r=>r[2]),'teal',`${f(br.length)} leaks added`);
+    const ch=reg==='ch'&&!cty;
+    g=INC('w7')+panel('w5',ch?'Attacks by canton':'Attacks by country',ch?'Where the organisation is based':'Click a country to filter everything',ch?map(C,C.cantons,count(inc,2),'red',x=>CT[x]||x,0,'attacks'):map(W,W.countries,count(D.inc.filter(r=>inT(r)&&(reg==='all'||inR(r[1])||cty))),'red',nm,1,'attacks'))
+     +RW+panel('','Most active ransomware groups',`${place} · click a group · ${rwb?`arrows: vs the ${days} days before`:P}`,groups(rwa,rwb))
+     +(ch?panel('w3','Share by canton','Attacks whose place is known',ring(rank(inc,r=>r[2]?r[2].split(' '):[],99),x=>CT[x]||x)):reg==='all'&&!cty?panel('w3','Share by region','Attacks whose country is known',ring(rank(inc,r=>[...new Set(r[1]?r[1].split(' ').map(c=>D.cc[c]&&D.cc[c][1]):[])],99),x=>REG[x])):panel('w3','Share by country','Attacks whose country is known',ring(rank(inc,r=>r[1]?r[1].split(' ').filter(c=>cty||D.cc[c]&&D.cc[c][1]===reg):[],99),nm)))
+     +panel('',grp?'Countries targeted by '+esc(grp):'Most affected countries',grp?`${place} · claims`:`${place} · attacks`,grp?bars(rank(rw,r=>r[1]),'amber',{name:nm,click:1}):bars(rank(inc,r=>r[1]?r[1].split(' ').filter(c=>cty||reg==='all'||reg==='ch'||D.cc[c]&&D.cc[c][1]===reg):[]),'red',{name:nm,click:1}))
+     +panel('',grp?'Sectors targeted by '+esc(grp):'Sectors hit by ransomware',`${place} · ${P}`,bars(rank(rw.filter(r=>!/^not /i.test(r[3])),r=>r[3]),'amber'))
+     +panel('','Vendors with exploited flaws','Worldwide · CISA list',bars(rank(kev,r=>r[1]),'blue'))
+     +panel('w7','Exploited flaws added per day','Worldwide · CISA list',chart(perDay(kev),'blue','flaws'))
+     +panel('w5','Largest data leaks','Worldwide · accounts exposed',br.length?'<table>'+[...br].sort((a,b)=>b[2]-a[2]).slice(0,6).map(r=>`<tr><td>${esc(r[1])}<br><small>${date(r[0])}</small></td><td>${r[2]>=1e6?(r[2]/1e6).toFixed(1)+' M':f(Math.round(r[2]/1e3))+' k'}</td></tr>`).join('')+'</table>':'<div class="empty">No leak added in this period</div>');
+  }else if(site==='ai'){
+    const ai=D.ai.filter(r=>inT(r)&&inR(r[1])),at=ai.filter(r=>r[2]==='attack'),TP={attack:'Attack',vuln:'Vulnerability',policy:'Policy',research:'Research'},TH={against:'Attacks against AI',powered:'AI-powered attacks',agents:'Agents',mcp:'MCP',supply:'Supply chain',fraud:'Deepfakes and fraud',leak:'Data leakage',governance:'Governance'};
+    const cv2=D.cve.filter(inK);
+    k=kpi('AI-driven attacks',f(at.length),perDay(at),'red',delta(at.length,before(D.ai,r=>r[2]==='attack'&&inR(r[1])).length,D.start))+kpi('AI security stories',f(ai.length),perDay(ai),'acc',delta(ai.length,before(D.ai,r=>inR(r[1])).length,D.start))+kpi('New flaws in AI tools',f(cv2.length),perDay(cv2),'blue',delta(cv2.length,before(D.cve,()=>1,1).length,-90))+kpi('Deepfakes and fraud',f(ai.filter(r=>/fraud/.test(r[3])).length),perDay(ai.filter(r=>/fraud/.test(r[3]))),'amber');
+    g=panel('w7','AI-driven attacks per day',`${place} · reported by the press`,chart(perDay(at),'red','attacks',{partial:1}))+panel('w5','Where AI threats hit','Click a country to filter everything',map(W,W.countries,count(D.ai.filter(r=>inT(r)&&(reg==='all'||inR(r[1])||cty))),'acc',nm,1,'stories'))
+     +panel('','Threat types',`${place} · a story can have several`,bars(rank(ai,r=>r[3]?r[3].split(' '):[]),'acc',{name:x=>TH[x]||x}))
+     +panel('','Most cited countries',`${place} · all AI stories`,bars(rank(ai,r=>r[1]?r[1].split(' ').filter(c=>cty||reg==='all'||D.cc[c]&&D.cc[c][1]===reg):[]),'acc',{name:nm,click:1}))
+     +panel('','Kind of story',`${place} · ${P}`,ring(rank(ai,r=>r[2]),x=>TP[x]||x))
+     +panel('w7','AI security stories per day',`${place} · attacks, flaws, research and policy`,chart(perDay(ai),'acc','stories',{partial:1,line:1}))+panel('w5','AI tools with new flaws','Worldwide · from NIST NVD',bars(rank(cv2,r=>r[1]),'blue'));
+  }else{
+    const last=D.cf[D.cf.length-1];const pc=before(D.cf,()=>1,1),ps=pc.length?sum(pc.map(r=>[0,0,r[1]]))/pc.length:0,dp=share-ps;
+    k=kI+kR+kpi('Share of world web attacks',share.toFixed(2)+' %',cv,'teal',pc.length>=days?`<b>${dp>=0?'▲':'▼'} ${Math.abs(dp).toFixed(2)}</b> points vs the ${days} days before`:'')+kpi('World rank for web attacks',last?'#'+last[2]:'–',null,null,last?'On '+date(last[0])+' · Cloudflare Radar':'');
+    g=INC('w7')+panel('w5','Attacks by canton','Click a canton to filter the attacks',map(C,C.cantons,count(D.inc.filter(r=>inT(r)&&inR(r[1])),2),'red',x=>CT[x]||x,1,'attacks'))
+     +RW+CF('w6')
+     +panel('','Cantons',`Attacks · ${P}`,bars(rank(D.inc.filter(r=>inT(r)&&inR(r[1])),r=>r[2]?r[2].split(' '):[]),'red',{name:x=>CT[x]||x,click:1}))
+     +panel('','Most active ransomware groups',`Switzerland · click a group · ${rwb?`arrows: vs the ${days} days before`:P}`,groups(rwa,rwb))
+     +panel('',grp?'Sectors targeted by '+esc(grp):'Sectors hit by ransomware',`Switzerland · ${P}`,bars(rank(rw.filter(r=>!/^not /i.test(r[3])),r=>r[3]),'amber'));
+  }
+  $('#kpis').innerHTML=k;$('#grid').innerHTML=g+panel('w7 l','Calendar',`${place} · attacks, last 13 weeks · the redder, the more attacks`,calendar())+panel('w5 l',site==='ch'?'Compare two cantons':'Compare two countries','Number of attacks, not adjusted for population','<div id="cmp">'+compare()+'</div>')+panel('w12 l',site==='ai'?'Latest AI stories':'Latest attacks',`${place} · last ${Math.min(days,30)} days, with the link to the article`,'<div id="list"></div>');list();state();
+  draw();
+}
+const tip=$('#tip');
+document.addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('[data-tip]');if(!t){tip.style.opacity=0;return}const[a,b]=t.dataset.tip.split('|');tip.replaceChildren(Object.assign(document.createElement('b'),{textContent:b}),a);tip.style.opacity=1;tip.style.left=Math.min(innerWidth-tip.offsetWidth-10,e.clientX+14)+'px';tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-10)+'px'});
+document.addEventListener('click',e=>{if(e.target.id==='csvl'){csv('list',[['First seen','Countries',...(site==='ai'?[]:['Swiss cantons']),'Title','Link'],...picked().map(r=>site==='ai'?[r[0],r[1],r[3],r[4]]:r)]);return}if(e.target.id==='more'){LIM+=20;list();return}const t=e.target.closest('[data-days],[data-reg],[data-cc],[data-clear],[data-grp],[data-ungrp]');if(!t)return;const d=t.dataset;LIM=10;
+  if(d.grp)grp=grp===d.grp?null:d.grp;else if(d.ungrp)grp=null;else if(d.days)days=+d.days;else if(d.reg){reg=d.reg;cty=null}else if(d.clear)cty=can=null;else if(d.cc&&site==='ch')can=can===d.cc?null:d.cc;else if(d.cc)cty=cty===d.cc?null:d.cc;render()});
+document.addEventListener('change',e=>{if(/^cmp[01]$/.test(e.target.id)){pair[+e.target.id[3]]=e.target.value;$('#cmp').innerHTML=compare();$('#'+e.target.id).focus({preventScroll:true});return}if(e.target.id==='canton'){can=e.target.value||null;LIM=10;render();$('#canton').focus({preventScroll:true});return}if(e.target.id!=='country')return;cty=e.target.value||null;LIM=10;if(cty)reg=D.cc[cty][1]||'all';render();$('#country').focus({preventScroll:true})});
+const ro=new ResizeObserver(()=>D&&draw());ro.observe($('#grid'));
+$('#csv').onclick=()=>D&&csv('daily',daily());
+$('#share').onclick=async()=>{const b=$('#share'),u=location.href;try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({title:document.title,url:u});else{await navigator.clipboard.writeText(u);b.textContent='Link copied';setTimeout(()=>b.textContent='Share this view',2000)}}catch(x){if(x.name!=='AbortError'){}}};
+/* mode télé : plein écran, les régions défilent toutes les 30 s */
+let rot;const tv=on=>{document.body.classList.toggle('tv',on);$('#tv').textContent=on?'Exit full screen':'Full screen';clearInterval(rot);if(on&&site!=='ch')rot=setInterval(()=>{const k=Object.keys(REG).filter(x=>site==='ew'||x!=='ch');reg=k[(k.indexOf(reg)+1)%k.length];cty=null;render();$('#sub').textContent=REG[reg]+' · last '+days+' days'},30000);if(D){render();$('#sub').textContent=on?(site==='ch'?'Switzerland':REG[reg])+' · last '+days+' days':SUB}};
+const SUB=$('#sub').textContent;
+$('#tv').onclick=()=>{const on=!document.body.classList.contains('tv');tv(on);const r=document.documentElement;if(on&&r.requestFullscreen)r.requestFullscreen().catch(()=>{});else if(!on&&document.fullscreenElement)document.exitFullscreen()};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('tv'))tv(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('tv'))tv(false)});
+/* la page ouverte suit les données : relue toutes les 5 minutes, redessinée seulement si elles ont changé */
+async function refresh(){try{const d=await(await fetch(BASE+'dash.json',{cache:'no-cache'})).json();if(!D||d.now!==D.now){const first=!D;D=d;if(!first){load.on=0;const old=LST;LST=null;if(old&&$('#list'))await load()}render()}age()}catch(e){if(!D)throw e}}
+const get=u=>fetch(u).then(r=>r.json());
+(async()=>{try{[W,C]=await Promise.all([site==='ch'?null:get(document.body.dataset.world||'world.json'),site==='ai'?null:get('cantons.json')]);await refresh();setInterval(refresh,300000);setInterval(age,30000);document.addEventListener('visibilitychange',()=>document.hidden||refresh())}catch(e){$('#grid').innerHTML='<div class="empty">The figures could not be loaded. Please try again in a few minutes.</div>';console.error(e)}})();
+}
