@@ -34,7 +34,7 @@
     <a href="#overview">Overview</a>
     <div class="dd"><button type="button">Attacks <span class="car">▾</span></button><div class="ddm"><a href="#attacks">Attacks</a><a href="#cantons">Cantons</a><a href="#incidents">Incidents</a><a href="#ai">AI attacks</a><a href="#web">Web attacks &amp; malware</a></div></div>
     <div class="dd"><button type="button">Ransomware <span class="car">▾</span></button><div class="ddm"><a href="#ransomware">Ransomware</a><a href="#hit">Hit by ransomware?</a><a href="#infostealers">Infostealers</a><a href="#phishing">Phishing</a></div></div>
-    <div class="dd"><button type="button">Protect <span class="car">▾</span></button><div class="ddm"><a href="#vulnerabilities">Warnings &amp; patches</a><a href="#exposure">Exposure</a><a href="#rules">Regulation</a></div></div>
+    <div class="dd"><button type="button">Protect <span class="car">▾</span></button><div class="ddm"><a href="#check">Am I affected?</a><a href="#vulnerabilities">Warnings &amp; patches</a><a href="#exposure">Exposure</a><a href="#rules">Regulation</a></div></div>
     <a href="dashboard.html" class="navbtn dash">Dashboard</a>
     <a href="brief.html" class="navbtn">Weekly brief</a>
     <a href="#subscribe">Subscribe</a>
@@ -53,7 +53,7 @@
     <h1>What is attacking <em>Switzerland</em>, right now.</h1>
     <p class="lede"><b>The Swiss view: everything about Switzerland in one place.</b> Cyberattacks and incidents down to canton level, ransomware claims against Swiss organisations, AI-driven attacks, phishing that imitates Swiss brands, exposed systems and the vulnerabilities to patch first. Collected every hour from Swiss authorities, Swiss and international press and security sources, with every item linked to its original source.</p>
 
-    <div class="hero-actions" style="margin-top:22px"><a class="btn" href="dashboard.html">Open the dashboard →</a><a class="btn ghost" href="brief.html">Swiss weekly brief</a><a class="btn ghost" href="brief/">🗂 Archive</a><a class="btn ghost" href="retro/">📅 Monthly retrospectives · since 2023</a><a class="btn ghost" href="#subscribe">✉ Subscribe by e-mail</a><a class="btn ghost" href="feed.xml">RSS</a><a class="btn ghost" href="https://exploitwatch.net/" target="_blank" rel="noopener" style="border-color:color-mix(in srgb,#58a6ff 50%,var(--line))">ExploitWatch ↗</a><a class="btn ghost" href="https://aithreatwatch.net/" target="_blank" rel="noopener" style="border-color:color-mix(in srgb,#a78bfa 50%,var(--line))">AI Threat Watch ↗</a><a class="btn ghost" href="https://thethreatwatch.com/" target="_blank" rel="noopener">The Threat Watch ↗</a></div>
+    <div class="hero-actions" style="margin-top:22px"><a class="btn" href="dashboard.html">Open the dashboard →</a><a class="btn ghost" href="#check">🔎 Am I affected?</a><a class="btn ghost" href="brief.html">Swiss weekly brief</a><a class="btn ghost" href="brief/">🗂 Archive</a><a class="btn ghost" href="retro/">📅 Monthly retrospectives · since 2023</a><a class="btn ghost" href="#subscribe">✉ Subscribe by e-mail</a><a class="btn ghost" href="feed.xml">RSS</a><a class="btn ghost" href="https://exploitwatch.net/" target="_blank" rel="noopener" style="border-color:color-mix(in srgb,#58a6ff 50%,var(--line))">ExploitWatch ↗</a><a class="btn ghost" href="https://aithreatwatch.net/" target="_blank" rel="noopener" style="border-color:color-mix(in srgb,#a78bfa 50%,var(--line))">AI Threat Watch ↗</a><a class="btn ghost" href="https://thethreatwatch.com/" target="_blank" rel="noopener">The Threat Watch ↗</a></div>
     </div>
     <aside class="now" id="now"></aside>
     </div>
@@ -165,8 +165,15 @@
       <div class="card"><div class="bars-2"><div><h4 style="margin-top:0">Command servers · 7 days</h4><div id="is-c2"></div></div><div><h4 style="margin-top:0">New samples · 7 days</h4><div id="is-smp"></div></div></div></div>
       <div class="card"><h3>Latest Swiss news</h3><div class="mini" id="is-news"></div></div>
     </div>
-    <div class="card" style="margin-top:16px"><h3>Is your company affected?</h3><p class="hint" style="margin:0 0 10px">Free checks by independent services. They open on their site; nothing is sent from here.</p><div class="chips static"><a class="chipl" href="https://www.hudsonrock.com/free-tools" target="_blank" rel="noopener">Check a company domain (Hudson Rock)</a><a class="chipl" href="https://haveibeenpwned.com/" target="_blank" rel="noopener">Check an e-mail address (Have I Been Pwned)</a><a class="chipl" href="https://www.ransomware.live/search" target="_blank" rel="noopener">Search a ransomware claim (Ransomware.live)</a><a class="chipl" href="https://www.ransomlook.io/" target="_blank" rel="noopener">Second opinion on leak-site claims (RansomLook)</a><a class="chipl" href="https://www.ncsc.admin.ch/" target="_blank" rel="noopener">NCSC advice for companies</a></div></div>
     <p class="src">Sources: <a href="https://threatfox.abuse.ch/">abuse.ch ThreatFox</a> and <a href="https://bazaar.abuse.ch/">MalwareBazaar</a>, Swiss press.</p>
+  </section>
+
+  <section id="check">
+    <div class="sec-head">
+      <h2>Am I affected?</h2>
+      <p>Check whether your e-mail address, password or company domain appears in a known leak. Free checks by independent services. They open on their site; nothing is sent from here. No result does not prove that nothing leaked.</p>
+    </div>
+    <div class="card"><div class="chips static" style="margin:0"><a class="chipl" href="https://www.hudsonrock.com/free-tools" target="_blank" rel="noopener">Check a company domain (Hudson Rock)</a><a class="chipl" href="https://haveibeenpwned.com/" target="_blank" rel="noopener">Check an e-mail address (Have I Been Pwned)</a><a class="chipl" href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener">Check a password (Pwned Passwords)</a><a class="chipl" href="https://haveibeenpwned.com/DomainSearch" target="_blank" rel="noopener">Check all addresses of your own domain (Have I Been Pwned, sign-in)</a><a class="chipl" href="https://www.ransomware.live/search" target="_blank" rel="noopener">Search a ransomware claim (Ransomware.live)</a><a class="chipl" href="https://www.ransomlook.io/" target="_blank" rel="noopener">Second opinion on leak-site claims (RansomLook)</a><a class="chipl" href="https://www.ncsc.admin.ch/" target="_blank" rel="noopener">NCSC advice for companies</a></div></div>
   </section>
 
   <section id="phishing">
