@@ -72,7 +72,7 @@ nav#nav{flex-wrap:wrap;min-width:0}
 @media (min-width:901px) and (max-width:1350px){.top nav#nav{order:9;flex:1 1 100%;flex-wrap:wrap}.top .pulse{margin-left:auto}.top .sbtn:first-of-type{margin-left:auto}.top .pulse{margin-left:0}}
 @media (max-width:900px){.top{padding-left:16px;padding-right:16px;gap:6px 12px}.top nav#nav{order:9;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start}.top .brand span,.top #wallbtn{display:none}.top .sbtn{margin-left:auto}}
 
-/* 23.12.2026 (Moises) : bouton Search bien visible dans l'en-tête, en couleur, aussi sur téléphone */
+/* 23.12.2026 : bouton Search bien visible dans l'en-tête, en couleur, aussi sur téléphone */
 .top #sbtn{background:#0f766e;border:1.5px solid #5eead4;color:#fff;font-weight:700;font-size:14.5px;padding:8px 18px;box-shadow:0 0 0 3px color-mix(in srgb,#0f766e 30%,transparent)}.top #sbtn:hover{background:#115e59;color:#fff}.top #sbtn span{display:inline}.top #sbtn:focus-visible{outline:2px solid #5eead4;outline-offset:3px}
 
 .navbtn.dash{border-color:var(--violet);color:var(--violet);background:color-mix(in srgb,var(--violet) 14%,transparent);font-weight:600}
