@@ -61,3 +61,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:7px 0;border
 .cr{padding:7px 0;border-top:1px solid var(--line)}.cr>span{color:var(--muted);font-size:13px}.cr div{display:grid;grid-template-columns:1fr 48px;align-items:center;gap:8px;height:20px}.cr div i{height:10px;border-radius:0 4px 4px 0;min-width:2px}.cr div b{text-align:right;font-size:14px;font-variant-numeric:tabular-nums}
 #csvl{margin:0 0 12px}
 @media(max-width:600px){#upd{width:100%}}
+.you{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:0 0 14px;padding:10px 16px;background:var(--panel,#11161d);border:1px solid var(--line,#212a35);border-left:3px solid var(--amber,#ffd33d);border-radius:10px;font-size:13.5px;color:var(--muted,#9aa5b1)}.you[hidden]{display:none}.you b{color:var(--text,#e6edf3);font-weight:600;font-variant-numeric:tabular-nums}.you .yc{color:var(--amber,#ffd33d);font-weight:600}.you a,.you button{margin-left:auto;background:none;border:0;padding:4px 0;font:inherit;font-weight:600;color:var(--amber,#ffd33d);cursor:pointer;text-decoration:none}.you a:hover,.you button:hover{text-decoration:underline}
+/* menu World / AI / Switzerland centré dans la barre du haut */
+@media(min-width:1000px){.top{display:grid;grid-template-columns:1fr auto 1fr}.top .brand{justify-self:start}.top nav{grid-column:2;grid-row:1}.act{grid-column:3;grid-row:1;justify-self:end}}
+@media(max-width:999px){.top nav{order:3;width:100%;justify-content:center}}
+@media(max-width:600px){.act{order:4}}
