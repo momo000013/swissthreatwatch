@@ -463,7 +463,7 @@ function renderBreaches() {
   if (!b.ok || !rows.length) { $('#breaches').hidden = true; $('#nav a[href="#breaches"]').hidden = true; return; }
   const day = s => s ? new Date(s).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}) : '–';
   $('#br-table').innerHTML = `<thead><tr><th>Organisation</th><th class="num">Accounts</th><th>Data exposed</th><th class="num">Breach date</th></tr></thead><tbody>${
-    rows.map(r => `<tr><td><a href="https://haveibeenpwned.com/Breach/${encodeURIComponent(r.name)}" target="_blank" rel="noopener"><b>${esc(r.title)}</b></a><div class="desc">${esc(r.domain)}</div></td>
+    rows.map(r => `<tr><td><a href="https://haveibeenpwned.com/Breach/${encodeURIComponent(r.name)}" target="_blank" rel="noopener"><b>${esc(r.title)}</b></a>${r.sensitive ? ' <span class="tag" title="Marked sensitive by Have I Been Pwned: its public search does not show who is affected">sensitive</span>' : ''}<div class="desc">${esc(r.domain)}</div></td>
     <td class="num"><b>${fmt(r.count)}</b></td><td class="desc">${esc(r.classes.slice(0, 5).join(', '))}${r.classes.length > 5 ? ` +${r.classes.length - 5}` : ''}</td><td class="num">${day(r.breach_date)}</td></tr>`).join('')}</tbody>`;
 }
 
