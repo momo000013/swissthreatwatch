@@ -1,5 +1,5 @@
 /* Dashboards (ExploitWatch, AI Threat Watch, Swiss Threat Watch) : même fichier dans les trois dépôts */
-:root{--bg:#0a0d12;--panel:#121821;--panel2:#1a2431;--line:#222c39;--text:#e6edf3;--muted:#9aa6b5;--land:#222d3c;--red:#f85149;--amber:#d9a520;--blue:#2f81f7;--teal:#1fa9b4;--acc:#58a6ff;--accbg:#1f6feb;color-scheme:dark}
+:root{--bg:#0a0d12;--panel:#121821;--panel2:#1a2431;--line:#222c39;--text:#e6edf3;--muted:#9aa6b5;--land:#222d3c;--red:#f85149;--amber:#d9a520;--blue:#2f81f7;--teal:#1fa9b4;--acc:#58a6ff;--accbg:#1f6feb;--ai:#a78bfa;color-scheme:dark}
 body[data-site=ai]{--acc:#a78bfa;--accbg:#7c3aed}body[data-site=ch]{--acc:#2dd4bf;--accbg:#0d7d74}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -66,3 +66,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:7px 0;border
 .top{justify-content:center}.act{margin:0;width:auto;justify-content:center}
 @media(max-width:600px){.top{row-gap:2px}.act{width:100%}#upd{text-align:center}}
 body:not(.tv) .head{justify-content:center;text-align:center}.bar{justify-content:center}
+a.chip{display:inline-flex;align-items:center;text-decoration:none}
+.nb th{text-align:right;font-weight:500;color:var(--muted);font-size:13px;padding:0 0 6px}.nb th:first-child{text-align:left}.nb td:not(:first-child){text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.nb .me td{background:color-mix(in srgb,var(--amber) 9%,transparent)}.nb .me td:first-child{box-shadow:inset 3px 0 var(--amber);padding-left:10px}
+.lnk{background:none;border:0;padding:4px 0;text-align:left;min-height:28px}.lnk:hover{color:var(--acc);text-decoration:underline}.me .lnk{font-weight:600}
+.cv a{color:var(--acc);text-decoration:none;font-weight:600}.cv a:hover{text-decoration:underline}.cv em{font-style:normal;font-size:12px;color:var(--amber);border:1px solid;border-radius:6px;padding:0 6px;margin-left:4px}.p .d b{color:var(--text);font-weight:600}
+.li.n{grid-template-columns:64px minmax(0,1fr)}@media(max-width:600px){.li.n{grid-template-columns:1fr}}

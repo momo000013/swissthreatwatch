@@ -8,7 +8,7 @@ const fmt = n => n == null ? '–' : Number(n).toLocaleString('en-GB');
 const CV = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const CAT = {incident: 'Incident', claim: 'Claimed · not confirmed', law: 'Law enforcement', advisory: 'Advisory', threat: 'Threat intel', policy: 'Policy', other: 'Other'};
 const CANTONS = {AG: 'Aargau', AI: 'Appenzell I.', AR: 'Appenzell A.', BE: 'Bern', BL: 'Basel-Land', BS: 'Basel-Stadt', FR: 'Fribourg', GE: 'Geneva', GL: 'Glarus', GR: 'Graubünden', JU: 'Jura', LU: 'Lucerne', NE: 'Neuchâtel', NW: 'Nidwalden', OW: 'Obwalden', SG: 'St. Gallen', SH: 'Schaffhausen', SO: 'Solothurn', SZ: 'Schwyz', TG: 'Thurgau', TI: 'Ticino', UR: 'Uri', VD: 'Vaud', VS: 'Valais', ZG: 'Zug', ZH: 'Zurich'};
-let D = null, A = null, CMAP = null, PERIOD = 7, METRIC = 'news', KIND = 'incident', CANTON = null, LIM = 12;
+let D = null, A = null, CMAP = null, PERIOD = 7, METRIC = 'news', KIND = 'incident', CANTON = null, LIM = 7;
 const SRC = s => ((D && D.source_names) || {})[s] || s;
 const span = (d = PERIOD) => d === 1 ? '24 hours' : `${d} days`;
 const inP = (iso, days = PERIOD) => { const s = String(iso || '');   // a date without an hour (CISA KEV): whole calendar days, same count as The Threat Watch
@@ -115,7 +115,7 @@ function cantonCounts() {
   }));
   return counts;
 }
-function pickCanton(k) { CANTON = k; KIND = METRIC === 'inc' ? 'incident' : METRIC === 'ai' ? 'ai' : 'all'; LIM = 12; renderFeed(); $('#incidents').scrollIntoView({behavior: 'smooth'}); }
+function pickCanton(k) { CANTON = k; KIND = METRIC === 'inc' ? 'incident' : METRIC === 'ai' ? 'ai' : 'all'; LIM = 7; renderFeed(); $('#incidents').scrollIntoView({behavior: 'smooth'}); }
 function cantonMap(counts, places) {
   const el = $('#cmap');
   if (!CMAP) { el.innerHTML = '<div class="empty">Map loading…</div>'; return; }
@@ -143,7 +143,7 @@ function renderCantons() {
   if (METRIC === 'rw') {
     const g = rw.groups90 || [], sc = (rw.sectors90 || []).filter(x => !/^not\s/i.test(x[0]));
     $('#ctable').innerHTML = `<thead><tr><th>#</th><th>Group · 90d</th><th class="num">Claims</th><th>Sector · 90d</th><th class="num">Claims</th></tr></thead><tbody>${
-      Array.from({length: Math.max(g.length, sc.length, 1)}).slice(0, 12).map((_, i) => `<tr><td class="num">${g[i] ? i + 1 : ''}</td><td>${g[i] ? esc(g[i][0]) : ''}</td><td class="num">${g[i] ? g[i][1] : ''}</td><td>${sc[i] ? esc(sc[i][0]) : ''}</td><td class="num">${sc[i] ? sc[i][1] : ''}</td></tr>`).join('')}</tbody>
+      Array.from({length: Math.max(g.length, sc.length, 1)}).slice(0, 7).map((_, i) => `<tr><td class="num">${g[i] ? i + 1 : ''}</td><td>${g[i] ? esc(g[i][0]) : ''}</td><td class="num">${g[i] ? g[i][1] : ''}</td><td>${sc[i] ? esc(sc[i][0]) : ''}</td><td class="num">${sc[i] ? sc[i][1] : ''}</td></tr>`).join('')}</tbody>
       <tbody><tr><td colspan="5"><p class="hint" style="margin:8px 0 0">${fmt(rw.count30)} claims against Swiss organisations in the last 30 days (${fmt(rw.year)} this year). Leak-site claims, not verified breaches.</p></td></tr></tbody>`;
     return;
   }
@@ -160,6 +160,7 @@ function renderCantons() {
     rows.length ? rows.map(([k, v], i) => `<tr class="crow" data-c="${k}" style="cursor:pointer"><td class="num">${i + 1}</td><td>${esc(CANTONS[k] || k)} <span class="off">${k}</span></td><td class="num">${v.stories}</td><td class="num">${v.incidents || '–'}</td><td class="desc">${esc([...v.places].join(', ') || '–')}</td></tr>`).join('')
     : `<tr><td colspan="5"><div class="empty">No canton named in the last ${span()}${METRIC === 'ai' ? ' for AI-driven attacks: try 30 or 90 days' : ''}.</div></td></tr>`}</tbody>`;
   const all = D.stories.filter(c => inP(c.first) && MFILT(c)), loc = all.filter(c => storyCantons(c).size).length, w1 = METRIC === 'inc' ? ['incident', 'incidents'] : METRIC === 'ai' ? ['AI-related story', 'AI-related stories'] : ['story', 'stories'];
+  clip($('#ctable'));
   $('#ctable').insertAdjacentHTML('beforeend', `<tbody><tr><td colspan="5"><p class="hint" style="margin:8px 0 0">${loc} of ${all.length} Swiss ${w1[all.length === 1 ? 0 : 1]} name${loc === 1 ? 's' : ''} a canton or a place · ${span()}.${loc < all.length ? ' The others concern the whole country or give no location, so they are not on the map.' : ''}</p></td></tr></tbody>`);
   $$('#ctable .crow').forEach(r => r.onclick = () => pickCanton(r.dataset.c));
 }
@@ -193,7 +194,7 @@ const inSector = (c, k) => SECTORS.find(s => s[0] === k)[2].test(`${c.title} ${c
 function renderSectors() {
   const base = D.stories.filter(c => inP(c.first, 30) && (KIND === 'all' || (KIND === 'incident' ? c.category === 'incident' : KIND === 'official' ? c.official : c.ai)));
   $('#f-sector').innerHTML = `<button class="${SECTOR ? '' : 'on'}" data-v="">All sectors</button>` + SECTORS.map(([k, l]) => `<button class="${SECTOR === k ? 'on' : ''}" data-v="${k}">${l} · ${base.filter(c => inSector(c, k)).length}</button>`).join('');
-  $$('#f-sector button').forEach(b => b.onclick = () => { SECTOR = b.dataset.v || null; LIM = 12; renderFeed(); });
+  $$('#f-sector button').forEach(b => b.onclick = () => { SECTOR = b.dataset.v || null; LIM = 7; renderFeed(); });
 }
 function renderMonths() {
   const now = {}, prev = {};
@@ -207,6 +208,16 @@ function renderMonths() {
   D.stories.forEach(c => storyCantons(c).forEach(x => { if (!last[x] || c.first > last[x].first) last[x] = c; }));
   $('#call').innerHTML = `<thead><tr><th>Canton</th><th class="num">Last publication</th><th>Title</th><th>Police</th></tr></thead><tbody>${Object.keys(Q).sort((a, b) => (CANTONS[a] || a).localeCompare(CANTONS[b] || b)).map(x => { const c = last[x], l = x === 'TI' ? 'it' : ['FR','VD','VS','NE','GE','JU'].includes(x) ? 'fr' : 'de';
     return `<tr><td>${esc(CANTONS[x] || x)} <span class="off">${x}</span></td><td class="num">${c ? esc(dshort(c.first)) : '–'}</td><td class="desc">${c ? `<a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.title)}</a>` : 'nothing in the data we hold'}</td><td><a href="https://news.google.com/search?q=${encodeURIComponent('"' + Q[x] + '" cyber')}&hl=${l}&gl=CH&ceid=CH:${l}" target="_blank" rel="noopener">search ↗</a></td></tr>`; }).join('')}</tbody>`;
+  clip($('#cmonth')); clip($('#call'));
+}
+/* tableau sans bouton à lui : 7 lignes, puis « Show more » */
+function clip(t, n = 7) {
+  [...t.tBodies].forEach(tb => { const l = [...tb.rows].filter(x => !x.querySelector('h4')); if (l.length <= n) return;
+    l.forEach((x, i) => { x.hidden = i >= n; });
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td colspan="${l[0].cells.length}"><button class="more" style="margin:8px auto">Show more · ${l.length - n} more</button></td>`;
+    tr.querySelector('button').onclick = () => { l.forEach(x => { x.hidden = false; }); tr.remove(); };
+    tb.append(tr); });
 }
 function feedStories() {
   let s = D.stories.slice();
@@ -226,7 +237,7 @@ function renderFeed() {
   $('#feed').innerHTML = s.length ? s.slice(0, LIM).map(storyItem).join('') : emptyOrLate('Nothing in the last 90 days for this filter.');
   const b = $('#feed-more'); b.hidden = s.length <= 12;
   b.textContent = LIM >= s.length ? 'Show fewer' : `Show more (${s.length - LIM} left)`;
-  b.onclick = () => { LIM = LIM >= s.length ? 12 : LIM + 24; renderFeed(); };
+  b.onclick = () => { LIM = LIM >= s.length ? 7 : LIM + 24; renderFeed(); };
   if (CMAP) renderCantons();
   const days = (D.per_day || []).slice(-30);
   barChart($('#chart-days'), days.map(d => dshort(d.date)), [days.map(d => d.incident || 0), days.map(d => d.other || 0)], [CV('--red'), CV('--violet2')], {h: 200});
@@ -269,8 +280,8 @@ function renderAI() {
   const ew = D.stories.filter(c => c.ai && ['incident', 'claim'].includes(c.category)).map(c => ({title: c.title, link: '#s-' + c.id, ext: false, date: c.last, src: (c.sources || []).map(SRC).slice(0, 2).join(', ')}));
   const ai = ((A && A.attacks && A.attacks.ch) || []).map(x => ({title: x.title, link: x.link, ext: true, date: x.date || x.published, src: 'AI Threat Watch'}));
   const rows = oneEach([...ew, ...ai].map(x => ({...x, t: x.title, d: x.date})))
-    .sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).slice(0, 8);
-  $('#ai-ch').innerHTML = rows.length ? rows.map(x => `<div class="row"><div><a href="${esc(x.link)}"${x.ext ? ' target="_blank" rel="noopener"' : ` onclick="KIND='ai';CANTON=null;LIM=12;renderFeed()"`}>${esc(x.title)}</a><small>${esc(x.src)}</small></div><span class="when">${x.date ? ago(x.date) : ''}</span></div>`).join('')
+    .sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).slice(0, 7);
+  $('#ai-ch').innerHTML = rows.length ? rows.map(x => `<div class="row"><div><a href="${esc(x.link)}"${x.ext ? ' target="_blank" rel="noopener"' : ` onclick="KIND='ai';CANTON=null;LIM=7;renderFeed()"`}>${esc(x.title)}</a><small>${esc(x.src)}</small></div><span class="when">${x.date ? ago(x.date) : ''}</span></div>`).join('')
     : '<div class="empty">No AI-related Swiss story in the last 90 days.</div>';
   const cv = (A && A.cves && A.cves.dangerous) || [];
   $('#ai-cves').innerHTML = cv.length ? cv.slice(0, 6).map(r => `<div class="row"><div><a href="${AI}/?cve=${encodeURIComponent(r.cve)}" target="_blank" rel="noopener"><b>${esc(r.cve)}</b></a><small>${esc(r.what)}</small></div><span><span class="badge-c ${sevC(r.cvss)}">${r.cvss ?? '–'}</span> <small class="off">EPSS ${r.epss ?? '–'} %</small></span></div>`).join('')
@@ -293,8 +304,8 @@ function renderRansomware() {
     r24.innerHTML = l24.length ? `<span class="tag w" style="margin:0 6px 0 0">${l24.length} new · 24 h</span>` +
       l24.map(x => `${esc(x.group)}${x.sector && !/^not\s/i.test(x.sector) ? ' · ' + esc(x.sector) : ''} (${ago(x.when)})`).join(', ') : '';
   }
-  $('#rw-groups').innerHTML = hbars((rw.groups90 || []).slice(0, 8));
-  $('#rw-sectors').innerHTML = hbars((rw.sectors90 || []).filter(x => !/^not\s/i.test(x[0])).slice(0, 8));
+  $('#rw-groups').innerHTML = hbars((rw.groups90 || []).slice(0, 7));
+  $('#rw-sectors').innerHTML = hbars((rw.sectors90 || []).filter(x => !/^not\s/i.test(x[0])).slice(0, 7));
   const gs = (D.groups || []).slice().sort((a, b) => b.ch90 - a.ch90).slice(0, 9);
   $('#groups').innerHTML = gs.length ? gs.map(g => `<div class="card"><h3>${esc(g.name)}</h3><p><b style="color:var(--amber)">${g.ch90}</b> Swiss claim${g.ch90 > 1 ? 's' : ''} · 90 days · ${fmt(g.world30)} worldwide · 30 days</p>${(g.sectors_ch || []).length ? `<p>Swiss sectors: ${esc(g.sectors_ch.slice(0, 3).map(x => x[0]).join(', '))}</p>` : ''}${g.url ? `<p><a href="${esc(g.url)}" target="_blank" rel="noopener">Group profile →</a></p>` : ''}</div>`).join('')
     : '<div class="empty">No group claimed a Swiss victim in the last 90 days.</div>';
@@ -307,9 +318,9 @@ function renderPhishing() {
   const fresh = i => i.baseline ? '<span class="off">listed</span>' : ago(i.first);
   const src = i => String(i.issuer || '').startsWith('reported') ? String(i.issuer).split('· ').pop() : 'new certificate';
   $('#ph-table').innerHTML = `<thead><tr><th>Domain (defanged)</th><th>Imitates</th><th>Source</th><th class="num">Seen</th></tr></thead><tbody>${
-    items.length ? items.slice(0, phAll ? 40 : 8).map(i => `<tr><td><code>${esc(i.domain)}</code>${vt(i.domain)}</td><td>${esc(i.brand)}</td><td class="desc">${esc(src(i))}</td><td class="num">${fresh(i)}</td></tr>`).join('')
+    items.length ? items.slice(0, phAll ? 40 : 7).map(i => `<tr><td><code>${esc(i.domain)}</code>${vt(i.domain)}</td><td>${esc(i.brand)}</td><td class="desc">${esc(src(i))}</td><td class="num">${fresh(i)}</td></tr>`).join('')
     : '<tr><td colspan="4"><div class="empty">No new domain imitating a Swiss brand right now.</div></td></tr>'}</tbody>` +
-    (items.length > 8 ? `<tbody><tr><td colspan="4"><button class="more" id="ph-more" style="margin:8px auto">${phAll ? 'Show fewer' : `Show all ${items.length}`}</button></td></tr></tbody>` : '');
+    (items.length > 7 ? `<tbody><tr><td colspan="4"><button class="more" id="ph-more" style="margin:8px auto">${phAll ? 'Show fewer' : `Show all ${items.length}`}</button></td></tr></tbody>` : '');
   const b = $('#ph-more'); if (b) b.onclick = () => { phAll = !phAll; renderPhishing(); };
   $('#ph-brands').innerHTML = `<p class="big"><b>${fmt(agg.active)}</b> active phishing domains imitating Swiss brands</p><p class="hint">${fmt(agg.count7)} new in the last 7 days</p>` + hbars((agg.by_brand || []).slice(0, 12));
 }
@@ -325,18 +336,18 @@ function renderExposure() {
   const ex = D.exposure || {};
   if (!ex.ok || !(ex.rows || []).length) { $('#exposure').hidden = true; $('#nav a[href="#exposure"]').hidden = true; return; }
   $('#ex-table').innerHTML = `<thead><tr><th>Product / service</th><th class="num">Swiss hosts</th><th class="num">vs 1 week ago</th><th>Trend</th><th class="num">World rank</th></tr></thead><tbody>${
-    ex.rows.map(r => `<tr><td>${esc(r.label)}</td><td class="num">${fmt(r.total)}</td><td class="num">${r.week_ago == null ? '<span class="off">building history</span>' : delta(r.total, r.week_ago)}</td><td>${spark(r.series) || '<span class="off">–</span>'}</td><td class="num">${r.world_rank ? '#' + r.world_rank : '<span class="off">–</span>'}</td></tr>`).join('')}</tbody>`;
+    ex.rows.map(r => `<tr><td>${esc(r.label)}</td><td class="num">${fmt(r.total)}</td><td class="num">${r.week_ago == null ? '<span class="off">building history</span>' : delta(r.total, r.week_ago)}</td><td>${spark(r.series) || '<span class="off">–</span>'}</td><td class="num">${r.world_rank ? '#' + r.world_rank : '<span class="off">–</span>'}</td></tr>`).join('')}</tbody>`; clip($('#ex-table'));
 }
 
 /* ---------- failles ---------- */
 function renderVulns() {
   const ep = r => r.epss && r.epss.epss != null ? (r.epss.epss * 100).toFixed(1) + ' %' : '–';
   const row = (r, what) => `<div class="row"><div><a href="${EW}/?cve=${encodeURIComponent(r.cve)}" target="_blank" rel="noopener"><b>${esc(r.cve)}</b></a>${r.ransomware ? ' <span class="tag zd">ransomware</span>' : ''}<small>${esc(what)}</small></div><span><span class="badge-c ${sevC(r.cvss || 0)}">${r.cvss ?? '–'}</span> <small class="off">EPSS ${ep(r)}</small></span></div>`;
-  const kev = ((D.kev || {}).latest || []).slice(0, 8);
+  const kev = ((D.kev || {}).latest || []).slice(0, 7);
   $('#kev').innerHTML = kev.length ? kev.map(r => row(r, [r.vendor, r.product].filter(Boolean).join(' ') + (r.added ? ' · added to KEV ' + r.added : ''))).join('') : '<div class="empty">No data</div>';
   const AUTH = s => s === 'ncsc' || s === 'admin' || s.startsWith('gnews-police');
   const CYB = /cyber|hack|phish|ransom|malware|fraud|betrug|escroq|truffa|piratage|attaque|angriff|attacco|sécurité|sicherheit|sicurezza|vulnerab|faille|lücke|ncsc|bacs|daten|données|dati|password|mot de passe|deepfake|\bia\b|\bki\b|\bai\b/i;
-  const w = D.stories.filter(c => (c.sources || []).some(AUTH) && CYB.test(c.title)).sort((a, b) => (b.last || '').localeCompare(a.last || '')).slice(0, 8);
+  const w = D.stories.filter(c => (c.sources || []).some(AUTH) && CYB.test(c.title)).sort((a, b) => (b.last || '').localeCompare(a.last || '')).slice(0, 7);
   $('#warn').innerHTML = w.length ? w.map(c => `<div class="row"><div><a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.title)}</a><small>${esc((c.sources || []).map(SRC).slice(0, 2).join(', '))}</small></div><span class="when">${ago(c.last)}</span></div>`).join('')
     : '<div class="empty">No warning from Swiss authorities in the last 90 days.</div>';
 }
@@ -351,7 +362,7 @@ function renderWeb() {
   const tf = (D.threatfox || {}).swiss || [], fam = {};
   tf.forEach(x => { fam[x.malware] = (fam[x.malware] || 0) + 1; });
   $('#tf-big').innerHTML = `<b>${fmt(tf.length)}</b> malware indicators on Swiss domains`;
-  $('#tf-fam').innerHTML = hbars(Object.entries(fam).sort((a, b) => b[1] - a[1]).slice(0, 8));
+  $('#tf-fam').innerHTML = hbars(Object.entries(fam).sort((a, b) => b[1] - a[1]).slice(0, 7));
 }
 
 
@@ -453,7 +464,7 @@ function renderStealers() {
   const news = D.stories.filter(c => STL.test(c.title)).sort((a, b) => (b.last || '').localeCompare(a.last || '')).slice(0, 6);
   $('#is-kpis').innerHTML = kpi('Stealer servers on .ch sites · 7 d', fmt(T.stealers_ch), 'hacked Swiss websites, not named', 'var(--red)') + kpi('Stealer command servers · 7 d', fmt(T.stealers7), 'worldwide', 'var(--amber)') +
     kpi('New stealer samples · 7 d', fmt(B.bazaar_stealers7), 'worldwide', 'var(--amber)') + kpi('Most active family', esc((c2[0] || smp[0] || ['–'])[0]), '', 'var(--violet)');
-  $('#is-c2').innerHTML = hbars(c2.slice(0, 8)); $('#is-smp').innerHTML = hbars(smp.slice(0, 8));
+  $('#is-c2').innerHTML = hbars(c2.slice(0, 7)); $('#is-smp').innerHTML = hbars(smp.slice(0, 7));
   $('#is-news').innerHTML = news.length ? news.map(c => `<div class="row"><div><a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.title)}</a><small>${esc((c.sources || []).map(SRC).slice(0, 2).join(', '))}</small></div><span class="when">${ago(c.last)}</span></div>`).join('')
     : '<div class="empty">No Swiss infostealer story in the last 90 days.</div>';
 }
@@ -505,7 +516,7 @@ function renderAll() {
 }
 $$('#period button').forEach(b => b.onclick = () => { PERIOD = +b.dataset.v; $$('#period button').forEach(x => x.classList.toggle('on', x === b)); renderCantons(); });
 $$('#metric button').forEach(b => b.onclick = () => { METRIC = b.dataset.v; $$('#metric button').forEach(x => x.classList.toggle('on', x === b)); renderCantons(); });
-$$('#f-kind button').forEach(b => b.onclick = () => { KIND = b.dataset.v; LIM = 12; renderFeed(); });
+$$('#f-kind button').forEach(b => b.onclick = () => { KIND = b.dataset.v; LIM = 7; renderFeed(); });
 fetch('cantons.json').then(r => r.json()).then(j => { CMAP = j; if (D) renderCantons(); }).catch(() => {});
 Promise.all([
   fetch(EW + '/swiss.json', {cache: 'no-cache'}).then(r => r.json()),
