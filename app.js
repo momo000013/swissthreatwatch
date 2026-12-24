@@ -457,6 +457,16 @@ function renderNow() {
   $('#now').innerHTML = `<h3><span class="livedot"></span> Right now in Switzerland</h3>${rows}`;
 }
 
+/* ---------- fuites de données suisses (HIBP) ---------- */
+function renderBreaches() {
+  const b = D.breaches || {}, rows = b.rows || [];
+  if (!b.ok || !rows.length) { $('#breaches').hidden = true; $('#nav a[href="#breaches"]').hidden = true; return; }
+  const day = s => s ? new Date(s).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}) : '–';
+  $('#br-table').innerHTML = `<thead><tr><th>Organisation</th><th class="num">Accounts</th><th>Data exposed</th><th class="num">Breach date</th></tr></thead><tbody>${
+    rows.map(r => `<tr><td><a href="https://haveibeenpwned.com/Breach/${encodeURIComponent(r.name)}" target="_blank" rel="noopener"><b>${esc(r.title)}</b></a><div class="desc">${esc(r.domain)}</div></td>
+    <td class="num"><b>${fmt(r.count)}</b></td><td class="desc">${esc(r.classes.slice(0, 5).join(', '))}${r.classes.length > 5 ? ` +${r.classes.length - 5}` : ''}</td><td class="num">${day(r.breach_date)}</td></tr>`).join('')}</tbody>`;
+}
+
 /* ---------- infostealers ---------- */
 const STL = /stealer|lumma|vidar|redline|raccoon|rhadamanthys|risepro|\bamos\b|banshee|agent ?tesla|snake ?keylogger|formbook|infostealer|info-stealer|identifiants volés|zugangsdaten|passwörter gestohlen|credenziali rubate/i;
 function renderStealers() {
@@ -513,7 +523,7 @@ function renderOfcs() {
 }
 function renderAll() {
   const safe = f => { try { f(); } catch (e) { console.error(f.name, e); } };
-  [renderHead, renderNow, renderTicker, renderAttacks, renderStealers, renderNotes, renderCantons, renderMonths, renderFeed, renderAI, renderRansomware, renderPhishing, renderExposure, renderVulns, renderWeb, renderOfcs, openFromUrl].forEach(safe);
+  [renderHead, renderNow, renderTicker, renderAttacks, renderStealers, renderBreaches, renderNotes, renderCantons, renderMonths, renderFeed, renderAI, renderRansomware, renderPhishing, renderExposure, renderVulns, renderWeb, renderOfcs, openFromUrl].forEach(safe);
 }
 $$('#period button').forEach(b => b.onclick = () => { PERIOD = +b.dataset.v; $$('#period button').forEach(x => x.classList.toggle('on', x === b)); renderCantons(); });
 $$('#metric button').forEach(b => b.onclick = () => { METRIC = b.dataset.v; $$('#metric button').forEach(x => x.classList.toggle('on', x === b)); renderCantons(); });

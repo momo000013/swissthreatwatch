@@ -32,7 +32,7 @@
   </a>
   <nav id="nav">
     <a href="#overview">Overview</a>
-    <div class="dd"><button type="button">Attacks <span class="car">▾</span></button><div class="ddm"><a href="#attacks">Attacks</a><a href="#cantons">Cantons</a><a href="#incidents">Incidents</a><a href="#ai">AI attacks</a><a href="#web">Web attacks &amp; malware</a></div></div>
+    <div class="dd"><button type="button">Attacks <span class="car">▾</span></button><div class="ddm"><a href="#attacks">Attacks</a><a href="#cantons">Cantons</a><a href="#incidents">Incidents</a><a href="#breaches">Data breaches</a><a href="#ai">AI attacks</a><a href="#web">Web attacks &amp; malware</a></div></div>
     <div class="dd"><button type="button">Ransomware <span class="car">▾</span></button><div class="ddm"><a href="#ransomware">Ransomware</a><a href="#hit">Hit by ransomware?</a><a href="#infostealers">Infostealers</a><a href="#phishing">Phishing</a></div></div>
     <div class="dd"><button type="button">Protect <span class="car">▾</span></button><div class="ddm"><a href="#check">Am I affected?</a><a href="#vulnerabilities">Warnings &amp; patches</a><a href="#exposure">Exposure</a><a href="#rules">Regulation</a></div></div>
     <a href="dashboard.html" class="navbtn dash">Dashboard</a>
@@ -174,6 +174,27 @@
       <p>Check whether your e-mail address, password or company domain appears in a known leak. Free checks by independent services. They open on their site; nothing is sent from here. No result does not prove that nothing leaked.</p>
     </div>
     <div class="card"><h4 style="margin:0 0 8px">E-mail and password</h4><div class="chips static" style="margin:0"><a class="chipl" href="https://haveibeenpwned.com/" target="_blank" rel="noopener">Check an e-mail address (Have I Been Pwned)</a><a class="chipl" href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener">Check a password (Pwned Passwords)</a><a class="chipl" href="https://haveibeenpwned.com/PwnedWebsites" target="_blank" rel="noopener">See all known breaches (Have I Been Pwned)</a><a class="chipl" href="https://politie.nl/checkyourhack" target="_blank" rel="noopener">Check data seized by the police (Check your hack, Dutch police)</a><a class="chipl" href="https://ilc.hpi.de/" target="_blank" rel="noopener">Check an e-mail address (Identity Leak Checker, HPI)</a><a class="chipl" href="https://monitor.mozilla.org/" target="_blank" rel="noopener">Get alerts for new breaches (Mozilla Monitor)</a></div><h4 style="margin:16px 0 8px">Company</h4><div class="chips static" style="margin:0"><a class="chipl" href="https://www.hudsonrock.com/free-tools" target="_blank" rel="noopener">Check a company domain (Hudson Rock)</a><a class="chipl" href="https://haveibeenpwned.com/DomainSearch" target="_blank" rel="noopener">Check all addresses of your own domain (Have I Been Pwned, sign-in)</a><a class="chipl" href="https://www.ncsc.admin.ch/" target="_blank" rel="noopener">NCSC advice for companies</a><a class="chipl" href="https://www.ibarry.ch/en/" target="_blank" rel="noopener">Swiss security advice and checks (iBarry)</a></div><h4 style="margin:16px 0 8px">Ransomware</h4><div class="chips static" style="margin:0"><a class="chipl" href="https://www.ransomware.live/search" target="_blank" rel="noopener">Search a ransomware claim (Ransomware.live)</a><a class="chipl" href="https://www.ransomlook.io/" target="_blank" rel="noopener">Second opinion on leak-site claims (RansomLook)</a></div></div>
+    <div class="card" id="leaked" style="margin-top:16px"><h3>Your data leaked: what to do</h3>
+        <ol style="margin:0;padding-left:20px;line-height:1.7">
+        <li><b>Find out what leaked.</b> Read the notice from the company, or check the breach with the links above. The right steps depend on the kind of data.</li>
+        <li><b>Password:</b> change it on that account and everywhere you used the same one. Use a password manager and turn on two-step sign-in, or a passkey.</li>
+        <li><b>If malware stole it</b> (infostealer): clean or reinstall the computer first, then change passwords from another device and sign out of all sessions.</li>
+        <li><b>Bank card or account:</b> call your bank, have the card replaced and watch your statements.</li>
+        <li><b>Identity document:</b> ask the authority that issued it what to do, and keep a copy of the breach notice in case someone uses your identity.</li>
+        <li><b>Expect targeted scams.</b> A caller or e-mail that knows your real data is not proof. Hang up and call back on the official number.</li>
+        <li><b>Do not look for the leaked files</b> and do not pay anyone who promises to delete your data: nobody can prove it was deleted.</li>
+        <li><b>Report it.</b> <a href="https://www.report.ncsc.admin.ch/en/" target="_blank" rel="noopener">NCSC reporting form</a> (Federal Office for Cyber Security, OFCS / BACS): it gives a first assessment and recommended measures.</li>
+        <li><b>If your data is misused:</b> file a complaint with your cantonal police (<a href="https://www.suisse-epolice.ch/" target="_blank" rel="noopener">find a police station</a>). Emergency: 117. The NCSC does not take criminal complaints.</li></ol>
+        <p class="src">Organisations: a breach that is likely to put people at high risk must be reported to the <a href="https://databreach.edoeb.admin.ch/report" target="_blank" rel="noopener">FDPIC</a>. Operators of critical infrastructure must report cyberattacks to the NCSC within 24 hours. NCSC guide: <a href="https://www.ncsc.admin.ch/ncsc/en/home/infos-fuer/infos-behoerden/vorfall-was-nun/datenabfluss.html" target="_blank" rel="noopener">A data leak, what next?</a></p></div>
+  </section>
+
+  <section id="breaches">
+    <div class="sec-head">
+      <h2>Swiss data breaches</h2>
+      <p>Swiss organisations in the public catalogue of Have I Been Pwned, all years: who was breached, how many accounts and which kinds of data. An organisation is listed when the catalogue describes it as Swiss, never because of its .ch address alone. This list is not complete: many Swiss breaches never reach this catalogue.</p>
+    </div>
+    <div class="card table-wrap"><table id="br-table"></table></div>
+    <p class="src">Source: <a href="https://haveibeenpwned.com/">Have I Been Pwned</a> (CC BY 4.0). Counts are accounts loaded, not verified victims. Worldwide list: <a href="https://exploitwatch.net/#breaches">ExploitWatch</a>.</p>
   </section>
 
   <section id="phishing">
@@ -284,7 +305,7 @@
 <dialog id="sdlg"><input id="sq" type="search" placeholder="Search Swiss news, cantons, CVEs, ransomware groups, phishing…" autocomplete="off"><div id="sres"></div><p class="hint" style="margin:10px 0 0">↑ ↓ to move · Enter to open · Esc to close</p></dialog>
 <dialog id="gdlg"><div id="gdlg-body"></div><form method="dialog"><button class="more">Close</button></form></dialog>
 <button id="totop" aria-label="Back to top" title="Back to top">↑</button>
-<script src="app.js?v=202612241130"></script>
+<script src="app.js?v=202612242110"></script>
 <script data-goatcounter="https://thethreatwatch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="xmas.js?v=202612241130" defer></script></body>
 </html>
