@@ -192,11 +192,11 @@
 
   <section id="breaches">
     <div class="sec-head">
-      <h2>Swiss data breaches</h2>
-      <p>Swiss organisations in the public catalogue of Have I Been Pwned, all years: who was breached, how many accounts and which kinds of data. An organisation is listed when the catalogue describes it as Swiss, never because of its .ch address alone. This list is not complete: many Swiss breaches never reach this catalogue.</p>
+      <h2>Swiss organisations whose data leaked</h2>
+      <p>Who was breached, how many accounts, and which data. Are you a customer or an employee of one of them? <a href="#check"><b>Check your e-mail address</b></a> and read <a href="#leaked"><b>what to do, with the Swiss contacts</b></a>.</p>
     </div>
-    <div class="card table-wrap"><table id="br-table"></table></div>
-    <p class="src">Source: <a href="https://haveibeenpwned.com/">Have I Been Pwned</a> (CC BY 4.0). Counts are accounts loaded, not verified victims. Worldwide list: <a href="https://exploitwatch.net/#breaches">ExploitWatch</a>.</p>
+    <div class="card table-wrap" style="border-top:3px solid #f59e0b"><table id="br-table"></table></div>
+    <p class="src">Source: <a href="https://haveibeenpwned.com/">Have I Been Pwned</a> (CC BY 4.0). Counts are accounts loaded, not verified victims. All years; not complete, many Swiss breaches never reach this catalogue. <a href="methodology.html#breaches">How an organisation counts as Swiss</a>. Worldwide list: <a href="https://exploitwatch.net/#breaches">ExploitWatch</a>.</p>
   </section>
 
   <section id="phishing">
@@ -309,5 +309,26 @@
 <button id="totop" aria-label="Back to top" title="Back to top">↑</button>
 <script src="app.js?v=202612242140"></script>
 <script data-goatcounter="https://thethreatwatch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
-<script src="xmas.js?v=202612241130" defer></script></body>
+<script src="xmas.js?v=202612241130" defer></script><style>.landed{outline:2px solid #f59e0b;outline-offset:14px;border-radius:8px}</style>
+<script>
+/* lien direct vers une rubrique : la page se remplit après l'arrivée et repousse la rubrique ; on y reste calé tant que le visiteur n'a pas bougé */
+(() => {
+  if (/[?&](story|cve|stack|country)=/.test(location.search)) return;
+  let until = 0, el = null;
+  const jump = () => { if (el && !el.hidden && Date.now() < until) el.scrollIntoView({behavior: 'instant', block: 'start'}); };
+  const start = ms => {
+    let id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    el = id && document.getElementById(id); if (!el) return;
+    until = Date.now() + ms;
+    if (el.matches('section,.card')) { const t = el; t.classList.add('landed'); setTimeout(() => t.classList.remove('landed'), ms + 1500); }
+  };
+  const stop = () => { until = 0; };
+  ['wheel', 'touchstart', 'mousedown', 'keydown'].forEach(e => addEventListener(e, stop, {passive: true}));
+  start(8000); jump();
+  if (window.ResizeObserver) new ResizeObserver(jump).observe(document.body);
+  addEventListener('load', jump);
+  addEventListener('hashchange', () => { start(2500); setTimeout(jump, 900); });
+})();
+</script>
+</body>
 </html>
