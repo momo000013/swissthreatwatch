@@ -425,3 +425,5 @@ html,body{overflow-x:clip}
 
 /* titre de colonne au-dessus de ses chiffres */
 table th.num{text-align:right}
+
+.ticker .pulse{flex:none;display:flex;margin:0;padding:0 18px 0 12px;height:100%;background:var(--bg2);border-left:1px solid var(--line);font:12px var(--mono);white-space:nowrap;z-index:1}.ticker .pulse span{display:inline!important;overflow:visible!important;text-overflow:clip!important}@media (max-width:700px){.ticker .pulse span{display:none!important}}
