@@ -432,3 +432,5 @@ table th.num{text-align:right}
 @media (min-width:1351px) and (max-width:1500px){header.top .brand span{display:none!important}}
 
 @media (min-width:1351px) and (max-width:1700px){header.top nav#nav>a,header.top .dd>button{padding:6px 7px!important}header.top{gap:6px 10px!important}}
+
+@media (min-width:1351px){header.top{position:sticky;justify-content:center!important;padding-left:24px!important;padding-right:280px!important}header.top .pulse{position:absolute!important;right:24px;top:50%;transform:translateY(-50%);margin:0!important}}
