@@ -433,4 +433,6 @@ table th.num{text-align:right}
 
 @media (min-width:1351px) and (max-width:1700px){header.top nav#nav>a,header.top .dd>button{padding:6px 7px!important}header.top{gap:6px 10px!important}}
 
-@media (min-width:1351px){header.top{position:sticky;justify-content:center!important;padding-left:24px!important;padding-right:280px!important}header.top .pulse{position:absolute!important;right:24px;top:50%;transform:translateY(-50%);margin:0!important}}
+header.top .tright{display:flex;align-items:center;gap:10px;margin-left:auto;flex:none}header.top .tright .sbtn{margin-left:0!important}header.top .tright .pulse{margin:0!important;flex:none!important}
+@media (min-width:1351px){header.top{position:sticky;padding-left:max(28px,calc((100% - 1320px)/2 + 28px))!important;padding-right:max(28px,calc((100% - 1320px)/2 + 28px))!important;justify-content:flex-start!important}header.top nav#nav{flex:1 1 auto!important;justify-content:center!important}header.top .tright .pulse{position:absolute;right:24px;top:50%;transform:translateY(-50%)}}
+@media (max-width:1789px){header.top .tright .pulse{position:static!important;transform:none!important}header.top .tright .pulse span{display:none!important}}
