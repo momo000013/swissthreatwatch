@@ -73,3 +73,5 @@ a.chip{display:inline-flex;align-items:center;text-decoration:none}
 .li.n{grid-template-columns:64px minmax(0,1fr)}@media(max-width:600px){.li.n{grid-template-columns:1fr}}
 .cv td:nth-child(2){text-align:right;padding-right:14px;white-space:nowrap}.cvss{font-style:normal;font-size:13px;font-weight:600;border-radius:6px;padding:2px 8px;background:color-mix(in srgb,var(--blue) 20%,transparent);color:#8ab8ff}.cvss.c{background:color-mix(in srgb,var(--red) 22%,transparent);color:#ff8f89}.cvss.h{background:color-mix(in srgb,var(--amber) 20%,transparent);color:#ecc45a}
 .chip.q{border-color:var(--line);color:var(--muted);font-weight:500}.chip.q:hover{color:var(--text)}
+
+.none b{color:var(--text);font-size:16px}.none p{margin:6px 0 14px}.none button{margin:0 5px 8px;min-height:38px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--text);font:inherit;font-weight:600;cursor:pointer}.none button:hover{border-color:var(--acc,currentColor)}

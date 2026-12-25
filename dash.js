@@ -17,7 +17,13 @@ const nice=(m,pct)=>{if(pct)return Math.ceil(m/.2)*.2;const p=10**Math.floor(Mat
 
 const panel=(w,t,d,body)=>`<section class="p ${w}"><h2>${t}</h2><p class="d">${d}</p>${body}</section>`;
 const jobs=[];
-const chart=(v,c,unit,o={})=>{jobs.push({v,c,unit,...o});return v.some(x=>x)?`<svg class="c" data-j="${jobs.length-1}" role="img" aria-label="${esc(unit)} per day"></svg>`:'<div class="empty">Nothing in this selection</div>'};
+const chart=(v,c,unit,o={})=>{jobs.push({v,c,unit,...o});return v.some(x=>x)?`<svg class="c" data-j="${jobs.length-1}" role="img" aria-label="${esc(unit)} per day"></svg>`:o.where?none(o.where):'<div class="empty">Nothing in this selection</div>'};
+/* aucune attaque : le dire clairement, et proposer comment élargir */
+const none=where=>{const more=site!=='ai'&&days<90?D.inc.filter(r=>inR(r[1])&&inC(r)).length:0;
+  return`<div class="empty none"><b>No attack reported</b><p>${where} · last ${days} days. Nothing found in our sources. An attack that nobody reported cannot appear here.${days>D.nowd-D.start?' Our collection is complete since 15 Dec only.':''}</p>${days<90&&(more||site==='ai')?`<button type="button" data-days="90">Show 90 days${more?` · ${f(more)}`:''}</button>`:''}${(can||cty)&&!PG?`<button type="button" data-clear="1">${site==='ch'?'Show all of Switzerland':'Show all countries'}</button>`:''}</div>`};
+/* attaques suisses sans canton (organisation nationale ou non nommée) : dites, pas cachées */
+const noCan=()=>{const n=D.inc.filter(r=>inT(r)&&(r[1]||'').split(' ').includes('CH')&&!r[2]).length;return n?` · ${f(n)} more without a known canton`:''};
+const one=(n,w)=>n===1?String(w).replace(/^stories$/,'story').replace(/^(attack|claim)s$/,'$1'):w;
 function bars(rows,c,o={}){if(!rows.length)return'<div class="empty">Nothing in this selection</div>';const m=rows[0][1];
   return'<div>'+rows.map(([k,n])=>{const t=o.name?o.name(k):k,tag=o.click?'button':'div',e=o.extra?o.extra(k,n):'';return`<${tag} class="r${o.extra?' x':''}${o.sel===k?' sel':''}"${o.click?` data-${o.click===1?'cc':o.click}="${esc(k)}"`:''} title="${esc(t)}"><span>${esc(t)}</span><i style="width:${(n/m*100).toFixed(1)}%;background:${col(c)}"></i><b>${f(n)}</b>${e}</${tag}>`}).join('')+'</div>'}
 const HUE=['#338ced','#e76624','#00a888','#d28e05','#e24d8b'];
@@ -28,7 +34,7 @@ function map(M,shapes,counts,c,names,click,word){const max=Math.max(1,...counts.
   const box={eu:[[71,-25],[34,45]],na:[[72,-168],[24,-52]],la:[[33,-118],[-56,-34]],as:[[55,60],[-11,150]],me:[[42,25],[12,63]],af:[[38,-20],[-36,52]],oc:[[0,110],[-48,180]]}[reg];
   if(site!=='ch'&&box&&reg!=='all'){const[a,b]=box.map(([la,lo])=>[(lo-M.lon0)*M.k*M.S,(M.lat1-la)*M.S]);vb=[a[0],a[1],b[0]-a[0],b[1]-a[1]]}
   return`<svg class="m" viewBox="${vb.join(' ')}" style="max-height:340px" role="img" aria-label="Map">`+Object.entries(shapes).map(([k,d])=>{const n=counts.get(k)||0;
-  return`<path class="land${n&&click?' on':''}${k===(can||cty)?' sel':''}" d="${d}" data-tip="${esc(names(k))}|${f(n)} ${word}"${n&&click?` data-cc="${k}"`:''}${n?` style="fill:color-mix(in srgb,${col(c)} ${Math.round(28+72*Math.sqrt(n/max))}%,var(--land))"`:''}/>`}).join('')+'</svg>'}
+  return`<path class="land${n&&click?' on':''}${k===(can||cty)?' sel':''}" d="${d}" data-tip="${esc(names(k))}|${f(n)} ${one(n,word)}"${n&&click?` data-cc="${k}"`:''}${n?` style="fill:color-mix(in srgb,${col(c)} ${Math.round(28+72*Math.sqrt(n/max))}%,var(--land))"`:''}/>`}).join('')+'</svg>'}
 function draw(){document.querySelectorAll('svg.c').forEach(s=>{if(s.clientWidth<80)return;const j=jobs[s.dataset.j],w=s.clientWidth,h=Math.max(90,s.clientHeight||230),L=38,B=24,T=8,n=j.v.length,m=nice(Math.max(...j.v),j.pct),x=i=>L+(w-L)*i/n,bw=(w-L)/n,y=v=>T+(h-T-B)*(1-v/m);let g='';
   for(let i=0;i<=4;i++){const v=m*i/4;g+=`<line class="g" x1="${L}" x2="${w}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-7}" y="${y(v)+4}" text-anchor="end">${j.pct?+v.toFixed(2):f(v)}</text>`}
   const st=Math.max(1,Math.ceil(n/Math.max(2,Math.floor(w/85))));for(let i=0;i<n;i+=st)if(x(i)+bw/2<w-18)g+=`<text x="${x(i)+bw/2}" y="${h-6}" text-anchor="middle">${date(from()+(j.off||0)+i)}</text>`;
@@ -36,7 +42,7 @@ function draw(){document.querySelectorAll('svg.c').forEach(s=>{if(s.clientWidth<
   if(j.line){const P=j.v.map((v,i)=>[x(i)+bw/2,y(v)]);g+=`<path d="M${P[0][0]},${y(0)}L${P.join('L')}L${P[n-1][0]},${y(0)}Z" fill="${col(j.c)}" opacity=".13"/><path d="M${P.join('L')}" fill="none" stroke="${col(j.c)}" stroke-width="2" stroke-linejoin="round"/>`}
   else j.v.forEach((v,i)=>{if(!v)return;const X=x(i)+1,ww=Math.max(1.5,bw-2),Y=y(v),r=Math.min(4,ww/2,y(0)-Y);g+=`<path d="M${X},${y(0)}V${Y+r}q0,${-r} ${r},${-r}h${ww-2*r}q${r},0 ${r},${r}V${y(0)}Z" fill="${col(j.c)}"${i<cut?' opacity=".35"':''}/>`});
   if(cut>0&&cut<n)g+=`<line x1="${x(cut)}" x2="${x(cut)}" y1="${T}" y2="${y(0)}" stroke="var(--muted)"/><text x="${x(cut)-6}" y="${T+11}" text-anchor="end">Before 15 Dec: partial</text>`;
-  j.v.forEach((v,i)=>g+=`<rect x="${x(i)}" y="${T}" width="${bw}" height="${h-T-B}" fill="transparent" data-tip="${date(from()+(j.off||0)+i)}|${j.pct?v.toFixed(2)+' %':f(v)} ${esc(j.unit)}"/>`);
+  j.v.forEach((v,i)=>g+=`<rect x="${x(i)}" y="${T}" width="${bw}" height="${h-T-B}" fill="transparent" data-tip="${date(from()+(j.off||0)+i)}|${j.pct?v.toFixed(2)+' %':f(v)} ${esc(one(v,j.unit))}"/>`);
   s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.innerHTML=g})}
 const spark=(v,c)=>{const m=Math.max(1,...v),n=v.length,P=v.map((y,i)=>`${(i/(n-1||1)*100).toFixed(1)},${(32-y/m*28).toFixed(1)}`);return`<svg viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0,34L${P.join('L')}L100,34Z" fill="${col(c)}" opacity=".15"/><path d="M${P.join('L')}" fill="none" stroke="${col(c)}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`};
 const kpi=(t,v,s,c,cmp)=>`<div class="k"><span>${t}</span><b>${v}</b><small>${cmp||''}</small>${s?spark(s,c):''}</div>`;
@@ -64,7 +70,7 @@ function daily(){const d=(rows,keep)=>{const o=Array(days+1).fill(0);rows.filter
   return[['Date',...cols.map(c=>c[0])],...Array.from({length:days+1},(_,i)=>[iso(from()+i),...cols.map(c=>c[1][i])])]}
 const lo=new IntersectionObserver(e=>e.some(x=>x.isIntersecting)&&load(),{rootMargin:'600px'});
 /* la vue choisie est dans l'adresse : le lien partagé ouvre la même vue */
-function state(){const q=new URLSearchParams();if(reg!=='all'&&site!=='ch'&&!PG)q.set('region',reg);if(cty&&(!PG||chosen||cty===HOME))q.set(PG?'c':'country',cty);if(can)q.set('canton',can);if(grp)q.set('group',grp);if(days!==30)q.set('days',days);const s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:''))}
+function state(){const q=new URLSearchParams();if(document.body.dataset.tab)q.set('d',document.body.dataset.tab);if(reg!=='all'&&site!=='ch'&&!PG)q.set('region',reg);if(cty&&(!PG||chosen||cty===HOME))q.set(PG?'c':'country',cty);if(can)q.set('canton',can);if(grp)q.set('group',grp);if(days!==30)q.set('days',days);const s=q.toString();history.replaceState(null,'',location.pathname+(s?'?'+s:''))}
 {const q=new URLSearchParams(location.search),d=+q.get('days');if([7,14,30,90].includes(d))days=d;if(site!=='ai'&&q.get('group'))grp=q.get('group').slice(0,60);if(site==='ch'&&CT[q.get('canton')])can=q.get('canton');if(site!=='ch'){if(REG[q.get('region')]&&(site==='ew'||q.get('region')!=='ch'))reg=q.get('region');if(/^[A-Z]{2}$/.test(q.get('country')||''))cty=q.get('country')}if(PG&&/^[A-Z]{2}$/i.test(q.get('c')||''))cty=q.get('c').toUpperCase()}
 function age(){const m=Math.max(0,Math.round((Date.now()-Date.parse(D.now))/6e4)),u=$('#upd');u.textContent='Updated '+(m<60?m+' min':Math.floor(m/60)+' h '+m%60+' min')+' ago';u.classList.toggle('late',m>180)}
 /* groupes : nombre de revendications et écart avec la période d'avant (60 jours gardés, donc 30 jours au plus) */
@@ -112,12 +118,12 @@ function country(){
    +kpi('Share of world web attacks',cf?cf[0].toFixed(2)+' %':'–',null,null,cf?`${cf[1]?'<b>#'+cf[1]+'</b> worldwide · ':''}30 days${cf[2]?`<br><b>${cf[0]>=cf[2]?'▲':'▼'} ${Math.abs(cf[0]-cf[2]).toFixed(2)}</b> points vs the 30 days before`:''}`:'Not in the published list');
   const near=(NB[cty]||[]).filter(c=>c!==cty),row=k=>`<tr${k===cty?' class="me"':''}><td><button class="lnk" data-cc="${k}">${esc(cname(k))}</button></td><td>${f(n.get(k)||0)}</td><td>${f(wn.get(k)||0)}</td><td>${(D.cfw||{})[k]?D.cfw[k][0].toFixed(2)+' %':'–'}</td></tr>`;
   const fl=[...kev].sort((a,b)=>b[0]-a[0]).filter(r=>r[3]).slice(0,7);
-  $('#grid').innerHTML=panel('w7','Attacks per day',`${place} · reported by the press`,chart(perDay(inc),'red','attacks',{partial:1}))
-   +(ch&&C?panel('w5','Attacks by canton','Where the organisation is based',map(C,C.cantons,count(inc,2),'red',x=>CT[x]||x,0,'attacks')):panel('w5','Attacks by country','Click a country to open its page',map(W,W.countries,n,'red',cname,1,'attacks')))
+  $('#grid').innerHTML=panel('w7','Attacks per day',`${place} · reported by the press`,chart(perDay(inc),'red','attacks',{partial:1,where:place}))
+   +(ch&&C?panel('w5','Attacks by canton','Where the organisation is based'+noCan(),map(C,C.cantons,count(inc,2),'red',x=>CT[x]||x,0,'attacks')):panel('w5','Attacks by country','Click a country to open its page',map(W,W.countries,n,'red',cname,1,'attacks')))
    +panel('w5',grp?'Claims by '+esc(grp)+' per day':'Ransomware claims per day',days>60?`${place} · last 60 days only, the source keeps no more`:`${place} · posted by the gangs, not confirmed`,chart(perDay(rw),'amber','claims',{line:1}))
    +panel('','Most active ransomware groups',`${place} · click a group · ${rwb?`arrows: vs the ${days} days before`:P}`,groups(rwa,rwb))
    +panel('w3','Sectors hit by ransomware',`${place} · ${P}`,bars(rank(rw.filter(r=>!/^not /i.test(r[3])),r=>r[3],7),'amber'))
-   +panel('w7','AI-driven attacks per day',`${place} · from AI Threat Watch`,AI?chart(perDay(at),'ai','attacks',{partial:1}):wait)
+   +panel('w7','AI-driven attacks per day',`${place} · from AI Threat Watch`,AI?chart(perDay(at),'ai','attacks',{partial:1,where:place}):wait)
    +panel('w5','Kinds of AI threat',`${place} · all AI stories, ${P}`,AI?bars(rank(ai,r=>r[3]?r[3].split(' '):[]),'ai',{name:x=>TH[x]||x}):wait)
    +panel('w5',`${place} and its neighbours`,`${P} · web attacks: 30 days · click a country`,'<table class="nb"><tr><th>Country</th><th>Attacks</th><th>Ransomware</th><th>Web attacks</th></tr>'+[cty,...near].sort((a,b)=>(n.get(b)||0)-(n.get(a)||0)||(b===cty)-(a===cty)).map(row).join('')+'</table>')
    +panel('w7','Calendar',`${place} · attacks, last 13 weeks · the redder, the more attacks`,calendar())
@@ -135,7 +141,7 @@ function render(){
   D.inc=D.inc||[];D.rw=D.rw||[];D.kev=D.kev||[];D.br=D.br||[];D.cf=D.cf||[];
   const inc=D.inc.filter(r=>inT(r)&&inR(r[1])&&inC(r)),rwa=D.rw.filter(r=>inT(r)&&inR(r[1])),rw=grp?rwa.filter(r=>r[2]===grp):rwa,rwb=days<=30?before(D.rw,r=>inR(r[1])):null,kev=D.kev.filter(inK),br=D.br.filter(inT),cf=D.cf.filter(inF);
   const rwNote=days>60?`${rwp} · last 60 days only, the source keeps no more`:`${rwp} · posted by the gangs, not confirmed`;
-  const RW=panel(site==='ew'?'w5':'w6',grp?'Claims by '+esc(grp)+' per day':'Ransomware claims per day',rwNote,chart(perDay(rw),'amber','claims',{line:1})),INC=(w,t='Attacks per day')=>panel(w,t,`${place} · reported by the press`,chart(perDay(inc),'red','attacks',{partial:1}));
+  const RW=panel(site==='ew'?'w5':'w6',grp?'Claims by '+esc(grp)+' per day':'Ransomware claims per day',rwNote,chart(perDay(rw),'amber','claims',{line:1})),INC=(w,t='Attacks per day')=>panel(w,t,`${place} · reported by the press`,chart(perDay(inc),'red','attacks',{partial:1,where:place}));
   const kI=kpi('Attacks reported',f(inc.length),perDay(inc),'red',delta(inc.length,before(D.inc,r=>inR(r[1])&&inC(r)).length,D.start)),kR=kpi(grp?'Claims by '+esc(grp):(can?'Ransomware claims · Switzerland':'Ransomware claims')+(days>60?' · last 60 days':''),f(rw.length),perDay(rw),'amber',delta(rw.length,before(D.rw,r=>inR(r[1])&&(!grp||r[2]===grp)).length,D.nowd-60.01));
   const share=cf.length?cf.reduce((a,r)=>a+r[1],0)/cf.length:0,cv=Array(days+1).fill(0);cf.forEach(r=>cv[r[0]-from()]=r[1]);while(cv.length&&!cv[cv.length-1])cv.pop();
   const CF=w=>panel(w,'Web attacks aimed at Switzerland','Share of all web attacks blocked in the world, per day',chart(cv,'teal','of world web attacks',{line:1,pct:1}));
@@ -143,7 +149,7 @@ function render(){
   if(site==='ew'){
     k=kI+kR+kpi('Exploited flaws · worldwide',f(kev.length),perDay(kev).slice(1),'blue',delta(kev.length,before(D.kev,()=>1,1).length,-999))+kpi('Accounts leaked · worldwide',acc>=1e6?(acc/1e6).toFixed(1)+' M':f(acc),perDay(br,r=>r[2]),'teal',`${f(br.length)} leaks added`);
     const ch=reg==='ch'&&!cty;
-    g=INC('w7')+panel('w5',ch?'Attacks by canton':'Attacks by country',ch?'Where the organisation is based':'Click a country to filter everything',ch?map(C,C.cantons,count(inc,2),'red',x=>CT[x]||x,0,'attacks'):map(W,W.countries,count(D.inc.filter(r=>inT(r)&&(reg==='all'||inR(r[1])||cty))),'red',nm,1,'attacks'))
+    g=INC('w7')+panel('w5',ch?'Attacks by canton':'Attacks by country',ch?'Where the organisation is based'+noCan():'Click a country to filter everything',ch?map(C,C.cantons,count(inc,2),'red',x=>CT[x]||x,0,'attacks'):map(W,W.countries,count(D.inc.filter(r=>inT(r)&&(reg==='all'||inR(r[1])||cty))),'red',nm,1,'attacks'))
      +RW+panel('','Most active ransomware groups',`${place} · click a group · ${rwb?`arrows: vs the ${days} days before`:P}`,groups(rwa,rwb))
      +(ch?panel('w3','Share by canton','Attacks whose place is known',ring(rank(inc,r=>r[2]?r[2].split(' '):[],99),x=>CT[x]||x)):reg==='all'&&!cty?panel('w3','Share by region','Attacks whose country is known',ring(rank(inc,r=>[...new Set(r[1]?r[1].split(' ').map(c=>D.cc[c]&&D.cc[c][1]):[])],99),x=>REG[x])):panel('w3','Share by country','Attacks whose country is known',ring(rank(inc,r=>r[1]?r[1].split(' ').filter(c=>cty||D.cc[c]&&D.cc[c][1]===reg):[],99),nm)))
      +panel('',grp?'Countries targeted by '+esc(grp):'Most affected countries',grp?`${place} · claims`:`${place} · attacks`,grp?bars(rank(rw,r=>r[1]),'amber',{name:nm,click:1}):bars(rank(inc,r=>r[1]?r[1].split(' ').filter(c=>cty||reg==='all'||reg==='ch'||D.cc[c]&&D.cc[c][1]===reg):[]),'red',{name:nm,click:1}))
@@ -155,7 +161,7 @@ function render(){
     const ai=D.ai.filter(r=>inT(r)&&inR(r[1])),at=ai.filter(r=>r[2]==='attack'),TP={attack:'Attack',vuln:'Vulnerability',policy:'Policy',research:'Research'},TH={against:'Attacks against AI',powered:'AI-powered attacks',agents:'Agents',mcp:'MCP',supply:'Supply chain',fraud:'Deepfakes and fraud',leak:'Data leakage',governance:'Governance'};
     const cv2=D.cve.filter(inK);
     k=kpi('AI-driven attacks',f(at.length),perDay(at),'red',delta(at.length,before(D.ai,r=>r[2]==='attack'&&inR(r[1])).length,D.start))+kpi('AI security stories',f(ai.length),perDay(ai),'acc',delta(ai.length,before(D.ai,r=>inR(r[1])).length,D.start))+kpi('New flaws in AI tools',f(cv2.length),perDay(cv2).slice(1),'blue',delta(cv2.length,before(D.cve,()=>1,1).length,-90))+kpi('Deepfakes and fraud',f(ai.filter(r=>/fraud/.test(r[3])).length),perDay(ai.filter(r=>/fraud/.test(r[3]))),'amber');
-    g=panel('w7','AI-driven attacks per day',`${place} · reported by the press`,chart(perDay(at),'red','attacks',{partial:1}))+panel('w5','Where AI threats hit','Click a country to filter everything',map(W,W.countries,count(D.ai.filter(r=>inT(r)&&(reg==='all'||inR(r[1])||cty))),'acc',nm,1,'stories'))
+    g=panel('w7','AI-driven attacks per day',`${place} · reported by the press`,chart(perDay(at),'red','attacks',{partial:1,where:place}))+panel('w5','Where AI threats hit','Click a country to filter everything',map(W,W.countries,count(D.ai.filter(r=>inT(r)&&(reg==='all'||inR(r[1])||cty))),'acc',nm,1,'stories'))
      +panel('','Threat types',`${place} · a story can have several`,bars(rank(ai,r=>r[3]?r[3].split(' '):[]),'acc',{name:x=>TH[x]||x}))
      +panel('','Most cited countries',`${place} · all AI stories`,bars(rank(ai,r=>r[1]?r[1].split(' ').filter(c=>cty||reg==='all'||D.cc[c]&&D.cc[c][1]===reg):[]),'acc',{name:nm,click:1}))
      +panel('','Kind of story',`${place} · ${P}`,ring(rank(ai,r=>r[2]),x=>TP[x]||x))
@@ -163,7 +169,7 @@ function render(){
   }else{
     const last=D.cf[D.cf.length-1];const pc=before(D.cf,()=>1,2),ps=pc.length?sum(pc.map(r=>[0,0,r[1]]))/pc.length:0,dp=share-ps;
     k=kI+kR+kpi('Share of world web attacks',share.toFixed(2)+' %',cv,'teal',pc.length>=days?`<b>${dp>=0?'▲':'▼'} ${Math.abs(dp).toFixed(2)}</b> points vs the ${days} days before`:'')+kpi('World rank for web attacks',last?'#'+last[2]:'–',null,null,last?'On '+date(last[0])+' · Cloudflare Radar':'');
-    g=INC('w7')+panel('w5','Attacks by canton','Click a canton to filter the attacks',map(C,C.cantons,count(D.inc.filter(r=>inT(r)&&inR(r[1])),2),'red',x=>CT[x]||x,1,'attacks'))
+    g=INC('w7')+panel('w5','Attacks by canton','Click a canton to filter the attacks'+noCan(),map(C,C.cantons,count(D.inc.filter(r=>inT(r)&&inR(r[1])),2),'red',x=>CT[x]||x,1,'attacks'))
      +RW+CF('w6')
      +panel('','Cantons',`Attacks · ${P}`,bars(rank(D.inc.filter(r=>inT(r)&&inR(r[1])),r=>r[2]?r[2].split(' '):[]),'red',{name:x=>CT[x]||x,click:1}))
      +panel('','Most active ransomware groups',`Switzerland · click a group · ${rwb?`arrows: vs the ${days} days before`:P}`,groups(rwa,rwb))
