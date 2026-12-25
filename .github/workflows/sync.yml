@@ -19,6 +19,10 @@ jobs:
             mkdir -p "$(dirname "$f")"
             curl -fsS --retry 5 --retry-delay 5 --retry-all-errors "https://exploitwatch.net/ch/$f" -o "$f"
           done < /tmp/m.txt
+      - name: Same menu and section tabs as the home page (independent of ExploitWatch)
+        run: |
+          python3 tools/topbar.py . swissthreatwatch.ch
+          python3 tools/totop.py .
       - name: Commit
         run: |
           git config user.name "AI Threat Watch"; git config user.email "contact@aithreatwatch.net"
