@@ -278,7 +278,7 @@ function oneEach(rows) {   // rows: {t, d}; the first one wins
 
 /* ---------- IA ---------- */
 function renderAI() {
-  const ew = D.stories.filter(c => c.ai && ['incident', 'claim'].includes(c.category)).map(c => ({title: c.title, link: '#s-' + c.id, ext: false, date: c.last, src: (c.sources || []).map(SRC).slice(0, 2).join(', ')}));
+  const ew = D.stories.filter(c => c.ai && ['incident', 'claim'].includes(c.category)).map(c => ({title: c.title, link: c.link, ext: true, date: c.last, src: (c.sources || []).map(SRC).slice(0, 2).join(', ')}));
   const ai = ((A && A.attacks && A.attacks.ch) || []).map(x => ({title: x.title, link: x.link, ext: true, date: x.date || x.published, src: 'AI Threat Watch'}));
   const rows = oneEach([...ew, ...ai].map(x => ({...x, t: x.title, d: x.date})))
     .sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).slice(0, 7);
