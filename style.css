@@ -330,7 +330,7 @@ ul.plain{margin:0;padding-left:18px;font-size:13.5px}
 .attack>div{display:flex;flex-direction:column;gap:3px;background:var(--panel2);border-radius:8px;padding:8px 10px}
 .attack b{text-transform:capitalize;font-size:12px;color:var(--muted)}.attack a{color:var(--text);text-decoration:none}.attack a:hover{color:var(--violet)}
 .attack code{color:var(--violet);font-size:11px}
-#totop{position:fixed;right:20px;bottom:20px;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--violet2);color:#fff;font:600 20px var(--sans);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:0;pointer-events:none;transform:translateY(10px);transition:.2s}
+#totop{position:fixed;right:20px;bottom:20px;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#14b8a6;color:#fff;font:600 20px var(--sans);cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35);opacity:0;pointer-events:none;transform:translateY(10px);transition:.2s}
 #totop.show{opacity:1;pointer-events:auto;transform:none}
 body.wall #totop{display:none}
 @media print{#totop{display:none}}
