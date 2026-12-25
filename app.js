@@ -79,7 +79,7 @@ function renderHead() {
   const p = $('#pulse'), st = D.status || {};
   p.className = 'pulse ' + (isLate() ? 'degraded' : (st.state || 'operational'));
   p.title = st.sources_blocked ? `${st.sources_blocked} more sources refuse robots and are not read` : '';
-  $('span', p).textContent = isLate() ? `Data late · last update ${ago(D.generated)}` : `${st.sources_fresh ?? st.sources_ok}/${st.sources_total} sources up to date · ${ago(D.generated)}`;
+  $('span', p).textContent = isLate() ? `Data late · last update ${ago(D.generated)}` : `${st.sources_fresh ?? st.sources_ok}/${st.sources_total} sources OK · ${ago(D.generated)}`;
   const s30 = D.stories.filter(c => inP(c.first, 30)), inc30 = s30.filter(c => c.category === 'incident').length;
   const rw = D.ransomware || {}, w = rw.world || {}, cf = D.cloudflare || {}, ph = (D.phishing || {}).ch || {};
   $('#kpis').innerHTML =
