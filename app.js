@@ -413,6 +413,7 @@ function runSearch() {
 }
 function openSearch() { if (!SIDX.length) buildIndex(); $('#sdlg').showModal(); $('#sq').value = ''; runSearch(); $('#sq').focus(); }
 $('#sbtn').onclick = openSearch;
+if (location.hash === '#search') { let n = 0; const t = setInterval(() => { if (D) { clearInterval(t); openSearch(); } else if (++n > 40) clearInterval(t); }, 250); }
 document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (D) openSearch(); } });
 $('#sq').addEventListener('input', runSearch);
 $('#sq').addEventListener('keydown', e => {
