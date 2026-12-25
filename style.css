@@ -422,3 +422,6 @@ tr.spot td{background:color-mix(in srgb,var(--violet2,#2f81f7) 14%,transparent)}
 
 /* 22.12 : les bandes pleine largeur comptaient la barre de défilement (8 px de trop) */
 html,body{overflow-x:clip}
+
+/* titre de colonne au-dessus de ses chiffres */
+table th.num{text-align:right}
