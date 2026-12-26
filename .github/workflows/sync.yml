@@ -23,6 +23,13 @@ jobs:
         run: |
           python3 tools/topbar.py . swissthreatwatch.ch
           python3 tools/totop.py .
+      - name: Quality gate (an error keeps the previous pages online)
+        timeout-minutes: 8
+        run: |
+          pip install -q playwright || echo "::warning::playwright missing"
+          rc=0; python3 tools/quality.py . --report /tmp/quality.md || rc=$?
+          cat /tmp/quality.md >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
       - name: Commit
         run: |
           git config user.name "AI Threat Watch"; git config user.email "contact@aithreatwatch.net"
