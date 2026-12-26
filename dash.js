@@ -97,9 +97,10 @@ function you(){const el=$('#you');if(!el||!HOME)return;const n=new Map(),add=(m,
   const a=n.get(HOME)||0,w=rw.get(HOME)||0,rk=[...n.values()].filter(v=>v>a).length+1;let nm=D.cc[HOME]&&D.cc[HOME][0];if(!nm)try{nm=new Intl.DisplayNames(['en'],{type:'region'}).of(HOME)}catch(e){nm=HOME}
   el.innerHTML=`<span>Your country: <span class="yc">${esc(nm)}</span></span><span><b>${a.toLocaleString('en')}</b> ${site==='ai'?'AI-driven attack':'attack'}${a===1?'':'s'} · ${days} days${a?` · <b>#${rk}</b> worldwide`:''}</span>${site==='ew'?`<span><b>${w.toLocaleString('en')}</b> ransomware claim${w===1?'':'s'}</span>`:''}${PG?(cty!==HOME?'<button type="button" id="yougo">Show my country →</button>':''):`<a href="${COUNTRY}?c=${HOME}">Full country page →</a>`}`;el.hidden=false}
 /* page d'un pays (thethreatwatch.com/country.html) : attaques, ransomware, attaques web, IA et failles exploitées, réunis */
-let AI=null,AIL=null,NB={};
+let AI=null,AIL=null,NB={},AIN=0;
+const aiT=r=>r[0]>=AIN-days; /* période comptée à l'heure des données IA, comme le dashboard IA */
 const cname=k=>{if(D.cc[k])return D.cc[k][0];try{return new Intl.DisplayNames(['en'],{type:'region'}).of(k)}catch(e){return k}};
-async function loadAI(){try{const j=await(await fetch('https://aithreatwatch.net/dash.json',{cache:'no-cache'})).json(),sh=(Date.parse(j.t0)-Date.parse(D.t0))/864e5;AI=j.ai.map(r=>[r[0]+sh,...r.slice(1)]).filter(r=>r[0]>=0&&r[0]<=LAST+.999);
+async function loadAI(){try{const j=await(await fetch('https://aithreatwatch.net/dash.json',{cache:'no-cache'})).json(),sh=(Date.parse(j.t0)-Date.parse(D.t0))/864e5;AIN=j.nowd+sh;AI=j.ai.map(r=>[r[0]+sh,...r.slice(1)]).filter(r=>r[0]>=0&&r[0]<=LAST+.999);
   const l=await(await fetch('https://aithreatwatch.net/dash_list.json',{cache:'no-cache'})).json(),s2=(Date.parse(l.t0)-Date.parse(D.t0))/864e5;AIL=l.items.map(r=>[r[0]+s2,...r.slice(1)])}catch(e){AI=AI||false}}
 function country(){
   const n=new Map(),wn=new Map(),add=(m,r)=>r[1].split(' ').filter(Boolean).forEach(c=>m.set(c,(m.get(c)||0)+1));D.inc.filter(inT).forEach(r=>add(n,r));D.rw.filter(inT).forEach(r=>add(wn,r));
@@ -109,7 +110,7 @@ function country(){
   const names=Object.fromEntries(Object.entries(D.cc).map(([k,v])=>[k,v[0]]));names[cty]=names[cty]||cname(cty);
   $('#bar').innerHTML=`<div class="seg">${[7,14,30,90].map(d=>`<button data-days="${d}" aria-pressed="${d===days}">${d} days</button>`).join('')}</div><select id="country" aria-label="Country">${Object.entries(names).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,v])=>`<option value="${esc(k)}"${k===cty?' selected':''}>${esc(v)}</option>`).join('')}</select>`+(ch?'<a class="chip" href="https://swissthreatwatch.ch/dashboard.html">By canton →</a>':'')+'<a class="chip q" href="https://exploitwatch.net/methodology.html#dashboards">Data &amp; method</a>'+(grp?`<button class="chip" data-ungrp="1">Group: ${esc(grp)} ×</button>`:'');
   const inc=D.inc.filter(r=>inT(r)&&inR(r[1])),rwa=D.rw.filter(r=>inT(r)&&inR(r[1])),rw=grp?rwa.filter(r=>r[2]===grp):rwa,rwb=days<=30?before(D.rw,r=>inR(r[1])):null,kev=D.kev.filter(inK);
-  const ai=AI?AI.filter(r=>inT(r)&&inR(r[1])):[],at=ai.filter(r=>r[2]==='attack'),an=new Map();if(AI)AI.filter(r=>inT(r)&&r[2]==='attack').forEach(r=>add(an,r));
+  const ai=AI?AI.filter(r=>aiT(r)&&inR(r[1])):[],at=ai.filter(r=>r[2]==='attack'),an=new Map();if(AI)AI.filter(r=>aiT(r)&&r[2]==='attack').forEach(r=>add(an,r));
   const TH={against:'Attacks against AI',powered:'AI-powered attacks',agents:'Agents',mcp:'MCP',supply:'Supply chain',fraud:'Deepfakes and fraud',leak:'Data leakage',governance:'Governance'},wait=AI===null?'<div class="empty">Loading…</div>':'<div class="empty">The AI figures are not available right now</div>';
   const join=(a,b)=>[a,b].filter(Boolean).join('<br>');
   $('#kpis').innerHTML=kpi('Attacks reported'+rk(n,cty),f(inc.length),perDay(inc),'red',delta(inc.length,before(D.inc,r=>inR(r[1])).length,D.start))
@@ -130,7 +131,7 @@ function country(){
    +panel('w7','Exploited flaws added per day','<b>Worldwide</b> · CISA list · no source gives this figure by country',chart(perDay(kev).slice(1),'blue','flaws',{off:1}))
    +panel('w5','Latest additions to CISA KEV','<b>Worldwide</b> · first check the products you use',fl.length?'<table class="cv">'+fl.map(r=>`<tr><td><a href="https://exploitwatch.net/?cve=${esc(r[3])}">${esc(r[3])}</a>${r[2]?' <em>ransomware</em>':''}<br><small>${esc(r[1])}${r[4]?' · '+esc(r[4]):''}</small></td><td>${r[5]!=null?`<i class="cvss ${r[5]>=9?'c':r[5]>=7?'h':'m'}" title="CVSS ${(+r[5]).toFixed(1)} out of 10 · ${r[5]>=9?'critical':r[5]>=7?'high':r[5]>=4?'medium':'low'}">CVSS ${(+r[5]).toFixed(1)}</i>`:'<i class="cvss" title="No score published yet by NIST NVD">CVSS N/A</i>'}</td><td>${date(r[0])}</td></tr>`).join('')+'</table>':`<div class="empty">${kev.length?'The list comes back with the next update':'No new flaw in this period'}</div>`)
    +panel('w7','Latest attacks',`${place} · last ${Math.min(days,30)} days, with the link to the article`,'<div id="list"></div>')
-   +panel('w5','Latest AI stories',`${place} · last ${Math.min(days,30)} days`,AIL?(a=>a.length?a.slice(0,7).map(r=>`<div class="li n"><time>${date(r[0])}</time><a href="${link(r[4])}" target="_blank" rel="noopener">${esc(r[3])}</a></div>`).join(''):'<div class="empty">No AI story names this country in this period</div>')(AIL.filter(r=>r[0]>=D.nowd-days&&inR(r[1]))):wait);
+   +panel('w5','Latest AI stories',`${place} · last ${Math.min(days,30)} days`,AIL?(a=>a.length?a.slice(0,7).map(r=>`<div class="li n"><time>${date(r[0])}</time><a href="${link(r[4])}" target="_blank" rel="noopener">${esc(r[3])}</a></div>`).join(''):'<div class="empty">No AI story names this country in this period</div>')(AIL.filter(r=>aiT(r)&&inR(r[1]))):wait);
   you();list();state();draw();
 }
 function render(){
