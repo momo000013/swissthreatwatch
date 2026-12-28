@@ -49,7 +49,7 @@ const kpi=(t,v,s,c,cmp)=>`<div class="k"><span>${t}</span><b>${v}</b><small>${cm
 /* période d'avant : même durée, juste avant ; jamais montrée si les données d'avant ne sont pas complètes */
 const before=(all,keep,whole)=>all.filter(r=>(whole===2?r[0]>=from()-days&&r[0]<from():whole?r[0]>from()-days&&r[0]<=from():r[0]>=D.nowd-2*days&&r[0]<D.nowd-days)&&keep(r));
 const delta=(n,p,first)=>{if(D.nowd-2*days<first)return first===D.start?'Comparison from '+date(D.start+2*days):'';
-  const d=n-p;if(!d)return'Same as the '+days+' days before';return`<b>${d>0?'▲':'▼'} ${p>=20?Math.round(Math.abs(d)/p*100)+' %':f(Math.abs(d))}</b> vs the ${days} days before`};
+  const d=n-p;if(!d)return'Same as the '+days+' days before';return`<b>${d>0?'▲':'▼'} ${p>=20?(Math.round(Math.abs(d)/p*100)||'&lt;1')+' %':f(Math.abs(d))}</b> vs the ${days} days before`};
 const sum=a=>a.reduce((x,r)=>x+r[2],0);
 const count=(rows,i=1)=>new Map(rank(rows,r=>r[i]?r[i].split(' '):[],999));
 
