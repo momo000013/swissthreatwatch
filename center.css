@@ -1,0 +1,12 @@
+/* Page tops centred like the thethreatwatch.com home page: title, intro, tabs, filters.
+   Sections, cards, lists and tables stay left. Linked by tools/center.py (home pages and dashboards are already centred). */
+h1,h1+p,.legal>h1+p+p:not(.nav),.kick,.crumbs,h1~.sub{text-align:center}
+h1+p,.legal>h1+p+p:not(.nav),h1~.sub{margin-left:auto;margin-right:auto}
+body>header,main>header{text-align:center}
+body>header>b,body>header>h1,main>header>h1{clear:both}
+body>header>b{display:block}
+#tbs,.bnav,p.nav,div.nav,.toc,.flt,.tbar,nav.chips{justify-content:safe center!important}
+p.flt,h1~.btns{text-align:center}
+h1~.btns{justify-content:center}
+/* laptop screens: the whole menu fits, "Subscribe" is no longer cut */
+@media(max-width:1350px) and (min-width:1100px){#tb{gap:8px;padding:0 14px}#tb nav>a,#tb .dd>button{padding:0 6px!important;font-size:12.5px!important}#tb .sbtn{padding:0 10px!important}}
