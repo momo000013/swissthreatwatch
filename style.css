@@ -438,4 +438,11 @@ header.top .tright{display:flex;align-items:center;gap:10px;margin-left:auto;fle
 @media (max-width:1789px){header.top .tright .pulse{position:static!important;transform:none!important}header.top .tright .pulse span{display:none!important}}
 
 /* Accueil sur petit écran : les chiffres avant le bloc « Right now » (30.12.2026) */
-@media (max-width:1000px){#overview{display:flex;flex-direction:column}#overview>*{order:1}#overview>.eyebrow{order:0}#overview>.hero-top{display:contents}#overview>.hero-top>div{order:0}#overview>.hero-top>aside{order:3;margin-top:16px}#overview .hero-actions .btn{font-size:13px;padding:8px 12px}#overview .period .seg{flex-wrap:nowrap;overflow-x:auto;max-width:100%}#overview .period .seg button{flex:none}#kpis{grid-template-columns:1fr 1fr;width:100%}#overview .hero-actions{margin-top:12px!important}}
+@media (max-width:1000px){#overview{display:flex;flex-direction:column}#overview>*{order:1}#overview>.eyebrow{order:0}#overview>.hero-top{display:contents}#overview>.hero-top>div{order:0}#overview>.hero-top>aside{order:3;margin-top:16px}#overview .hero-actions .btn{font-size:13px;padding:8px 12px}#overview .period .seg{flex-wrap:nowrap;overflow-x:auto;max-width:100%}#overview .period .seg button{flex:none}#overview .hero-actions{margin-top:12px!important}}
+
+/* Chiffres en cases carrées (30.12.2026) */
+#kpis,.legal .kpis{grid-template-columns:repeat(auto-fit,minmax(150px,200px));justify-content:space-between;width:100%}
+#kpis .kpi,.legal .kpis .kpi{aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;padding:14px 16px;min-width:0}
+#kpis .kpi .v,.legal .kpis .kpi .v{font-size:36px;margin:8px 0 4px}
+@media(min-width:561px) and (max-width:1000px){#kpis,.legal .kpis{grid-template-columns:repeat(auto-fit,minmax(136px,1fr))}#kpis .kpi,.legal .kpis .kpi{padding:10px 12px}#kpis .kpi .v,.legal .kpis .kpi .v{font-size:29px;margin:5px 0 3px}#kpis .kpi .l,.legal .kpis .kpi .l{font-size:10px;letter-spacing:.04em}#kpis .kpi .s,.legal .kpis .kpi .s{font-size:11px;line-height:1.3}}
+@media(max-width:560px){#kpis,.legal .kpis{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}#kpis .kpi,.legal .kpis .kpi{flex:0 0 calc(50% - 6px);padding:12px 14px}}
