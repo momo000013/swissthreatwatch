@@ -45,6 +45,7 @@
   const b = document.createElement('button');
   b.type = 'button';
   Object.assign(b.style, {position: 'fixed', left: '14px', bottom: '14px', zIndex: '42', minHeight: '40px', padding: '0 14px', borderRadius: '20px', border: '1px solid rgba(140,160,190,.55)', background: 'rgba(16,22,32,.86)', color: '#fff', font: '600 13px system-ui,sans-serif', cursor: 'pointer'});
+  const SNOW = false;   // neige coupée le 30.12.2026 : elle passait devant le texte. true pour la remettre
   let W, H, F = [], on = false, last = 0, fly = null, timer = 0;
   const light = () => { const m = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g) || [0, 0, 0]; return (+m[0] + +m[1] + +m[2]) / 3 > 140; };
   let col = '#fff';
@@ -70,8 +71,8 @@
     fly = box.animate(k, {duration: small ? 13000 : 19000, easing: 'linear'});
     fly.onfinish = () => { timer = setTimeout(ride, 20000); };
   }
-  const label = () => { b.textContent = on ? '❄ Stop the snow' : '🎄'; b.setAttribute('aria-label', on ? 'Stop the snow' : 'Start the snow'); };
-  function start() { on = true; size(); col = light() ? '#7fa6d6' : '#fff'; F = Array.from({length: small ? 50 : 130}, () => flake()); lights(); document.body.append(cv, gar, box); place(); requestAnimationFrame(t => { last = t; draw(t + 40); }); timer = setTimeout(ride, 1500); label(); }
+  const label = () => { b.textContent = on ? (SNOW ? '❄ Stop the snow' : '🎄 Lights off') : '🎄'; b.setAttribute('aria-label', on ? (SNOW ? 'Stop the snow' : 'Turn the lights off') : (SNOW ? 'Start the snow' : 'Turn the lights on')); };
+  function start() { on = true; size(); col = light() ? '#7fa6d6' : '#fff'; F = Array.from({length: small ? 50 : 130}, () => flake()); lights(); document.body.append(...(SNOW ? [cv, gar, box] : [gar, box])); place(); if (SNOW) requestAnimationFrame(t => { last = t; draw(t + 40); }); timer = setTimeout(ride, 1500); label(); }
   function stop() { on = false; clearTimeout(timer); if (fly) { fly.onfinish = null; fly.cancel(); } cv.remove(); box.remove(); gar.remove(); label(); }
   b.addEventListener('click', () => { on ? stop() : start(); mem.set(on ? '' : '1'); });
   addEventListener('resize', () => { if (on) { size(); lights(); place(); } });
