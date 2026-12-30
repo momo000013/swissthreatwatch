@@ -88,6 +88,42 @@ function renderHead() {
     kpi('Official alerts · 30 d', fmt(s30.filter(c => c.official).length), 'NCSC/BACS, police, authorities', 'var(--violet)') +
     kpi('Phishing domains · active', fmt(ph.active), `${fmt(ph.count7)} new in 7 days`, 'var(--violet)') +
     kpi('Share of web attacks · 30 d', cf.share30 != null ? cf.share30.toFixed(2) + ' %' : '–', cf.rank30 ? `#${cf.rank30} worldwide` : '', 'var(--violet)');
+  const LISTS = countLists(s30, rw, cf, ph);
+  $$('#kpis .kpi').forEach((el, i) => {
+    if (!LISTS[i]) return;
+    el.setAttribute('role', 'button'); el.setAttribute('aria-haspopup', 'dialog'); el.tabIndex = 0; el.title = 'Show what is counted';
+    el.onclick = () => openCount($('.l', el).textContent, $('.v', el).textContent, ...LISTS[i]);
+    el.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.onclick(); } };
+  });
+}
+
+/* ---------- détail d'un compteur ---------- */
+function openCount(label, value, rows, more, moreTxt, note = '') {
+  let d = $('#cnt-dlg'), n = 50;
+  if (!d) {
+    d = document.createElement('dialog'); d.id = 'cnt-dlg'; d.setAttribute('aria-labelledby', 'cnt-h'); document.body.appendChild(d);
+    d.addEventListener('click', e => { if (e.target === d || e.target.closest('a[href^="#"],.cnt-x')) d.close(); });
+  }
+  const li = r => `<li><time>${new Date(r[0]).toLocaleDateString('en-GB', {day: '2-digit', month: 'short'})}</time><div>${/^https?:/.test(r[1]) ? `<a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[2])}</a>` : `<b>${esc(r[2])}</b>`}<span>${esc(r[3])}</span></div></li>`;
+  const draw = () => {
+    d.innerHTML = `<button class="cnt-x" type="button" aria-label="Close">✕</button><h3 id="cnt-h">${esc(label)}: ${esc(value)}</h3>${note ? `<p class="hint">${esc(note)}</p>` : ''}
+      ${rows.length ? `<ol>${rows.slice(0, n).map(li).join('')}</ol>` : '<p class="hint">Nothing counted in this period.</p>'}
+      <div class="cnt-act">${rows.length > n ? `<button class="more cnt-more" type="button">Show more (${fmt(rows.length - n)} left)</button>` : ''}<a class="more" href="${esc(more)}">${esc(moreTxt)} →</a></div>`;
+    const b = $('.cnt-more', d); if (b) b.onclick = () => { const y = $('ol', d).scrollTop; n += 100; draw(); $('ol', d).scrollTop = y; };
+  };
+  draw(); d.showModal();
+}
+/* un clic sur un chiffre ouvre exactement ce qui a été compté */
+function countLists(s30, rw, cf, ph) {
+  const story = c => [c.first, c.link, c.title, (c.sources || []).map(SRC).slice(0, 3).join(', ')], byDate = (a, b) => b[0].localeCompare(a[0]);
+  const dom = ((D.phishing || {}).items || []).filter(x => x.scope === 'ch'), days = (cf.series || []).slice(-30).reverse();
+  return [
+    [s30.filter(c => c.category === 'incident').map(story).sort(byDate), 'register.html', 'Register of attacks'],
+    rw.last30 && [rw.last30.map(x => [x.when, '', x.group, x.sector && !/^not\s/i.test(x.sector) ? x.sector : 'sector not stated']), '#ransomware', 'Ransomware section', 'Claims by the gangs, not confirmed. Victims are never named here.'],
+    [s30.filter(c => c.official).map(story).sort(byDate), '#incidents', 'All Swiss stories'],
+    dom.length && [dom.map(x => [x.first, '', x.domain, `${x.brand} · first seen`]), '#phishing', 'Phishing section', dom.length < ph.active ? `The ${dom.length} most recent of ${fmt(ph.active)} are listed here. Do not visit these addresses.` : 'Do not visit these addresses.'],
+    days.length && [days.map(x => [x.date, '', `${x.share.toFixed(2)} %`, `#${x.rank} worldwide that day${x.unusual ? ' · unusual' : ''}`]), '#web', 'Web attacks section', 'Share of the world’s web attacks aimed at Switzerland, day by day (Cloudflare Radar).'],
+  ];
 }
 
 /* ---------- cantons ---------- */

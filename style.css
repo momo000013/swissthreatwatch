@@ -467,3 +467,28 @@ header.top .tright{display:flex;align-items:center;gap:10px;margin-left:auto;fle
 #overview .now>:first-child{grid-column:1/-1}
 #overview .now>*{border-top:0;border-bottom:0}
 }
+
+/* Compteurs cliquables, chiffres plus haut sur téléphone, grille tablette (30.12.2026) */
+#kpis .kpi[role=button]{cursor:pointer;transition:border-color .15s,transform .15s}
+#kpis .kpi[role=button]:hover,#kpis .kpi[role=button]:focus-visible{border-color:var(--c,var(--violet));transform:translateY(-2px)}
+#kpis .kpi[role=button]:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+#kpis .kpi[role=button]::after{content:"›";position:absolute;right:12px;bottom:6px;color:var(--muted);font-size:18px}
+#cnt-dlg{max-width:680px;padding:22px 22px 18px}#cnt-dlg h3{text-transform:none;font-size:20px;padding-right:40px}
+#cnt-dlg ol{list-style:none;margin:12px 0;padding:0;max-height:56vh;overflow:auto}
+#cnt-dlg li{display:flex;gap:14px;padding:9px 4px;border-bottom:1px solid var(--line);font-size:14px}
+#cnt-dlg time{flex:0 0 52px;color:var(--muted);font:12px/1.7 var(--mono)}#cnt-dlg li div{min-width:0;overflow-wrap:anywhere}#cnt-dlg li span{display:block;color:var(--muted);font-size:12px}
+#cnt-dlg .cnt-x{position:absolute;top:12px;right:12px;width:40px;height:40px;background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer}
+#cnt-dlg .cnt-act{display:flex;gap:10px;flex-wrap:wrap}#cnt-dlg a.more{text-decoration:none}
+@media(min-width:561px) and (max-width:1000px){#kpis{grid-template-columns:repeat(3,minmax(0,200px));justify-content:center}}
+@media(max-width:900px){.top nav#nav{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 44px),transparent);padding-right:36px}}
+@media(max-width:640px){
+#overview{padding-top:46px}#overview>.hero-top>div{display:contents}
+#overview h1,#overview .lede{order:0;text-align:center}#overview .lede{margin-bottom:0}
+#overview .period{margin:14px 0 12px}#overview .period>span{display:none}
+#overview .hero-actions{order:2;margin-top:18px!important}#overview .fam{order:2;margin-top:10px}
+#overview>#collect-note{order:4}
+}
+
+/* cinq chiffres : 3 + 2 centrés sur tablette */
+@media(min-width:561px) and (max-width:1000px){#kpis{display:flex;flex-wrap:wrap;justify-content:center}#kpis .kpi{flex:0 0 200px}}
+@media(max-width:640px){#kpis{margin-top:18px}}
