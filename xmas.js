@@ -62,8 +62,9 @@
       cx.globalAlpha = f.o; cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.3); cx.fill();
     }
   }
+  const SLEIGH = false;   // traîneau coupé le 30.12.2026 : il passait devant le titre. true pour le remettre
   function ride() {
-    if (!on) return;
+    if (!on || !SLEIGH) return;
     const w = box.offsetWidth, end = innerWidth + 40, k = [];
     for (let i = 0; i <= 12; i++) k.push({transform: `translate(${-w - 20 + (end + w + 20) * i / 12}px,${Math.sin(i * 1.05) * 16}px) rotate(${Math.cos(i * 1.05) * -2.5}deg)`});
     fly = box.animate(k, {duration: small ? 13000 : 19000, easing: 'linear'});

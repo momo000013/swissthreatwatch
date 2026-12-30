@@ -436,3 +436,6 @@ table th.num{text-align:right}
 header.top .tright{display:flex;align-items:center;gap:10px;margin-left:auto;flex:none}header.top .tright .sbtn{margin-left:0!important}header.top .tright .pulse{margin:0!important;flex:none!important}
 @media (min-width:1351px){header.top{position:sticky;padding-left:max(28px,calc((100% - 1320px)/2 + 28px))!important;padding-right:max(28px,calc((100% - 1320px)/2 + 28px))!important;justify-content:flex-start!important}header.top nav#nav{flex:1 1 auto!important;justify-content:center!important}header.top .tright .pulse{position:absolute;right:24px;top:50%;transform:translateY(-50%)}}
 @media (max-width:1789px){header.top .tright .pulse{position:static!important;transform:none!important}header.top .tright .pulse span{display:none!important}}
+
+/* Accueil sur petit écran : les chiffres avant le bloc « Right now » (30.12.2026) */
+@media (max-width:1000px){#overview{display:flex;flex-direction:column}#overview>*{order:1}#overview>.eyebrow{order:0}#overview>.hero-top{display:contents}#overview>.hero-top>div{order:0}#overview>.hero-top>aside{order:3;margin-top:16px}#overview .hero-actions .btn{font-size:13px;padding:8px 12px}#overview .period .seg{flex-wrap:nowrap;overflow-x:auto;max-width:100%}#overview .period .seg button{flex:none}#kpis{grid-template-columns:1fr 1fr;width:100%}#overview .hero-actions{margin-top:12px!important}}
