@@ -1,7 +1,7 @@
 /* Page tops centred like the thethreatwatch.com home page: title, intro, tabs, filters.
-   Sections, cards, lists and tables stay left. Linked by tools/center.py (home pages and dashboards are already centred). */
-h1,h1+p,.legal>h1+p+p:not(.nav),.kick,.crumbs,h1~.sub{text-align:center}
-h1+p,.legal>h1+p+p:not(.nav),h1~.sub{margin-left:auto;margin-right:auto}
+   News lists, tables and long texts stay left. Linked on every page by tools/center.py. */
+h1,h1+p,.legal>h1+p+p:not(.nav),.legal>h1+p+style+p:not(.nav),.kick,.crumbs,h1~.sub{text-align:center}
+h1+p,.legal>h1+p+p:not(.nav),.legal>h1+p+style+p:not(.nav),h1~.sub{margin-left:auto;margin-right:auto}
 body>header,main>header{text-align:center}
 body>header>b,body>header>h1,main>header>h1{clear:both}
 body>header>b{display:block}
@@ -10,3 +10,18 @@ p.flt,h1~.btns{text-align:center}
 h1~.btns{justify-content:center}
 /* laptop screens: the whole menu fits, "Subscribe" is no longer cut */
 @media(max-width:1350px) and (min-width:1100px){#tb{gap:8px;padding:0 14px}#tb nav>a,#tb .dd>button{padding:0 6px!important;font-size:12.5px!important}#tb .sbtn{padding:0 10px!important}}
+/* Section titles, intros, filters and buttons centred on every page. News lists, tables and long texts stay left. */
+main h2,main h3,main h4,body>h2,body>h3,body>section>h2,body>section>h3,section>h2,section>h3,.card h3,.card h4,.box h2,.box h3,.p h2,.now h3{text-align:center}
+.sec-head{max-width:900px;margin-left:auto;margin-right:auto;text-align:center}
+.sec-head h2,.now h3{justify-content:center}
+.chips,.filters,.period,.scrow,.card-head,.row-head,.head:has(>h2),.bar,.legend{justify-content:center!important}
+.sec-h,.sec-h:has(.scopes){flex-direction:column;align-items:center!important;text-align:center}
+.sec-h>div{max-width:100%}.sec-h p{max-width:900px;margin-left:auto;margin-right:auto}
+.seg,.tabs{justify-content:center}
+section>.seg,section>.tabs{display:flex;width:fit-content;max-width:100%;margin-left:auto;margin-right:auto}
+.card>.hint,.card>.src,.p .d,.p>.src,section>.src,section>.hint,.wrap>.src,.legend{text-align:center}
+/* news titles and windows keep their left alignment */
+.story h3,.cluster h3,.item h3,.clusters h3,.mini h3,li h3,td h3,td h4,dialog h3,dialog h4,.dc h3{text-align:left}
+/* dashboards: title above its sentence, sources line under the charts */
+body:not(.tv) .head:has(>h1){flex-direction:column;align-items:center;gap:6px}
+.head h1+p{margin:0}.wrap>.src{margin-left:auto;margin-right:auto}

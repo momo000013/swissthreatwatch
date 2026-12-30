@@ -1,11 +1,11 @@
-"""Link center.css (page tops centred like thethreatwatch.com) on every inner page. Usage: python3 tools/center.py ROOT
-Left alone: home page and dashboards (already centred), widgets, newsletters, redirects, and ch/ (pages of swissthreatwatch.ch)."""
+"""Link center.css (titles, intros, filters and buttons centred) on every page. Usage: python3 tools/center.py ROOT
+Left alone: widgets, newsletters, redirects, and ch/ (pages of swissthreatwatch.ch)."""
 import hashlib
 import pathlib
 import re
 import sys
 
-SKIP = {"index.html", "dashboard.html", "dashboards.html", "country.html", "widget.html", "404.html"}
+SKIP = {"widget.html", "404.html"}
 OLD = re.compile(r'<link rel="stylesheet" href="/center\.css[^"]*">')
 
 
