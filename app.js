@@ -11,8 +11,10 @@ const CANTONS = {AG: 'Aargau', AI: 'Appenzell I.', AR: 'Appenzell A.', BE: 'Bern
 let D = null, A = null, CMAP = null, PERIOD = 7, METRIC = 'news', KIND = 'incident', CANTON = null, LIM = 7;
 const SRC = s => ((D && D.source_names) || {})[s] || s;
 const span = (d = PERIOD) => d === 1 ? '24 hours' : `${d} days`;
+/* fenêtres de comptage : l'heure des données, pas celle du navigateur, pour le même chiffre que les dashboards et le Command Center */
+const refNow = () => Date.parse((D || {}).generated) || Date.now();
 const inP = (iso, days = PERIOD) => { const s = String(iso || '');   // a date without an hour (CISA KEV): whole calendar days, same count as The Threat Watch
-  return s.length === 10 ? s >= new Date(Date.now() - days * 864e5).toISOString().slice(0, 10) : Date.now() - new Date(s) <= days * 864e5; };
+  return s.length === 10 ? s >= new Date(refNow() - days * 864e5).toISOString().slice(0, 10) : refNow() - new Date(s) <= days * 864e5; };
 const PL = n => (D.place_index || {})[n];
 
 /* lien « vérifier sur VirusTotal » (simple lien vers leur site, aucune donnée de leur API) */
@@ -138,7 +140,7 @@ function placesFor() {
     const ix = PL(p); if (!ix) return;
     m[p] = m[p] || {name: p, lat: ix[0], lon: ix[1], canton: ix[2], count: 0, incidents: 0, new: false};
     m[p].count++; if (c.category === 'incident') m[p].incidents++;
-    if (Date.now() - new Date(c.first) < 864e5) m[p].new = true;   // the incident began in the last 24 h (not one more article on an old one)
+    if (refNow() - new Date(c.first) < 864e5) m[p].new = true;   // the incident began in the last 24 h (not one more article on an old one)
   }));
   return Object.values(m).sort((a, b) => b.count - a.count);
 }
@@ -335,7 +337,7 @@ function renderRansomware() {
     kpi('Most active group · 30 d', esc((rw.top30 || {}).group || '–'), (rw.top30 || {}).count ? `${rw.top30.count} claims` : '', 'var(--violet)');
   const wk = rw.weeks || [];
   barChart($('#chart-rw'), wk.map(x => dshort(x.week)), [wk.map(x => x.count)], [CV('--amber')], {h: 220});
-  const l24 = (rw.last24 || []).filter(x => Date.now() - new Date(x.when) < 864e5), r24 = $('#rw-24h');
+  const l24 = (rw.last24 || []).filter(x => refNow() - new Date(x.when) < 864e5), r24 = $('#rw-24h');
   if (r24) {
     r24.hidden = !l24.length;
     r24.innerHTML = l24.length ? `<span class="tag w" style="margin:0 6px 0 0">${l24.length} new · 24 h</span>` +
@@ -481,7 +483,7 @@ function renderNow() {
   const by = (f) => D.stories.filter(f).sort((a, b) => (b.last || '').localeCompare(a.last || ''))[0];
   const AUTHS = s => s === 'ncsc' || s === 'admin' || String(s).startsWith('gnews-police');
   const inc = by(c => c.category === 'incident'), off = by(c => (c.sources || []).some(AUTHS) && c.category !== 'incident'), ai = by(c => c.ai);
-  const day = D.stories.filter(c => c.category === 'incident' && Date.now() - new Date(c.first) < 864e5).length;
+  const day = D.stories.filter(c => c.category === 'incident' && refNow() - new Date(c.first) < 864e5).length;
   const rw = D.ransomware || {}, wk = (rw.weeks || []).slice(-1)[0], ph = ((D.phishing || {}).items || [])[0];
   const rows = [
     `<a class="row" href="#incidents"><span class="l">Swiss incidents reported in the last 24 h</span><b class="big2">${day}</b></a>`,
