@@ -23,6 +23,7 @@ jobs:
         run: |
           python3 tools/topbar.py . swissthreatwatch.ch
           python3 tools/totop.py .
+          python3 tools/sitemap.py . swissthreatwatch.ch || echo "::warning::sitemap not rebuilt"
       - name: Quality gate (an error keeps the previous pages online)
         timeout-minutes: 8
         run: |
