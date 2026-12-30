@@ -6,8 +6,8 @@
   --mono:'JetBrains Mono',ui-monospace,monospace; --sans:'Inter',system-ui,sans-serif;
   --r:14px;
 }
-:root[data-theme=light]{--bg:#f6f8fa;--bg2:#eef1f5;--panel:#ffffff;--panel2:#eef2f6;--line:#d5dbe3;--text:#0d1117;--muted:#57606a;--faint:#8a94a0;--violet:#0969da;--violet2:#0969da;--amber:#b7791f;--red:#cf222e;--teal:#0e8a96;--green:#1a7f37;--land:#cfd7e2;color-scheme:light}
-@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f6f8fa;--bg2:#eef1f5;--panel:#ffffff;--panel2:#eef2f6;--line:#d5dbe3;--text:#0d1117;--muted:#57606a;--faint:#8a94a0;--violet:#0969da;--violet2:#0969da;--amber:#b7791f;--red:#cf222e;--teal:#0e8a96;--green:#1a7f37;--land:#cfd7e2;color-scheme:light}}
+:root[data-theme=light]{--bg:#f6f8fa;--bg2:#eef1f5;--panel:#ffffff;--panel2:#eef2f6;--line:#d5dbe3;--text:#0d1117;--muted:#57606a;--faint:#8a94a0;--blue:#0969da;--violet:#0969da;--violet2:#0969da;--amber:#b7791f;--red:#cf222e;--teal:#0e8a96;--green:#1a7f37;--land:#cfd7e2;color-scheme:light}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){--bg:#f6f8fa;--bg2:#eef1f5;--panel:#ffffff;--panel2:#eef2f6;--line:#d5dbe3;--text:#0d1117;--muted:#57606a;--faint:#8a94a0;--blue:#0969da;--violet:#0969da;--violet2:#0969da;--amber:#b7791f;--red:#cf222e;--teal:#0e8a96;--green:#1a7f37;--land:#cfd7e2;color-scheme:light}}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:112px}
 body{margin:0;overflow-x:clip;background:var(--bg);color:var(--text);font:15px/1.55 var(--sans);font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased}
@@ -492,3 +492,8 @@ header.top .tright{display:flex;align-items:center;gap:10px;margin-left:auto;fle
 /* cinq chiffres : 3 + 2 centrés sur tablette */
 @media(min-width:561px) and (max-width:1000px){#kpis{display:flex;flex-wrap:wrap;justify-content:center}#kpis .kpi{flex:0 0 200px}}
 @media(max-width:640px){#kpis{margin-top:18px}}
+/* Version claire : liens et étiquettes cliquables plus foncés, pour être lisibles (contraste 4,5). La version sombre garde ses couleurs. */
+a .k.incident,a .k.threat,a.k.incident{color:light-dark(color-mix(in srgb,var(--red) 72%,#000),var(--red))}
+a .k.kev,a .k.law,a.navbtn.dash{color:light-dark(color-mix(in srgb,var(--violet) 72%,#000),var(--violet))}
+a .k.advisory,a .k.rw,a .warn,body a[href*="country.html?c="],a.cfull,body .cb a{color:light-dark(color-mix(in srgb,var(--amber) 62%,#000),var(--amber))}
+a .off{color:light-dark(var(--muted),var(--faint))}
