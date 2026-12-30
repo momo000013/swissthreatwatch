@@ -283,9 +283,13 @@ function renderFeed() {
 }
 
 /* ---------- attaques maintenant ---------- */
+/* a major story: at least 4 articles from 3 different sources in the last days, however old the attack is */
+const fresh = (c, days) => (c.articles || []).filter(x => x.published && inP(x.published, days));
+const big = (c, days = 3) => { const a = fresh(c, days); return a.length > 3 && new Set(a.map(x => x.source)).size > 2; };
 function renderAttacks() {
   const row = (title, href, ext, date, sub) => `<div class="row"><div><a href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${esc(title)}</a><small>${esc(sub)}</small></div><span class="when">${date ? ago(date) : ''}</span></div>`;
-  const inc = D.stories.filter(c => c.category === 'incident' && inP(c.first, 14)).sort((a, b) => (b.last || '').localeCompare(a.last || '')).slice(0, 6);
+  // an older attack with a major new development (at least 4 articles from 3 sources in 3 days) stays in this list; the counters still ignore it
+  const inc = D.stories.filter(c => c.category === 'incident' && (inP(c.first, 14) || (inP(c.first, 90) && big(c)))).sort((a, b) => (b.last || '').localeCompare(a.last || '')).slice(0, 6);
   const infra = D.stories.filter(c => inP(c.first, 30) && inSector(c, 'infra')).sort((a, b) => (b.last || '').localeCompare(a.last || '')).slice(0, 6);
   $('#infra-list').innerHTML = infra.length ? infra.map(c => row(c.title, c.link, true, c.last, [(c.places || []).join(', '), `${(c.sources || []).length} source${(c.sources || []).length > 1 ? 's' : ''}`].filter(Boolean).join(' · '))).join('') : '<div class="empty">No story on critical infrastructure in the last 30 days.</div>';
   const sub = c => [placeTxt(c), new Date(c.last) - new Date(c.first) > 3 * 864e5 ? `began ${dshort(c.first)}, covered again` : '', `${(c.sources || []).length} source${(c.sources || []).length > 1 ? 's' : ''}`].filter(Boolean).join(' · ');
@@ -482,12 +486,15 @@ document.addEventListener('fullscreenchange', () => { if (!document.fullscreenEl
 function renderNow() {
   const by = (f) => D.stories.filter(f).sort((a, b) => (b.last || '').localeCompare(a.last || ''))[0];
   const AUTHS = s => s === 'ncsc' || s === 'admin' || String(s).startsWith('gnews-police');
+  // the two most covered attacks of the last 24 hours; on a quiet day, the latest one
+  const lead = D.stories.filter(c => c.category === 'incident' && big(c, 1)).sort((a, b) => fresh(b, 1).length - fresh(a, 1).length || (b.last || '').localeCompare(a.last || '')).slice(0, 2);
   const inc = by(c => c.category === 'incident'), off = by(c => (c.sources || []).some(AUTHS) && c.category !== 'incident'), ai = by(c => c.ai);
   const day = D.stories.filter(c => c.category === 'incident' && refNow() - new Date(c.first) < 864e5).length;
   const rw = D.ransomware || {}, wk = (rw.weeks || []).slice(-1)[0], ph = ((D.phishing || {}).items || [])[0];
   const rows = [
     `<a class="row" href="#incidents"><span class="l">Swiss incidents reported in the last 24 h</span><b class="big2">${day}</b></a>`,
-    inc ? `<a class="row" href="${esc(inc.link)}" target="_blank" rel="noopener"><span class="l">Latest Swiss incident · ${ago(inc.last)}</span><b>${esc(inc.title)}</b></a>` : '',
+    lead.length ? `<div class="row"><span class="l">Main Swiss incidents · last 24 h</span>${lead.map(c => `<a href="${esc(c.link)}" target="_blank" rel="noopener" style="display:block;color:inherit;margin-bottom:6px"><b>${esc(c.title)}</b></a>`).join('')}</div>`
+      : inc ? `<a class="row" href="${esc(inc.link)}" target="_blank" rel="noopener"><span class="l">Latest Swiss incident · ${ago(inc.last)}</span><b>${esc(inc.title)}</b></a>` : '',
     off ? `<a class="row" href="${esc(off.link)}" target="_blank" rel="noopener"><span class="l">Latest official warning · ${ago(off.last)}</span><b>${esc(off.title)}</b></a>` : '',
     wk ? `<a class="row" href="#ransomware"><span class="l">Ransomware claims · last 7 days</span><b>${rw.count7 ?? wk.count} Swiss organisation${(rw.count7 ?? wk.count) === 1 ? '' : 's'}${rw.top30 ? ` <span class="off" style="font-weight:400">· most active: ${esc(rw.top30.group)}</span>` : ''}</b></a>` : '',
     ph ? `<a class="row" href="#phishing"><span class="l">Latest phishing domain · imitates ${esc(ph.brand)}</span><b><code>${esc(ph.domain)}</code></b></a>` : '',
