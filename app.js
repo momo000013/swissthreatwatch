@@ -334,7 +334,7 @@ function renderAI() {
 /* ---------- ransomware ---------- */
 function renderRansomware() {
   const rw = D.ransomware || {}, w = rw.world || {};
-  if (!rw.ok) { $('#chart-rw').innerHTML = '<div class="empty">Temporarily unavailable, retrying at the next hourly update.</div>'; return; }
+  if (!rw.ok) { $('#chart-rw').innerHTML = '<div class="empty">Temporarily unavailable, retrying at the next update (every 30 minutes).</div>'; return; }
   $('#rw-kpis').innerHTML = kpi('Claims · 30 d', fmt(rw.count30), `${delta(rw.count30, rw.prev30)} vs previous 30 days`, 'var(--amber)') +
     kpi('Claims · this year', fmt(rw.year), '', 'var(--amber)') +
     kpi('World rank · 30 d', w.ch_rank ? '#' + w.ch_rank : '–', w.covered ? `of ${w.covered} countries` : '', 'var(--violet)') +
@@ -548,7 +548,8 @@ function openFromUrl() {
   const c = D.stories.find(x => String(x.id) === id);
   if (!c) return;
   $('#gdlg-body').innerHTML = `<h3 style="text-transform:none">${esc(c.title)}</h3><p class="desc">${esc(CAT[c.category] || '')} · first seen ${esc((c.first || '').slice(0, 10))} · last update ${ago(c.last)}</p>
-    <ul class="plain">${(c.articles || []).map(a => `<li><a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title)}</a> <span class="desc">· ${esc(SRC(a.source))}</span></li>`).join('')}</ul>`;
+    <ul class="plain">${(c.articles || []).map(a => `<li><a href="${esc(a.link)}" target="_blank" rel="noopener">${esc(a.title)}</a> <span class="desc">· ${esc(SRC(a.source))}</span></li>`).join('')}</ul>${typeof clxGuides === 'function' ? clxGuides(c.title, true) : ''}
+    ${['incident', 'claim'].includes(c.category) ? `<p class="src"><a href="https://exploitwatch.net/history.html?id=${encodeURIComponent(c.id)}&m=${esc((c.first || '').slice(0, 7))}">Timeline of this attack →</a></p>` : ''}`;
   $('#gdlg').showModal();
 }
 
@@ -579,7 +580,7 @@ Promise.all([
   fetch(EW + '/swiss.json', {cache: 'no-cache'}).then(r => r.json()),
   fetch(AI + '/summary.json', {cache: 'no-cache'}).then(r => r.json()).catch(() => null),
 ]).then(([d, a]) => { D = d; A = a; renderAll(); })
-  .catch(() => { $('#kpis').innerHTML = '<div class="empty">Data temporarily unavailable, retrying at the next hourly update.</div>'; });
+  .catch(() => { $('#kpis').innerHTML = '<div class="empty">Data temporarily unavailable, retrying at the next update (every 30 minutes).</div>'; });
 
 /* ---------- newsletter ---------- */
 (function () {

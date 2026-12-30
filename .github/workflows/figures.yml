@@ -6,6 +6,7 @@ on:
 permissions:
   contents: write
   pages: write
+concurrency: { group: swiss-pages, cancel-in-progress: false }
 jobs:
   figures:
     runs-on: ubuntu-latest

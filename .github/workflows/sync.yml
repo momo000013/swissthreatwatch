@@ -5,20 +5,16 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+# une seule synchronisation à la fois : deux passages simultanés modifiaient les mêmes pages et le second échouait
+concurrency: { group: swiss-pages, cancel-in-progress: false }
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - name: Fetch Swiss pages from ExploitWatch
-        run: |
-          set -e
-          curl -fsS --retry 5 --retry-delay 5 --retry-all-errors https://exploitwatch.net/ch/manifest.txt -o /tmp/m.txt || { echo "no manifest yet"; exit 0; }
-          while read -r f; do
-            case "$f" in ""|*..*|/*) continue;; esac
-            mkdir -p "$(dirname "$f")"
-            curl -fsS --retry 5 --retry-delay 5 --retry-all-errors "https://exploitwatch.net/ch/$f" -o "$f"
-          done < /tmp/m.txt
+        # lot complet ou rien ; un manifeste absent met la tâche en échec au lieu de la laisser verte
+        run: python3 .github/scripts/sync_pages.py https://exploitwatch.net/ch/ .
       - name: Same menu and section tabs as the home page (independent of ExploitWatch)
         run: |
           python3 tools/topbar.py . swissthreatwatch.ch
