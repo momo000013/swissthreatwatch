@@ -33,7 +33,7 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 #tb .sbtn svg{width:16px;height:16px}
 #tb .pulse{position:absolute;right:24px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:8px;font:12px ui-monospace,Consolas,monospace;color:#3fb950;white-space:nowrap;flex:0 1 auto;min-width:0}#tb .pulse span{overflow:hidden;text-overflow:ellipsis}
 #tb .pulse i{width:9px;height:9px;border-radius:50%;background:#3fb950;flex:none}
-@media(max-width:1500px){#tb .brand span{display:none}}@media(max-width:1789px){#tb .pulse{position:static;transform:none;margin-left:10px}#tb .pulse span{display:none}}@media(max-width:1350px){#tb nav{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}}
+@media(max-width:1500px){#tb .brand span{display:none}}@media(max-width:1789px){#tb .pulse{position:static;transform:none;margin-left:10px;flex:none}#tb .pulse span{display:none}}@media(max-width:1350px){#tb nav{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;justify-content:flex-start}}
 
 @media(max-width:760px){#tb{padding:0 10px;gap:8px}#tb .brand strong{display:none}#tb .sbtn span{display:none}}
 #tbs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}#tbs a{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid #2a3340;border-radius:10px;background:#121821;color:#e6edf3;font:600 14px Inter,Segoe UI,Arial,sans-serif;text-decoration:none}#tbs a:hover{border-color:ACC;color:ACC}#tbs a.on{border-color:ACC;color:#0a0d12;background:ACC}
