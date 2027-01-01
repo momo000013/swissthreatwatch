@@ -347,7 +347,8 @@
   if (el) { try { history.scrollRestoration = 'manual'; } catch (e) {} const iv = setInterval(() => { jump(); if (Date.now() >= until) clearInterval(iv); }, 300); }
   if (window.ResizeObserver) new ResizeObserver(jump).observe(document.body);
   addEventListener('load', jump);
-  addEventListener('hashchange', () => { start(2500); setTimeout(jump, 900); });
+  addEventListener('hashchange', () => { start(2500); [900, 1400, 2000].forEach(t => setTimeout(jump, t)); });
+  addEventListener('scrollend', () => setTimeout(jump, 60));   // le défilement animé peut s'arrêter à côté : on recale une fois fini
 })();
 </script>
 <script src="/totop.js" defer></script></body>
