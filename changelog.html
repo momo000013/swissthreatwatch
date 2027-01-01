@@ -66,6 +66,8 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 <li><span class="t chg">CHANGED</span><span>In the block about our five sites, “You are here” is now in green, so you see at once which site you are on.</span></li>
 <li><span class="t chg">CHANGED</span><span>The dashboards stay an overview: when you choose a country or a canton, a button opens its full page.</span></li>
 <li><span class="t fix">FIXED</span><span>Links in the menu no longer stop with the top of the section hidden under the bar.</span></li>
+<li><span class="t fix">FIXED</span><span>Alerts and the counter “incidents in the last 24 h” now say the same thing: an alert takes the start time of its attack, and disappears when the story is no longer an attack or has been joined to another one.</span></li>
+<li><span class="t fix">FIXED</span><span>The follow-up articles on the Magic Pass attack are now in one single story.</span></li>
 </ul>
 
 <h2>v1.15 · Languages and easier contact</h2>
@@ -103,6 +105,7 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 <h2>v1.11 · Threat groups and connections</h2>
 <ul>
 <li><span class="t new">NEW</span><span><a href="https://swissthreatwatch.ch/cloud.html">Swiss hosting and cloud</a>: news and outages in the Swiss regions of the big clouds.</span></li>
+<li><span class="t chg">CHANGED</span><span>Addresses of the style and script files follow their content, so you never see an old version of a page.</span></li>
 <li><span class="t fix">FIXED</span><span>The site map lists every page.</span></li>
 </ul>
 
@@ -110,6 +113,7 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 <ul>
 <li><span class="t new">NEW</span><span>“Who to contact”: the official Swiss addresses.</span></li>
 <li><span class="t new">NEW</span><span>An automatic quality check runs before a page is published.</span></li>
+<li><span class="t new">NEW</span><span>An automatic check prevents private information from being published by mistake.</span></li>
 <li><span class="t new">NEW</span><span>Advice after an infostealer infection.</span></li>
 </ul>
 
@@ -120,6 +124,7 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 <li><span class="t chg">CHANGED</span><span>When nothing is found for a canton, country or period, the page says so and offers a wider view.</span></li>
 <li><span class="t chg">CHANGED</span><span>The same menu on every page, a header aligned with the page, and an arrow to go back to the top.</span></li>
 <li><span class="t chg">CHANGED</span><span>New layout for the weekly briefs: summary, key figures, then tables. The archive pages share the same tabs.</span></li>
+<li><span class="t chg">CHANGED</span><span>The state of the sources moves to the right of the header, and the RSS buttons leave the top of the pages.</span></li>
 <li><span class="t chg">CHANGED</span><span>“Was my data leaked?”: an easier button and clear cards.</span></li>
 <li><span class="t chg">CHANGED</span><span>Tables of cantons open with three lines.</span></li>
 <li><span class="t chg">CHANGED</span><span>The RSS button leaves the Swiss pages; the feed still works.</span></li>
@@ -147,6 +152,7 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 <li><span class="t new">NEW</span><span>“About our data”: where it comes from, what can be wrong and how to report an error.</span></li>
 <li><span class="t new">NEW</span><span>Dashboards: latest attacks, ransomware groups, side-by-side comparison, full screen, views to share and CSV download.</span></li>
 <li><span class="t chg">CHANGED</span><span>The same foot of page and the same links on every site.</span></li>
+<li><span class="t chg">CHANGED</span><span>The list of AI-driven attacks shows incidents only.</span></li>
 <li><span class="t chg">CHANGED</span><span>Top bar on one line, centred on the page.</span></li>
 <li><span class="t chg">CHANGED</span><span>“Search” is easier to see.</span></li>
 <li><span class="t fix">FIXED</span><span>The 30, 60 and 90-day views showed almost the same figures, because only the newest stories were published. A full year is now kept.</span></li>
@@ -202,9 +208,12 @@ padding:0 max(28px,calc((100% - 1320px)/2 + 28px));background:#0d1219;border-bot
 <li><span class="t new">NEW</span><span>Ransomware entry points, official SEC 8-K statements and links to Ransomware.live.</span></li>
 <li><span class="t new">NEW</span><span>Incidents, ransomware, phishing, exposure and warnings in one grouped menu.</span></li>
 <li><span class="t new">NEW</span><span>Links between all our sites in the header and at the foot of the pages.</span></li>
+<li><span class="t new">NEW</span><span>A click on the logo takes you back to the top of the home page.</span></li>
+<li><span class="t new">NEW</span><span>Link to the Swiss map of Ransomware.live, and warnings from the Swiss authorities in place of a general list of flaws.</span></li>
 <li><span class="t new">NEW</span><span>Search for a ransomware group or victim on Ransomware.live and RansomLook.</span></li>
 <li><span class="t new">NEW</span><span>Support link for the hosting costs at the foot of the page.</span></li>
 <li><span class="t chg">CHANGED</span><span>Unconfirmed breach claims are labelled “Claimed · not confirmed” and kept out of attack lists until they are confirmed.</span></li>
+<li><span class="t chg">CHANGED</span><span>The live band shows Switzerland first, then exploited flaws and AI attacks.</span></li>
 <li><span class="t chg">CHANGED</span><span>The menu is grouped in drop-down lists.</span></li>
 <li><span class="t chg">CHANGED</span><span>Shorter and clearer page titles for search engines.</span></li>
 </ul>

@@ -48,7 +48,7 @@ function insight(s){
   const {rows,days,F}=s;
   const multi=rows.filter(x=>x.src>1),shared=rows.filter(x=>x.cc.length>1);
   const later=rows.filter(x=>x.last.slice(0,10)>x.first.slice(0,10));
-  const metrics=[['Multiple sources',multi,'At least two source labels'],...(AI?[]:[['Later coverage',later,'Last article on a later UTC date']]),[`Multi-${AREA} cases`,shared,`Other ${CA?'cantons':'countries'} in the same case`]];
+  const metrics=[['Multiple sources',multi,'At least two source labels'],['Later coverage',later,'Last article on a later UTC date'],[`Multi-${AREA} cases`,shared,`Other ${CA?'cantons':'countries'} in the same case`]];
   return `<details class="cb-evidence"><summary>Inside the ${days}-day figures <span>${fmtCount(multi.length,'case')} with multiple sources</span></summary>
     <p>Each group is a subset of the same ${fmtCount(rows.length,'case')}. Groups may overlap. Source labels do not prove independent confirmation.</p>
     <div class="cb-metrics">${metrics.map(([t,part,desc])=>`<details><summary><strong>${part.length} / ${rows.length}</strong>${t}</summary>
