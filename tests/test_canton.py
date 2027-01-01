@@ -25,3 +25,8 @@ def test_page_is_wired():
     assert "no canton given" in j and "All of Switzerland" in j   # le ransomware n'est jamais présenté comme celui du canton
     assert read("index.html").count('id="c-pick"') == 1 and "/canton.html?canton=" in read("app.js")
     assert "Following a canton" in read("privacy.html")
+
+
+def test_ransomware_by_canton_is_said_to_be_partial():
+    j = read("dash.js")
+    assert "partial figure" in j and "name none or several" in j and "one single canton" in read("canton.html")

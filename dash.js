@@ -173,7 +173,7 @@ function countryAI(){
    +panel('w5','Latest AI stories',`${place} · attacks, flaws, research and policy · last ${Math.min(days,30)} days`,'<div id="stories"></div>');
   load();you();list();state();draw();
 }
-/* page d'un canton sur Swiss Threat Watch : même présentation ; ransomware et attaques web n'existent que pour toute la Suisse, et c'est dit */
+/* page d'un canton sur Swiss Threat Watch : même présentation ; attaques web pour toute la Suisse seulement ; ransomware par canton : partiel (totaux, seulement si la revendication nomme un seul canton), et c'est dit */
 function canton(){
   jobs.length=0;const sw=D.inc.filter(r=>inT(r)&&inR(r[1])),n=count(sw,2);if(!CT[can])can=([...n].sort((a,b)=>b[1]-a[1])[0]||['ZH'])[0];
   const place=CT[can],P=days+' days',S='<b>All of Switzerland</b>',inc=sw.filter(inC),known=sw.filter(r=>r[2]).length,was=before(D.inc,r=>inR(r[1])),last={};
@@ -181,7 +181,8 @@ function canton(){
   document.title=place+': cyber attacks in the canton | Swiss Threat Watch';$('h1').textContent=place;$('#sub').textContent='Cyber attacks in the canton, with the national ransomware and web-attack figures';
   $('#bar').innerHTML=seg4()+`<select id="canton" aria-label="Canton">${opts(CT,can)}</select><a class="chip" href="dashboard.html">All of Switzerland →</a><a class="chip q" href="methodology.html">Data &amp; method</a>`+(grp?`<button class="chip" data-ungrp="1">Group: ${esc(grp)} ×</button>`:'');
   const rwa=D.rw.filter(r=>inT(r)&&inR(r[1])),rw=grp?rwa.filter(r=>r[2]===grp):rwa,rwb=days<=30?before(D.rw,r=>inR(r[1])):null,cf=D.cf.filter(inF),share=cf.length?cf.reduce((a,r)=>a+r[1],0)/cf.length:0,cv=Array(days+1).fill(0),wl=D.cf[D.cf.length-1];cf.forEach(r=>cv[r[0]-from()]=r[1]);while(cv.length&&!cv[cv.length-1])cv.pop();
-  const row=k=>`<tr${k===can?' class="me"':''}><td><button class="lnk" data-cc="${k}">${esc(CT[k])}</button></td><td>${f(n.get(k)||0)}</td><td>${f(D.inc.filter(r=>r[0]>=D.nowd-90&&inR(r[1])&&(r[2]||'').split(' ').includes(k)).length)}</td><td>${last[k]>=0?date(last[k]):'–'}</td></tr>`;
+  const rc=(D.rwc||{})[Math.min(days,60)],rk=rc?Object.values(rc[1]).reduce((a,b)=>a+b,0):0,rp=days>60?'60 days':P;
+  const row=k=>`<tr${k===can?' class="me"':''}><td><button class="lnk" data-cc="${k}">${esc(CT[k])}</button></td><td>${f(n.get(k)||0)}</td>${rc?`<td>${f(rc[1][k]||0)}</td>`:''}<td>${f(D.inc.filter(r=>r[0]>=D.nowd-90&&inR(r[1])&&(r[2]||'').split(' ').includes(k)).length)}</td><td>${last[k]>=0?date(last[k]):'–'}</td></tr>`;
   $('#kpis').innerHTML=kpi('Attacks reported'+(place4(n,can)?place4(n,can)+' of 26 cantons':''),f(inc.length),perDay(inc),'red',delta(inc.length,was.filter(inC).length,D.start))
    +kpi('Share of attacks placed in a canton',known?Math.round(inc.length/known*100)+' %':'–',null,null,`${f(inc.length)} of ${f(known)}${noCan()}`)
    +kpi((grp?'Claims by '+esc(grp):'Ransomware claims')+' · Switzerland'+(days>60?' · last 60 days':''),f(rw.length),perDay(rw),'amber',delta(rw.length,before(D.rw,r=>inR(r[1])&&(!grp||r[2]===grp)).length,D.nowd-60.01))
@@ -191,7 +192,7 @@ function canton(){
    +panel('w5',grp?'Claims by '+esc(grp)+' per day':'Ransomware claims per day',days>60?`${S} · last 60 days only, the source keeps no more`:`${S}, no canton given · posted by the gangs, not confirmed`,chart(perDay(rw),'amber','claims',{line:1}))
    +panel('','Most active ransomware groups',`${S} · click a group · ${rwb?`arrows: vs the ${days} days before`:P}`,groups(rwa,rwb))
    +panel('w3','Sectors hit by ransomware',`${S} · ${P}`,bars(rank(rw.filter(r=>!/^not /i.test(r[3])),r=>r[3]),'amber'))
-   +panel('w5',`${place} and its neighbours`,'Attacks reported · click a canton',`<table class="nb"><tr><th>Canton</th><th>${P}</th><th>90 days</th><th>Latest</th></tr>`+[can,...NC[can].split(' ')].sort((a,b)=>(n.get(b)||0)-(n.get(a)||0)||(b===can)-(a===can)).map(row).join('')+'</table>')
+   +panel('w5',`${place} and its neighbours`,'Attacks reported · click a canton'+(rc?`<br><b>Ransomware claims, partial figure:</b> ${f(rk)} of ${f(rc[0])} claims in Switzerland name a single canton, the other ${f(rc[0]-rk)} name none or several · ${rp}, not confirmed`:''),`<table class="nb"><tr><th>Canton</th><th>${P}</th>${rc?'<th>Ransomware</th>':''}<th>90 days</th><th>Latest</th></tr>`+[can,...NC[can].split(' ')].sort((a,b)=>(n.get(b)||0)-(n.get(a)||0)||(b===can)-(a===can)).map(row).join('')+'</table>')
    +panel('w7','Calendar',`${place} · attacks, last 13 weeks · the redder, the more attacks`,calendar())
    +panel('w7','Latest attacks',`${place} · last ${Math.min(days,30)} days, with the link to the article`,'<div id="list"></div>')
    +panel('w5','Web attacks aimed at Switzerland',`${S} · share of all web attacks blocked in the world, per day`,chart(cv,'teal','of world web attacks',{line:1,pct:1}));
