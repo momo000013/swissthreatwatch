@@ -604,3 +604,8 @@ Promise.all([
     f.hidden = true; $('#nlok').hidden = false;
   });
 })();
+/* une page par canton */
+{ const el = document.querySelector('#c-pick'); if (el) {
+  for (const [k, v] of Object.entries(CANTONS).sort((a, b) => a[1].localeCompare(b[1]))) el.append(new Option(v, k));
+  el.onchange = () => { if (el.value) location.href = '/canton.html?canton=' + el.value; };
+  addEventListener('pageshow', e => { if (e.persisted) el.value = ''; }); } }

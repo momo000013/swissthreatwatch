@@ -395,6 +395,9 @@ organisation attacked|organisation attaquée|angegriffene Organisation|organizza
 click a canton to see its news|cliquez sur un canton pour voir ses actualités|Kanton anklicken, um Nachrichten zu sehen|clic su un cantone per vederne le notizie
 map © swisstopo|carte © swisstopo|Karte © swisstopo|mappa © swisstopo
 Canton|Canton|Kanton|Cantone
+Explore threats by canton|Explorer les menaces par canton|Bedrohungen nach Kanton|Esplorare le minacce per cantone
+One page per canton: figures, charts, where to report, and each reported attack with its updates and sources.|Une page par canton : chiffres, graphiques, où signaler, et chaque attaque signalée avec ses mises à jour et ses sources. Page en anglais.|Eine Seite pro Kanton: Zahlen, Diagramme, Meldestellen und jeder gemeldete Angriff mit Aktualisierungen und Quellen. Seite auf Englisch.|Una pagina per cantone: cifre, grafici, dove segnalare e ogni attacco segnalato con aggiornamenti e fonti. Pagina in inglese.
+Choose a canton…|Choisir un canton…|Kanton wählen…|Scegliere un cantone…
 Stories|Affaires|Meldungen|Notizie
 AI stories|Affaires IA|KI-Meldungen|Notizie IA
 Locations named|Lieux cités|Genannte Orte|Luoghi citati

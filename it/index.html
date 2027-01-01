@@ -101,6 +101,8 @@
       <div class="card"><div class="legend" id="cmap-legend" style="margin:0 0 10px"></div><div id="cmap"><div class="empty">Caricamento…</div></div></div>
       <div class="card table-wrap"><table id="ctable"></table></div>
     </div>
+    <style>.cexp{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;margin-top:16px;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.cexp h3{margin:0;font-size:17px}.cexp p{margin:2px 0 0;color:var(--muted);font-size:14px}.cexp .cpick select{min-height:44px;min-width:210px}</style>
+    <div class="cexp" id="explore"><div><h3>Esplorare le minacce per cantone</h3><p>Una pagina per cantone: cifre, grafici, dove segnalare e ogni attacco segnalato con aggiornamenti e fonti. Pagina in inglese.</p></div><label class="cpick"><span>Cantone</span> <select id="c-pick" autocomplete="off"><option value="">Scegliere un cantone…</option></select></label></div>
     <div class="card table-wrap" style="margin-top:16px"><h3 style="padding:14px 14px 10px;margin:0">Mese per mese, cantone per cantone</h3><table id="cmonth"></table><p class="hint" style="padding:0 14px 14px;margin:10px 0 0">Notizie che citano il cantone. Le cifre più vecchie possono essere incomplete.</p></div>
     <div class="card table-wrap" style="margin-top:16px"><h3 style="padding:14px 14px 10px;margin:0">Tutti i 26 cantoni: ultima pubblicazione e ricerca polizia</h3><table id="call"></table><p class="hint" style="padding:0 14px 14px;margin:10px 0 0">Ultima notizia nei nostri dati che cita il cantone. Il link apre Google News per la polizia cantonale e il cyber. Le notizie di polizia sono lette tramite ricerche stampa in tedesco, francese e italiano; cybercrimepolice.ch (polizia di Zurigo) è letto direttamente.</p></div>
   </section>
@@ -341,7 +343,7 @@
 <dialog id="sdlg"><input id="sq" type="search" placeholder="Cercare notizie, cantoni, CVE, gruppi ransomware, phishing…" autocomplete="off"><div id="sres"></div><p class="hint" style="margin:10px 0 0">↑ ↓ per spostarsi · Invio per aprire · Esc per chiudere</p></dialog>
 <dialog id="gdlg"><div id="gdlg-body"></div><form method="dialog"><button class="more">Chiudi</button></form></dialog>
 <button id="totop" aria-label="Torna su" title="Torna su">↑</button>
-<script src="/lang.js?v=6616f955e1"></script><script src="/guides.js?v=202701011200"></script><script src="/alerts.js?v=202701011800"></script><script src="/app.js?v=202701011800"></script>
+<script src="/lang.js?v=e0d6c34eba"></script><script src="/guides.js?v=202701011200"></script><script src="/alerts.js?v=202701011800"></script><script src="/app.js?v=202701011300"></script>
 <script data-goatcounter="https://thethreatwatch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="/xmas.js?v=202612302030" defer></script><style>.landed{outline:2px solid #f59e0b;outline-offset:14px;border-radius:8px}</style>
 <script>

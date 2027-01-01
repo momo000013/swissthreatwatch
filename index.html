@@ -101,6 +101,8 @@
       <div class="card"><div class="legend" id="cmap-legend" style="margin:0 0 10px"></div><div id="cmap"><div class="empty">Loading…</div></div></div>
       <div class="card table-wrap"><table id="ctable"></table></div>
     </div>
+    <style>.cexp{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;margin-top:16px;padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.cexp h3{margin:0;font-size:17px}.cexp p{margin:2px 0 0;color:var(--muted);font-size:14px}.cexp .cpick select{min-height:44px;min-width:210px}</style>
+    <div class="cexp" id="explore"><div><h3>Explore threats by canton</h3><p>One page per canton: figures, charts, where to report, and each reported attack with its updates and sources.</p></div><label class="cpick"><span>Canton</span> <select id="c-pick" autocomplete="off"><option value="">Choose a canton…</option></select></label></div>
     <div class="card table-wrap" style="margin-top:16px"><h3 style="padding:14px 14px 10px;margin:0">Month against month, canton by canton</h3><table id="cmonth"></table><p class="hint" style="padding:0 14px 14px;margin:10px 0 0">Stories naming the canton. Older figures can be incomplete.</p></div>
     <div class="card table-wrap" style="margin-top:16px"><h3 style="padding:14px 14px 10px;margin:0">All 26 cantons: last publication and police search</h3><table id="call"></table><p class="hint" style="padding:0 14px 14px;margin:10px 0 0">Last story in our data that names the canton. The search link opens Google News for the cantonal police and cyber. Police news is read through press searches in German, French and Italian; cybercrimepolice.ch (Zurich police) is read directly.</p></div>
   </section>
@@ -341,7 +343,7 @@
 <dialog id="sdlg"><input id="sq" type="search" placeholder="Search Swiss news, cantons, CVEs, ransomware groups, phishing…" autocomplete="off"><div id="sres"></div><p class="hint" style="margin:10px 0 0">↑ ↓ to move · Enter to open · Esc to close</p></dialog>
 <dialog id="gdlg"><div id="gdlg-body"></div><form method="dialog"><button class="more">Close</button></form></dialog>
 <button id="totop" aria-label="Back to top" title="Back to top">↑</button>
-<script src="guides.js?v=202701011200"></script><script src="alerts.js?v=202701011800"></script><script src="app.js?v=202701011800"></script>
+<script src="guides.js?v=202701011200"></script><script src="alerts.js?v=202701011800"></script><script src="app.js?v=202701011300"></script>
 <script data-goatcounter="https://thethreatwatch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="xmas.js?v=202612302030" defer></script><style>.landed{outline:2px solid #f59e0b;outline-offset:14px;border-radius:8px}</style>
 <script>
