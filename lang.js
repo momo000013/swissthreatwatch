@@ -6,6 +6,18 @@
 const L = {fr: 1, de: 2, it: 3}[document.documentElement.lang];
 if (!L) return;
 const ROWS = `
+Five sites, one project ↓|Cinq sites, un projet ↓|Fünf Websites, ein Projekt ↓|Cinque siti, un progetto ↓
+One project, five free sites|Un projet, cinq sites gratuits|Ein Projekt, fünf kostenlose Websites|Un progetto, cinque siti gratuiti
+Swiss Threat Watch is part of a family of five free sites about cybersecurity. Each one covers one subject, and The Threat Watch brings them together.|Swiss Threat Watch fait partie d’une famille de cinq sites gratuits sur la cybersécurité. Chacun traite un sujet, et The Threat Watch les réunit.|Swiss Threat Watch gehört zu einer Familie von fünf kostenlosen Websites über Cybersicherheit. Jede behandelt ein Thema, und The Threat Watch führt sie zusammen.|Swiss Threat Watch fa parte di una famiglia di cinque siti gratuiti sulla cibersicurezza. Ognuno tratta un tema e The Threat Watch li riunisce.
+The entry page: the world, Europe and Switzerland at a glance.|La page d’entrée : le monde, l’Europe et la Suisse en un coup d’œil.|Die Einstiegsseite: Welt, Europa und Schweiz auf einen Blick.|La pagina d’ingresso: il mondo, l’Europa e la Svizzera in un colpo d’occhio.
+Attacks, ransomware and exploited flaws worldwide.|Attaques, rançongiciels et failles exploitées dans le monde.|Angriffe, Ransomware und ausgenutzte Schwachstellen weltweit.|Attacchi, ransomware e vulnerabilità sfruttate nel mondo.
+Attacks that use AI, and flaws in AI tools.|Attaques qui utilisent l’IA et failles des outils d’IA.|Angriffe mit KI und Schwachstellen in KI-Werkzeugen.|Attacchi che usano l’IA e vulnerabilità degli strumenti di IA.
+Cyber threats in Switzerland, canton by canton.|Les cybermenaces en Suisse, canton par canton.|Cyberbedrohungen in der Schweiz, Kanton für Kanton.|Le minacce informatiche in Svizzera, cantone per cantone.
+Practical guides, commands and scripts for IT and security.|Guides pratiques, commandes et scripts pour l’informatique et la sécurité.|Praktische Anleitungen, Befehle und Skripte für IT und Sicherheit.|Guide pratiche, comandi e script per l’informatica e la sicurezza.
+● You are here|● Vous êtes ici|● Sie sind hier|● Sei qui
+We support the fight against child abuse online|Nous soutenons la lutte contre les abus d’enfants en ligne|Wir unterstützen den Kampf gegen Kindesmissbrauch im Internet|Sosteniamo la lotta contro gli abusi sui minori online
+Report illegal content, help Europol identify an object, or find help.|Signaler un contenu illégal, aider Europol à identifier un objet ou trouver de l’aide.|Illegale Inhalte melden, Europol bei der Identifizierung eines Gegenstands helfen oder Hilfe finden.|Segnalare contenuti illegali, aiutare Europol a identificare un oggetto o trovare aiuto.
+See how you can help →|Voir comment aider →|So können Sie helfen →|Scopri come aiutare →
 Cyber threats in Switzerland|Cybermenaces en Suisse|Cyberbedrohungen in der Schweiz|Minacce informatiche in Svizzera
 Overview|Aperçu|Übersicht|Panoramica
 Map|Carte|Karte|Mappa
