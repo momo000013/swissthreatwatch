@@ -589,7 +589,10 @@ fetch('/cantons.json').then(r => r.json()).then(j => { CMAP = j; if (D) renderCa
 Promise.all([
   fetch(EW + '/swiss.json', {cache: 'no-cache'}).then(r => r.json()),
   fetch(AI + '/summary.json', {cache: 'no-cache'}).then(r => r.json()).catch(() => null),
-]).then(([d, a]) => { D = d; A = a; renderAll(); })
+])
+  .then(([d, a]) => {   // ici, chaque titre reste dans sa langue (les sites mondiaux affichent l'anglais)
+    const own = x => { if (x && typeof x === 'object') { if (x.orig) { x.title = x.orig; delete x.orig; } Object.values(x).forEach(own); } };
+    own(a); D = d; A = a; renderAll(); })
   .catch(() => { $('#kpis').innerHTML = '<div class="empty">Data temporarily unavailable, retrying at the next update (every 30 minutes).</div>'; });
 
 /* ---------- newsletter ---------- */

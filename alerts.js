@@ -28,7 +28,7 @@
       chips.querySelectorAll('button').forEach(b => b.onclick = () => { kind = b.dataset.k || null; limit = 7; draw(); });
       const rows = kind ? all.filter(a => kindOf(a) === kind) : all;
       list.innerHTML = rows.length ? rows.slice(0, limit).map(a => `<div class="al ${a.level === 'high' ? 'high' : 'medium'}"><span class="lv">${a.level === 'high' ? 'HIGH' : 'MEDIUM'}</span>
-        <div><a class="t" href="${esc(url(a.url))}" target="_blank" rel="noopener">${esc(a.title)}</a><div class="d">${esc((a.text || '').slice(0, 180))}</div>
+        <div><a class="t" href="${esc(url(a.url))}" target="_blank" rel="noopener">${esc(a.title)}</a>${a.orig ? `<div class="d">Original title: ${esc(a.orig)}</div>` : ''}<div class="d">${esc((a.text || '').slice(0, 180))}</div>
         <div class="m"><span>${KIND[kindOf(a)] || ''}</span> · <span>raised ${ago(a.first)}</span></div></div></div>`).join('') : '<div class="empty">No alert in the last 7 days.</div>';
       more.hidden = rows.length <= limit;
       more.textContent = `Show all ${rows.length} alerts`; more.onclick = () => { limit = 999; draw(); };
