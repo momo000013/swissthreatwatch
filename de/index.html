@@ -38,6 +38,7 @@
   <nav id="nav">
     <a href="#overview">Übersicht</a>
     <a href="#cantons">Karte</a>
+    <a href="#alerts">Warnungen <b class="badge" id="alert-count"></b></a>
     <div class="dd"><button type="button">Angriffe <span class="car">▾</span></button><div class="ddm"><a href="#attacks">Angriffe</a><a href="#incidents">Vorfälle</a><a href="#breaches">Datenlecks</a><a href="#ai">KI-Angriffe</a><a href="#web">Webangriffe und Schadsoftware</a></div></div>
     <div class="dd"><button type="button">Ransomware <span class="car">▾</span></button><div class="ddm"><a href="#ransomware">Ransomware</a><a href="#hit">Von Ransomware betroffen?</a><a href="#infostealers">Infostealer</a><a href="#phishing">Phishing</a></div></div>
     <div class="dd"><button type="button">Schützen <span class="car">▾</span></button><div class="ddm"><a href="#check">Sind meine Daten betroffen?</a><a href="/alerts.html">Meine Schweizer Meldungen</a><a href="#vulnerabilities">Warnungen und Updates</a><a href="#exposure">Angriffsfläche</a><a href="/cloud.html">Schweizer Hosting und Cloud</a><a href="#rules">Regulierung</a></div></div>
@@ -67,6 +68,13 @@
     <aside class="now" id="now"></aside>
     </div>
     <div class="kpis" id="kpis"><!--kpi:ch--><div class="kpi"><div class="l">Vorfälle · 30 T</div><div class="v">66</div></div><div class="kpi"><div class="l">Amtliche Warnungen · 30 T</div><div class="v">29</div></div><div class="kpi"><div class="l">Ransomware-Behauptungen · 30 T</div><div class="v">48</div></div><div class="kpi"><div class="l">Zahlen vom</div><div class="v">01 Jan 2027</div></div><!--/kpi:ch--></div>
+  </section>
+
+  <section id="alerts">
+    <div class="sec-head"><h2><span class="livedot"></span> Aktive Warnungen</h2><p>Automatisch ausgelöst in den letzten 7 Tagen: neue Cybervorfälle in der Schweiz und Phishing-Domains, die Schweizer Marken nachahmen.</p></div>
+    <div class="chips" id="alert-chips"></div>
+    <div class="alerts" id="alert-list"></div>
+    <button class="more" id="alert-more" type="button" hidden>Alle anzeigen</button>
   </section>
 
   <section id="attacks">
@@ -333,7 +341,7 @@
 <dialog id="sdlg"><input id="sq" type="search" placeholder="Nachrichten, Kantone, CVE, Ransomware-Gruppen, Phishing suchen…" autocomplete="off"><div id="sres"></div><p class="hint" style="margin:10px 0 0">↑ ↓ bewegen · Enter öffnen · Esc schliessen</p></dialog>
 <dialog id="gdlg"><div id="gdlg-body"></div><form method="dialog"><button class="more">Schliessen</button></form></dialog>
 <button id="totop" aria-label="Nach oben" title="Nach oben">↑</button>
-<script src="/lang.js?v=fc8baee89a"></script><script src="/guides.js?v=202701011200"></script><script src="/app.js?v=202701011400"></script>
+<script src="/lang.js?v=6616f955e1"></script><script src="/guides.js?v=202701011200"></script><script src="/alerts.js?v=202701011800"></script><script src="/app.js?v=202701011800"></script>
 <script data-goatcounter="https://thethreatwatch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="/xmas.js?v=202612302030" defer></script><style>.landed{outline:2px solid #f59e0b;outline-offset:14px;border-radius:8px}</style>
 <script>

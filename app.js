@@ -574,9 +574,12 @@ function renderOfcs() {
   $('#ofcs-types').innerHTML = (o.types || []).length ? `<h4 style="margin:0 0 6px">Types of attack · ${esc(o.types_year)} (%)</h4>` + hbars(o.types.map(t => [t.type, t.percent])) : '';
   $('#ofcs-when').textContent = o.read_at ? `Figures checked ${dshort(o.read_at)}.` : '';
 }
+function renderAlerts() {   // [CH] est retiré : toute la page parle de la Suisse
+  showAlerts(D.alert_feed && D.alert_feed.map(a => ({...a, title: a.id.startsWith('phish:') ? TT(a.title) : a.title.replace(/^\[CH\] /, '')})), D.generated);
+}
 function renderAll() {
   const safe = f => { try { f(); } catch (e) { console.error(f.name, e); } };
-  [renderHead, renderNow, renderTicker, renderAttacks, renderStealers, renderBreaches, renderNotes, renderCantons, renderMonths, renderFeed, renderAI, renderRansomware, renderPhishing, renderExposure, renderVulns, renderWeb, renderOfcs, openFromUrl].forEach(safe);
+  [renderHead, renderNow, renderTicker, renderAlerts, renderAttacks, renderStealers, renderBreaches, renderNotes, renderCantons, renderMonths, renderFeed, renderAI, renderRansomware, renderPhishing, renderExposure, renderVulns, renderWeb, renderOfcs, openFromUrl].forEach(safe);
 }
 $$('#period button').forEach(b => b.onclick = () => { PERIOD = +b.dataset.v; $$('#period button').forEach(x => x.classList.toggle('on', x === b)); renderCantons(); });
 $$('#cf-days button').forEach(b => b.onclick = () => { CFDAYS = +b.dataset.v; $$('#cf-days button').forEach(x => x.classList.toggle('on', x === b)); if (D) renderWeb(); });

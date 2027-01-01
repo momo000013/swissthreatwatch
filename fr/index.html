@@ -38,6 +38,7 @@
   <nav id="nav">
     <a href="#overview">Aperçu</a>
     <a href="#cantons">Carte</a>
+    <a href="#alerts">Alertes <b class="badge" id="alert-count"></b></a>
     <div class="dd"><button type="button">Attaques <span class="car">▾</span></button><div class="ddm"><a href="#attacks">Attaques</a><a href="#incidents">Incidents</a><a href="#breaches">Fuites de données</a><a href="#ai">Attaques avec IA</a><a href="#web">Attaques web et maliciels</a></div></div>
     <div class="dd"><button type="button">Rançongiciels <span class="car">▾</span></button><div class="ddm"><a href="#ransomware">Rançongiciels</a><a href="#hit">Victime d’un rançongiciel ?</a><a href="#infostealers">Voleurs de données</a><a href="#phishing">Hameçonnage</a></div></div>
     <div class="dd"><button type="button">Se protéger <span class="car">▾</span></button><div class="ddm"><a href="#check">Mes données ont-elles fuité ?</a><a href="/alerts.html">Mes alertes suisses</a><a href="#vulnerabilities">Alertes et correctifs</a><a href="#exposure">Exposition</a><a href="/cloud.html">Hébergement et cloud suisses</a><a href="#rules">Réglementation</a></div></div>
@@ -67,6 +68,13 @@
     <aside class="now" id="now"></aside>
     </div>
     <div class="kpis" id="kpis"><!--kpi:ch--><div class="kpi"><div class="l">Incidents · 30 j</div><div class="v">66</div></div><div class="kpi"><div class="l">Alertes officielles · 30 j</div><div class="v">29</div></div><div class="kpi"><div class="l">Revendications · 30 j</div><div class="v">48</div></div><div class="kpi"><div class="l">Chiffres au</div><div class="v">01 Jan 2027</div></div><!--/kpi:ch--></div>
+  </section>
+
+  <section id="alerts">
+    <div class="sec-head"><h2><span class="livedot"></span> Alertes actives</h2><p>Levées automatiquement sur les 7 derniers jours : nouveaux incidents cyber en Suisse et domaines de hameçonnage qui imitent des marques suisses.</p></div>
+    <div class="chips" id="alert-chips"></div>
+    <div class="alerts" id="alert-list"></div>
+    <button class="more" id="alert-more" type="button" hidden>Tout afficher</button>
   </section>
 
   <section id="attacks">
@@ -333,7 +341,7 @@
 <dialog id="sdlg"><input id="sq" type="search" placeholder="Chercher actualités, cantons, CVE, groupes de rançongiciels, hameçonnage…" autocomplete="off"><div id="sres"></div><p class="hint" style="margin:10px 0 0">↑ ↓ pour se déplacer · Entrée pour ouvrir · Esc pour fermer</p></dialog>
 <dialog id="gdlg"><div id="gdlg-body"></div><form method="dialog"><button class="more">Fermer</button></form></dialog>
 <button id="totop" aria-label="Haut de page" title="Haut de page">↑</button>
-<script src="/lang.js?v=fc8baee89a"></script><script src="/guides.js?v=202701011200"></script><script src="/app.js?v=202701011400"></script>
+<script src="/lang.js?v=6616f955e1"></script><script src="/guides.js?v=202701011200"></script><script src="/alerts.js?v=202701011800"></script><script src="/app.js?v=202701011800"></script>
 <script data-goatcounter="https://thethreatwatch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="/xmas.js?v=202612302030" defer></script><style>.landed{outline:2px solid #f59e0b;outline-offset:14px;border-radius:8px}</style>
 <script>

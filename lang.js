@@ -6,6 +6,15 @@
 const L = {fr: 1, de: 2, it: 3}[document.documentElement.lang];
 if (!L) return;
 const ROWS = `
+Alerts|Alertes|Warnungen|Avvisi
+Show all|Tout afficher|Alle anzeigen|Mostra tutto
+All|Tout|Alle|Tutti
+Active alerts|Alertes actives|Aktive Warnungen|Avvisi attivi
+Raised automatically over the last 7 days: new cyber incidents in Switzerland and phishing domains that imitate Swiss brands.|Levées automatiquement sur les 7 derniers jours : nouveaux incidents cyber en Suisse et domaines de hameçonnage qui imitent des marques suisses.|Automatisch ausgelöst in den letzten 7 Tagen: neue Cybervorfälle in der Schweiz und Phishing-Domains, die Schweizer Marken nachahmen.|Generati automaticamente negli ultimi 7 giorni: nuovi incidenti informatici in Svizzera e domini di phishing che imitano marchi svizzeri.
+No alert in the last 7 days.|Aucune alerte ces 7 derniers jours.|Keine Warnung in den letzten 7 Tagen.|Nessun avviso negli ultimi 7 giorni.
+Temporarily unavailable, retrying at the next update.|Indisponible pour le moment, nouvel essai à la prochaine mise à jour.|Vorübergehend nicht verfügbar, neuer Versuch bei der nächsten Aktualisierung.|Temporaneamente non disponibile, nuovo tentativo al prossimo aggiornamento.
+HIGH|ÉLEVÉ|HOCH|ALTO
+MEDIUM|MOYEN|MITTEL|MEDIO
 Five sites, one project ↓|Cinq sites, un projet ↓|Fünf Websites, ein Projekt ↓|Cinque siti, un progetto ↓
 One project, five free sites|Un projet, cinq sites gratuits|Ein Projekt, fünf kostenlose Websites|Un progetto, cinque siti gratuiti
 Swiss Threat Watch is part of a family of five free sites about cybersecurity. Each one covers one subject, and The Threat Watch brings them together.|Swiss Threat Watch fait partie d’une famille de cinq sites gratuits sur la cybersécurité. Chacun traite un sujet, et The Threat Watch les réunit.|Swiss Threat Watch gehört zu einer Familie von fünf kostenlosen Websites über Cybersicherheit. Jede behandelt ein Thema, und The Threat Watch führt sie zusammen.|Swiss Threat Watch fa parte di una famiglia di cinque siti gratuiti sulla cibersicurezza. Ognuno tratta un tema e The Threat Watch li riunisce.
@@ -602,6 +611,10 @@ const RULES = [
   [/^(24 hours|\d+ days)\.( The others concern .+)?$/, 'les autres concernent tout le pays ou ne donnent pas de lieu', 'die übrigen betreffen das ganze Land oder nennen keinen Ort', 'le altre riguardano tutto il paese o non indicano un luogo'],
   [/^(\S+) claims against Swiss organisations in the last 30 days \((\S+) this year\)\. Leak-site claims, not verified breaches\.$/, '$1 revendications contre des organisations suisses ces 30 derniers jours ($2 cette année). Ce sont des affirmations des groupes, pas des fuites vérifiées.', '$1 Behauptungen gegen Schweizer Organisationen in den letzten 30 Tagen ($2 dieses Jahr). Angaben der Gruppen, keine bestätigten Lecks.', '$1 rivendicazioni contro organizzazioni svizzere negli ultimi 30 giorni ($2 quest’anno). Affermazioni dei gruppi, non violazioni verificate.'],
   [/^attacks reported in (.+)$/, 'attaques annoncées en $1', 'gemeldete Angriffe im $1', 'attacchi segnalati in $1'],
+  [/^raised (.+)$/, 'levée $1', 'ausgelöst $1', 'generato $1'],
+  [/^Show all (\d+) alerts$/, 'Afficher les $1 alertes', 'Alle $1 Warnungen anzeigen', 'Mostra tutti i $1 avvisi'],
+  [/^Phishing domain targeting (.+): (\S+)$/, 'Domaine de hameçonnage visant $1 : $2', 'Phishing-Domain gegen $1: $2', 'Dominio di phishing contro $1: $2'],
+  [/^Look-alike domain targeting (.+): (\S+)$/, 'Domaine sosie visant $1 : $2', 'Nachgeahmte Domain gegen $1: $2', 'Dominio simile contro $1: $2'],
   [/^Types of attack$/, 'Types d’attaque', 'Angriffsarten', 'Tipi di attacco'],
   [/^Figures checked (.+)\.$/, 'Chiffres vérifiés le $1.', 'Zahlen geprüft am $1.', 'Cifre verificate il $1.'],
   [/^first seen (\d.+)$/, 'vu la première fois le $1', 'zuerst gesehen am $1', 'visto la prima volta il $1'],
