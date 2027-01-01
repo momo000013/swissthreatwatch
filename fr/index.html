@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://thethreatwatch.goatcounter.com https://exploitwatch.net https://aithreatwatch.net https://buttondown.com; form-action 'self' https://buttondown.com https://exploitwatch.net; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyberattaques en Suisse, en direct | Swiss Threat Watch</title>
+<meta name="description" content="Cyberattaques, rançongiciels et hameçonnage en Suisse, par canton. Veille gratuite, mise à jour toutes les 30 minutes.">
+<link rel="canonical" href="https://swissthreatwatch.ch/fr/">
+<link rel="alternate" hreflang="en" href="https://swissthreatwatch.ch/">
+<link rel="alternate" hreflang="fr" href="https://swissthreatwatch.ch/fr/">
+<link rel="alternate" hreflang="de" href="https://swissthreatwatch.ch/de/">
+<link rel="alternate" hreflang="it" href="https://swissthreatwatch.ch/it/">
+<link rel="alternate" hreflang="x-default" href="https://swissthreatwatch.ch/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Swiss Threat Watch">
+<meta property="og:title" content="Cyberattaques en Suisse, en direct | Swiss Threat Watch">
+<meta property="og:description" content="Cyberattaques, rançongiciels et hameçonnage en Suisse, par canton. Veille gratuite, mise à jour toutes les 30 minutes.">
+<meta property="og:url" content="https://swissthreatwatch.ch/fr/">
+<meta property="og:image" content="https://swissthreatwatch.ch/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0d12">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%230d1117%27/%3E%3Cpath d=%27M4 25 12.5 9l5 8.5 3-4.5L28 25z%27 fill=%27none%27 stroke=%27%232dd4bf%27 stroke-width=%272.6%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Swiss Threat Watch","url":"https://swissthreatwatch.ch/","description":"Cyber threat intelligence for Switzerland, updated every 30 minutes: incidents by canton, ransomware, AI-driven attacks, phishing, exposure and vulnerabilities.","inLanguage":"fr","isPartOf":{"@type":"WebSite","name":"The Threat Watch","url":"https://thethreatwatch.com/"}}</script>
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/style.css?v=202612301500">
+<link rel="stylesheet" href="/swiss.css?v=202701011400">
+<link rel="stylesheet" href="/center.css?v=cb292dc358"></head>
+<body>
+<header class="top">
+  <a class="brand" href="https://swissthreatwatch.ch/fr/" style="text-decoration:none">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 26 12.5 9l5 8.5 3-4.5L29 26z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 13.5l2.5-4.5 2.6 4.4-1.6 1.1-1-1.4-1.3 1.2z" fill="currentColor"/></svg>
+    <div><strong>Swiss Threat Watch</strong><span>Cybermenaces en Suisse</span></div>
+  </a>
+  <nav id="nav">
+    <a href="#overview">Aperçu</a>
+    <a href="#cantons">Carte</a>
+    <div class="dd"><button type="button">Attaques <span class="car">▾</span></button><div class="ddm"><a href="#attacks">Attaques</a><a href="#incidents">Incidents</a><a href="#breaches">Fuites de données</a><a href="#ai">Attaques avec IA</a><a href="#web">Attaques web et maliciels</a></div></div>
+    <div class="dd"><button type="button">Rançongiciels <span class="car">▾</span></button><div class="ddm"><a href="#ransomware">Rançongiciels</a><a href="#hit">Victime d’un rançongiciel ?</a><a href="#infostealers">Voleurs de données</a><a href="#phishing">Hameçonnage</a></div></div>
+    <div class="dd"><button type="button">Se protéger <span class="car">▾</span></button><div class="ddm"><a href="#check">Mes données ont-elles fuité ?</a><a href="/alerts.html">Mes alertes suisses</a><a href="#vulnerabilities">Alertes et correctifs</a><a href="#exposure">Exposition</a><a href="/cloud.html">Hébergement et cloud suisses</a><a href="#rules">Réglementation</a></div></div>
+    <div class="dd"><button type="button">Archives <span class="car">▾</span></button><div class="ddm"><a href="/register.html">Registre des attaques</a><a href="/brief/">Résumés hebdomadaires passés</a><a href="/retro/">Rétrospectives mensuelles</a></div></div>
+    <a href="/dashboard.html" class="navbtn dash">Tableau de bord</a>
+    <a href="/brief.html" class="navbtn">Résumé hebdo</a>
+    <a href="#subscribe">S’abonner</a>
+  </nav>
+  <div class="tright"><div class="dd lang"><button type="button" aria-label="Language">FR <span class="car">▾</span></button><div class="ddm"><a href="/" lang="en" hreflang="en">English</a><a href="/fr/" lang="fr" hreflang="fr" aria-current="true">Français</a><a href="/de/" lang="de" hreflang="de">Deutsch</a><a href="/it/" lang="it" hreflang="it">Italiano</a></div></div>
+  <button class="sbtn" id="sbtn" title="Tout rechercher (Ctrl+K)"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Rechercher</span><kbd>Ctrl K</kbd></button>
+  <button class="sbtn" id="wallbtn" title="Mode mural : plein écran, vues alternées toutes les 20 s (Esc pour quitter)"><svg viewBox="0 0 24 24" width="16" height="16"><rect x="3" y="4" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Mural</span></button>
+  <div class="pulse" id="pulse"><i></i><span>…</span></div></div>
+</header>
+<div class="ticker" id="ticker" aria-label="Derniers titres"><span class="tk-label">EN DIRECT</span><div class="tk-track"><div class="tk-move" id="tk-move"></div></div></div>
+<noscript><p style="padding:12px 20px">Sans JavaScript, les chiffres sont mis à jour quelques fois par jour ; les détails sont dans le <a href="/brief.html">résumé hebdomadaire</a>.</p></noscript>
+<main>
+  <section class="hero" id="overview">
+    <div class="hero-top">
+    <div>
+    <p class="eyebrow">Veille des menaces pour la Suisse · mise à jour toutes les 30 minutes</p>
+    <h1>Ce qui attaque <em>la Suisse</em>, en ce moment.</h1>
+    <p class="lede"><b>Toutes les cybermenaces en Suisse, au même endroit.</b> Mis à jour toutes les 30 minutes, chaque élément renvoie à sa source.</p>
+
+    <div class="hero-actions" style="margin-top:22px"><a class="btn" href="/dashboard.html">Ouvrir le tableau de bord →</a><a class="btn ghost" href="#check" style="border:1px solid #c98a1b;color:var(--text)">🔎 Mes données ont-elles fuité ? Vérifier</a><a class="btn ghost" href="/register.html">📒 Registre des attaques</a><a class="btn ghost" href="/brief.html">Résumé hebdo suisse</a><a class="btn ghost" href="#subscribe">✉ S’abonner par e-mail</a></div>
+    <div class="fam" style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0"><a href="https://thethreatwatch.com/" style="border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:12px;color:var(--muted);display:inline-flex;gap:7px;align-items:center"><i style="width:7px;height:7px;border-radius:50%;background:#e6edf3"></i>The Threat Watch</a><a href="https://exploitwatch.net/" style="border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:12px;color:var(--muted);display:inline-flex;gap:7px;align-items:center"><i style="width:7px;height:7px;border-radius:50%;background:#58a6ff"></i>ExploitWatch</a><a href="https://aithreatwatch.net/" style="border:1px solid var(--line);border-radius:99px;padding:4px 12px;font-size:12px;color:var(--muted);display:inline-flex;gap:7px;align-items:center"><i style="width:7px;height:7px;border-radius:50%;background:#a78bfa"></i>AI Threat Watch</a></div>
+    </div>
+    <aside class="now" id="now"></aside>
+    </div>
+    <div class="kpis" id="kpis"><!--kpi:ch--><div class="kpi"><div class="l">Incidents · 30 j</div><div class="v">66</div></div><div class="kpi"><div class="l">Alertes officielles · 30 j</div><div class="v">29</div></div><div class="kpi"><div class="l">Revendications · 30 j</div><div class="v">48</div></div><div class="kpi"><div class="l">Chiffres au</div><div class="v">31 Dec 2026</div></div><!--/kpi:ch--></div>
+  </section>
+
+  <section id="attacks">
+    <div class="sec-head">
+      <h2>Attaques en ce moment</h2>
+      <p>Les dernières cyberattaques contre des organisations suisses et les dernières attaques menées avec l’IA en Suisse, sur 14 jours.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card"><h3>Cyberattaques en Suisse</h3><div class="mini" id="att-ew"></div><p class="src"><a href="#incidents" onclick="KIND='incident';CANTON=null;LIM=12;renderFeed()">Tous les incidents suisses →</a></p></div>
+      <div class="card"><h3>Attaques avec IA en Suisse</h3><div class="mini" id="att-ai"></div><p class="src"><a href="#ai">L’IA en Suisse →</a></p></div>
+    </div>
+  </section>
+
+  <section id="cantons">
+    <div class="sec-head">
+      <h2>Cantons</h2>
+      <p>Chaque ville et organisation citée dans l’actualité cyber suisse, placée sur la carte et classée par canton ; une organisation est placée à son siège. Cliquez sur un canton pour voir ses actualités. Choisissez rançongiciels ou attaques web pour la vue nationale.</p>
+    </div>
+    <div class="filters">
+      <div class="seg" id="period"><button data-v="1">24 heures</button><button data-v="7" class="on">7 jours</button><button data-v="30">30 jours</button><button data-v="90">90 jours</button></div>
+      <div class="seg" id="metric"><button data-v="news" class="on">Actualités cyber</button><button data-v="inc">Attaques</button><button data-v="ai">Attaques avec IA</button><button data-v="rw">Rançongiciels</button><button data-v="cf">Attaques web</button></div>
+    </div>
+    <div class="grid-2 wide-left">
+      <div class="card"><div class="legend" id="cmap-legend" style="margin:0 0 10px"></div><div id="cmap"><div class="empty">Chargement…</div></div></div>
+      <div class="card table-wrap"><table id="ctable"></table></div>
+    </div>
+    <div class="card table-wrap" style="margin-top:16px"><h3 style="padding:14px 14px 10px;margin:0">Mois contre mois, canton par canton</h3><table id="cmonth"></table><p class="hint" style="padding:0 14px 14px;margin:10px 0 0">Affaires citant le canton. Les chiffres plus anciens peuvent être incomplets.</p></div>
+    <div class="card table-wrap" style="margin-top:16px"><h3 style="padding:14px 14px 10px;margin:0">Les 26 cantons : dernière publication et recherche police</h3><table id="call"></table><p class="hint" style="padding:0 14px 14px;margin:10px 0 0">Dernière affaire de nos données qui cite le canton. Le lien ouvre Google News pour la police cantonale et le cyber. Les nouvelles de police sont lues par des recherches de presse en allemand, français et italien ; cybercrimepolice.ch (police zurichoise) est lu directement.</p></div>
+  </section>
+
+  <section id="incidents">
+    <div class="sec-head">
+      <h2>Incidents et actualités</h2>
+      <p>Cyberattaques contre des organisations suisses, alertes des autorités et actualités cyber ; chaque affaire réunit tous les médias qui en ont parlé. Les informations sont reprises telles que publiées ; Swiss Threat Watch ne confirme pas les faits.</p>
+    </div>
+    <div class="filters">
+      <div class="seg" id="f-kind"><button data-v="incident" class="on">Incidents</button><button data-v="official">Alertes officielles</button><button data-v="ai">IA</button><button data-v="all">Toutes les actualités</button></div>
+      <span class="fchip" id="f-canton" hidden></span>
+    </div>
+    <div class="filters"><div class="seg" id="f-sector" style="flex-wrap:wrap"></div></div>
+    <div class="list" id="feed"></div>
+    <button class="more" id="feed-more" hidden></button>
+    <p class="src">Il manque un incident suisse ? <a href="mailto:contact@swissthreatwatch.ch?subject=Missing%20incident">Envoyez-nous le lien de l’article</a> : chaque signalement est vérifié à la main avant d’être ajouté.</p>
+    <div class="card" style="margin-top:16px">
+      <div class="row-head"><h3>Affaires cyber suisses par jour · 30 jours</h3></div>
+      <div id="chart-days" class="chart"></div>
+      <div class="legend"><span><i class="sq red"></i> incidents</span><span><i class="sq violet"></i> autres affaires cyber</span></div>
+    </div>
+  </section>
+
+  <section id="ai">
+    <div class="sec-head">
+      <h2>Attaques avec IA</h2>
+      <p>Affaires suisses d’attaques qui utilisent ou visent l’intelligence artificielle (arnaques par deepfake, hameçonnage écrit par IA, attaques d’outils et d’agents IA), et failles d’outils IA les plus susceptibles d’être exploitées. Couverture complète sur <a href="https://aithreatwatch.net/">AI Threat Watch</a>. Voir aussi les <a href="https://aithreatwatch.net/register.html#cases&amp;fc=CH">cas d’IA documentés avec des victimes en Suisse</a>, une liste à part qui n’est pas ajoutée aux chiffres d’ici. <span>Nouveau : qu’est-ce que</span> <a href="https://aithreatwatch.net/artex.html">ARTEX, l’outil d’attaque par IA, et comment se défendre →</a></p>
+    </div>
+    <div class="grid-2">
+      <div class="card"><h3>En Suisse</h3><div class="mini" id="ai-ch"></div></div>
+      <div class="card"><h3>Failles d’outils IA à corriger d’abord</h3><div class="mini" id="ai-cves"></div><p class="src"><a href="https://aithreatwatch.net/#cves">Toutes les failles IA →</a></p></div>
+    </div>
+  </section>
+
+  <section id="ransomware">
+    <div class="sec-head">
+      <h2>Rançongiciels en Suisse</h2>
+      <p>Ce que les groupes d’extorsion revendiquent sur leurs sites à propos d’organisations suisses. Une revendication est l’affirmation du groupe ; elle peut être exagérée ou fausse. Les organisations ne sont jamais nommées ici : seulement les volumes, les groupes et les secteurs.</p>
+    </div>
+    <div class="kpis small" id="rw-kpis" style="margin-bottom:16px"></div>
+    <div class="grid-2">
+      <div class="card"><h3>Revendications par semaine</h3><div id="chart-rw" class="chart"></div><p class="hint" id="rw-24h" hidden style="margin:10px 0 0"></p></div>
+      <div class="card"><div class="bars-2"><div><h4 style="margin-top:0">Groupes · 90 jours</h4><div id="rw-groups"></div></div><div><h4 style="margin-top:0">Secteurs · 90 jours</h4><div id="rw-sectors"></div></div></div></div>
+    </div>
+    <h3 style="margin:26px 0 12px">Groupes ayant visé la Suisse · 90 jours</h3>
+    <div class="gcards" id="groups"></div>
+    <div class="card" style="margin-top:16px"><h3>En savoir plus sur Ransomware.live</h3><p class="hint" style="margin:0 0 8px">Surveillance indépendante des sites de fuites, que nous utilisons comme source. Leurs pages, leurs données :</p><div class="chips static"><a class="chipl" href="https://www.ransomware.live/countrymap/CH" target="_blank" rel="noopener">Carte des victimes suisses</a><a class="chipl" href="https://www.ransomware.live/cyberattacks" target="_blank" rel="noopener">Cyberattaques dans la presse</a><a class="chipl" href="https://www.ransomware.live/nego" target="_blank" rel="noopener">Négociations de rançon</a><a class="chipl" href="https://www.ransomware.live/8k" target="_blank" rel="noopener">Déclarations SEC 8-K</a><a class="chipl" href="https://www.ransomware.live/groups" target="_blank" rel="noopener">Tous les groupes</a><a class="chipl" href="https://www.ransomware.live/countrymap" target="_blank" rel="noopener">Carte par pays</a><a class="chipl" href="https://map.ransomware.live/" target="_blank" rel="noopener">Carte des attaques</a></div></div>
+    <p class="src">Source : <a href="https://www.ransomware.live/">Ransomware.live</a> · <a href="https://www.ransomware.live/countrymap/CH" target="_blank" rel="noopener">Carte des victimes suisses sur Ransomware.live →</a> · comparaison mondiale et européenne sur <a href="https://exploitwatch.net/#ransomware">ExploitWatch</a></p>
+  </section>
+
+  <section id="hit">
+    <div class="sec-head">
+      <h2>Victime d’un rançongiciel ?</h2>
+      <p>Premiers gestes, outils gratuits pour identifier le rançongiciel et récupérer des fichiers, et recherche par nom de demande de rançon. Nous ne publions jamais le texte des demandes : elles contiennent les coordonnées des criminels.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card"><h3>Que faire en premier</h3><ol style="margin:0;padding-left:20px;line-height:1.7">
+        <li><b>Isolez</b> les ordinateurs infectés : débranchez le câble réseau et le Wi-Fi, mais ne les éteignez pas (des preuves restent en mémoire).</li>
+        <li><b>Ne payez pas et ne contactez pas</b> les attaquants avant d’avoir un avis professionnel.</li>
+        <li><b>Gardez</b> la demande de rançon et un fichier chiffré : ils identifient le rançongiciel.</li>
+        <li><b>Annoncez l’attaque.</b> En Suisse : <a href="https://www.report.ncsc.admin.ch/en/" target="_blank" rel="noopener">formulaire d’annonce de l’OFCS</a> et votre police cantonale (urgence 117). Transférez les e-mails d’hameçonnage à <a href="https://www.antiphishing.ch/" target="_blank" rel="noopener">antiphishing.ch</a>. Les infrastructures critiques doivent annoncer à l’OFCS les attaques qui remplissent les critères légaux dans les 24 heures après leur découverte.</li>
+        <li><b>Cherchez un déchiffreur gratuit</b> avant toute autre chose (liens ci-dessous).</li></ol>
+        <div class="chips static" style="margin-top:12px"><a class="chipl" href="https://www.nomoreransom.org/crypto-sheriff.php" target="_blank" rel="noopener">No More Ransom · déchiffreurs gratuits</a><a class="chipl" href="https://id-ransomware.malwarehunterteam.com/" target="_blank" rel="noopener">ID Ransomware · l’identifier</a><a class="chipl" href="https://www.ransomware.live/ransomnotes" target="_blank" rel="noopener">Demandes de rançon (Ransomware.live)</a></div></div>
+      <div class="card"><h3>Quel groupe utilise cette demande de rançon ?</h3><p class="hint" style="margin:0 0 10px">Tapez le nom du fichier trouvé (par exemple <code>README.txt</code> ou <code>RECOVER</code>).</p>
+        <input id="rn-q" type="search" placeholder="Nom du fichier de rançon…" autocomplete="off" style="width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font:14px var(--sans)">
+        <div class="mini" id="rn-res" style="margin-top:10px"></div>
+        <p class="src">Noms de fichiers de <a href="https://github.com/threatlabz/ransomware_notes" target="_blank" rel="noopener">Zscaler ThreatLabz ransomware_notes</a> (licence MIT) ; seuls les noms sont utilisés. Plusieurs groupes peuvent partager un nom : confirmez avec ID Ransomware.</p></div>
+    </div>
+  </section>
+
+  <section id="infostealers">
+    <div class="sec-head">
+      <h2>Voleurs de données</h2>
+      <p>Des maliciels qui volent discrètement les mots de passe enregistrés et les sessions du navigateur ; ces données volées sont l’une des portes d’entrée les plus courantes des groupes de rançongiciels en Suisse. Les familles actives cette semaine, les serveurs hébergés sur des sites suisses piratés (non nommés) et les dernières nouvelles.</p>
+    </div>
+    <div class="kpis small" id="is-kpis" style="margin-bottom:16px"></div>
+    <div class="grid-2">
+      <div class="card"><div class="bars-2"><div><h4 style="margin-top:0">Serveurs de commande · 7 jours</h4><div id="is-c2"></div></div><div><h4 style="margin-top:0">Nouveaux échantillons · 7 jours</h4><div id="is-smp"></div></div></div></div>
+      <div class="card"><h3>Dernières nouvelles suisses</h3><div class="mini" id="is-news"></div></div>
+    </div>
+    <p class="src">Sources : <a href="https://threatfox.abuse.ch/">abuse.ch ThreatFox</a> et <a href="https://bazaar.abuse.ch/">MalwareBazaar</a>, presse suisse.</p>
+  </section>
+
+  <section id="check">
+    <style>#check .ck{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}#check .ck a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);text-decoration:none}#check .ck a:hover,#check .ck a:focus-visible{border-color:var(--violet)}#check .ck b{display:block;font-size:14px;font-weight:600;line-height:1.35}#check .ck small{display:block;margin-top:3px;font-size:12.5px;color:var(--muted)}#check .ck a.main{background:var(--violet2);border-color:var(--violet2)}#check .ck a.main b,#check .ck a.main small{color:#fff}#check .ck a.main:hover{filter:brightness(1.1)}</style>
+    <div class="sec-head">
+      <h2>Mes données ont-elles fuité ?</h2>
+      <p>Vérifiez si votre adresse e-mail, votre mot de passe ou le domaine de votre entreprise figure dans une fuite connue. Contrôles gratuits par des services indépendants, sur leur propre site ; rien n’est envoyé d’ici. Aucun résultat ne prouve pas que rien n’a fuité.</p>
+    </div>
+    <div class="card"><h4 style="margin:0 0 8px">E-mail et mot de passe</h4><div class="ck"><a class="main" href="https://haveibeenpwned.com/" target="_blank" rel="noopener"><b>Vérifier une adresse e-mail</b><small>Have I Been Pwned ↗</small></a><a href="https://haveibeenpwned.com/Passwords" target="_blank" rel="noopener"><b>Vérifier un mot de passe</b><small>Pwned Passwords ↗</small></a><a href="https://haveibeenpwned.com/PwnedWebsites" target="_blank" rel="noopener"><b>Voir toutes les fuites connues</b><small>Have I Been Pwned ↗</small></a><a href="https://politie.nl/checkyourhack" target="_blank" rel="noopener"><b>Vérifier les données saisies par la police</b><small>Check your hack · police néerlandaise ↗</small></a><a href="https://ilc.hpi.de/" target="_blank" rel="noopener"><b>Deuxième contrôle d’une adresse e-mail</b><small>Identity Leak Checker · HPI, réponse par e-mail ↗</small></a><a href="https://monitor.mozilla.org/" target="_blank" rel="noopener"><b>Être averti des nouvelles fuites</b><small>Mozilla Monitor ↗</small></a></div><h4 style="margin:16px 0 8px">Entreprise</h4><div class="ck"><a href="https://www.hudsonrock.com/free-tools" target="_blank" rel="noopener"><b>Vérifier un domaine d’entreprise</b><small>Hudson Rock ↗</small></a><a href="https://haveibeenpwned.com/DomainSearch" target="_blank" rel="noopener"><b>Vérifier toutes les adresses de votre domaine</b><small>Have I Been Pwned · connexion nécessaire ↗</small></a><a href="https://www.ncsc.admin.ch/" target="_blank" rel="noopener"><b>Conseils pour les entreprises</b><small>OFCS ↗</small></a><a href="https://www.ibarry.ch/en/" target="_blank" rel="noopener"><b>Conseils et tests de sécurité suisses</b><small>iBarry ↗</small></a></div><h4 style="margin:16px 0 8px">Rançongiciels</h4><div class="ck"><a href="https://www.ransomware.live/search" target="_blank" rel="noopener"><b>Chercher une revendication</b><small>Ransomware.live ↗</small></a><a href="https://www.ransomlook.io/" target="_blank" rel="noopener"><b>Deuxième avis sur les revendications</b><small>RansomLook ↗</small></a></div></div>
+    <div class="card" id="leaked" style="margin-top:16px"><h3>Vos données ont fuité : que faire</h3>
+        <ol style="margin:0;padding-left:20px;line-height:1.7">
+        <li><b>Sachez ce qui a fuité.</b> Lisez l’avis de l’entreprise ou vérifiez la fuite avec les liens ci-dessus. Les bons gestes dépendent du type de données.</li>
+        <li><b>Mot de passe :</b> changez-le sur ce compte et partout où vous l’avez réutilisé. Utilisez un gestionnaire de mots de passe et activez la connexion en deux étapes ou une clé d’accès.</li>
+        <li><b>Si un maliciel l’a volé</b> (voleur de données) : n’utilisez plus l’ordinateur infecté. Depuis un appareil sain, changez tout de suite vos mots de passe, en commençant par votre e-mail, et fermez toutes les sessions. Nettoyez ou réinstallez l’ordinateur avant de le réutiliser.</li>
+        <li><b>Carte ou compte bancaire :</b> appelez votre banque, faites remplacer la carte et surveillez vos relevés.</li>
+        <li><b>Pièce d’identité :</b> demandez à l’autorité qui l’a délivrée que faire, et gardez une copie de l’avis de fuite au cas où quelqu’un utiliserait votre identité.</li>
+        <li><b>Attendez-vous à des arnaques ciblées.</b> Un appel ou un e-mail qui connaît vos vraies données n’est pas une preuve. Raccrochez et rappelez le numéro officiel.</li>
+        <li><b>Ne cherchez pas les fichiers volés</b> et ne payez personne qui promet d’effacer vos données : nul ne peut prouver qu’elles l’ont été.</li>
+        <li><b>Annoncez l’attaque.</b> <a href="https://www.report.ncsc.admin.ch/en/" target="_blank" rel="noopener">formulaire d’annonce de l’OFCS</a> (Office fédéral de la cybersécurité) : il donne une première évaluation et des mesures recommandées.</li>
+        <li><b>Si vos données sont utilisées :</b> déposez plainte auprès de votre police cantonale (<a href="https://www.suisse-epolice.ch/" target="_blank" rel="noopener">trouver un poste de police</a>). Urgence : 117. L’OFCS ne reçoit pas les plaintes pénales.</li></ol>
+        <p class="src">Organisations : une fuite qui présente probablement un risque élevé pour des personnes doit être annoncée au <a href="https://databreach.edoeb.admin.ch/report" target="_blank" rel="noopener">PFPDT</a>. Les exploitants d’infrastructures critiques doivent annoncer à l’OFCS les cyberattaques qui remplissent les critères légaux dans les 24 heures après leur découverte. Guide de l’OFCS : <a href="https://www.ncsc.admin.ch/ncsc/en/home/infos-fuer/infos-behoerden/vorfall-was-nun/datenabfluss.html" target="_blank" rel="noopener">Une fuite de données, et après ?</a></p></div>
+  </section>
+
+  <section id="breaches">
+    <div class="sec-head">
+      <h2>Organisations suisses dont des données ont fuité</h2>
+      <p>Qui a été touché, combien de comptes et quelles données. Êtes-vous client ou employé de l’une d’elles ? <a href="#check"><b>Vérifiez votre adresse e-mail</b></a> et lisez <a href="#leaked"><b>que faire, avec les contacts suisses</b></a>.</p>
+    </div>
+    <div class="card table-wrap" style="border-top:3px solid #f59e0b"><table id="br-table"></table></div>
+    <p class="src">Source : <a href="https://haveibeenpwned.com/">Have I Been Pwned</a> (CC BY 4.0). Les nombres sont des comptes enregistrés, pas des victimes vérifiées. Toutes les années ; liste incomplète, beaucoup de fuites suisses n’y figurent jamais. <a href="/methodology.html#breaches">Quand une organisation compte comme suisse</a>. Liste mondiale : <a href="https://exploitwatch.net/#breaches">ExploitWatch</a>.</p>
+  </section>
+
+  <section id="phishing">
+    <div class="sec-head">
+      <h2>Hameçonnage visant des marques suisses</h2>
+      <p>Domaines imitant des marques suisses (La Poste, PostFinance, CFF, Swisscom, banques et services publics) : adresses signalées par des flux publics et nouveaux certificats TLS, souvent visibles des jours avant le premier e-mail. Les domaines sont rendus inactifs ; un certificat est une piste, pas une preuve d’intention malveillante.</p>
+    </div>
+    <div class="grid-2 wide-left">
+      <div class="card table-wrap"><table id="ph-table"></table></div>
+      <div class="card"><h3>Par marque</h3><div id="ph-brands"></div><p class="src">Sources : <a href="https://openphish.com/">OpenPhish</a>, <a href="https://github.com/mitchellkrogza/Phishing.Database">Phishing.Database</a>, <a href="https://crt.sh/">crt.sh</a></p></div>
+    </div>
+  </section>
+
+  <section id="exposure">
+    <div class="sec-head">
+      <h2>Exposition sur Internet en Suisse</h2>
+      <p>Serveurs suisses exposant des produits d’accès à distance et de périmètre, portes d’entrée fréquentes des rançongiciels. Chiffres issus de scans d’Internet, mis à jour chaque jour. Totaux seulement, aucune adresse IP.</p>
+    </div>
+    <div class="card table-wrap"><table id="ex-table"></table></div>
+    <p class="src">Source : <a href="https://www.shodan.io/">Shodan</a></p>
+  </section>
+
+  <section id="vulnerabilities">
+    <div class="sec-head">
+      <h2>Alertes et correctifs</h2>
+      <p>Alertes des autorités suisses (OFCS, polices cantonales, administrations fédérale et cantonales) et failles déjà exploitées que les organisations suisses devraient corriger d’abord. CVSS = gravité (0–10) · EPSS = probabilité d’exploitation dans les 30 prochains jours.</p>
+    </div>
+    <div class="grid-2">
+      <div class="card"><h3>Alertes des autorités suisses</h3><div class="mini" id="warn"></div><p class="src"><a href="https://www.ncsc.admin.ch/" target="_blank" rel="noopener">OFCS →</a></p></div>
+      <div class="card"><h3>Failles exploitées à corriger d’abord</h3><div class="mini" id="kev"></div><p class="src"><a href="https://exploitwatch.net/#vulnerabilities">Mes produits et toutes les failles sur ExploitWatch →</a></p></div>
+    </div>
+  </section>
+
+  <section id="web">
+    <div class="sec-head">
+      <h2>Attaques web et maliciels</h2>
+      <p>Part des attaques web bloquées dans le monde qui visent la Suisse (Cloudflare Radar), et infrastructures de maliciels vues sur des domaines suisses (abuse.ch ThreatFox).</p>
+    </div>
+    <div class="grid-2">
+      <div class="card"><h3>Attaques web contre les sites suisses</h3><p class="big" id="cf-big"></p><div class="seg sm" id="cf-days"><button data-v="30" class="on">30 jours</button><button data-v="90">90 jours</button></div><div id="chart-cf" class="chart"></div><p class="legend" style="flex-wrap:wrap"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--violet2)"></i> <span>Part par jour</span></span><span><i style="display:inline-block;width:16px;border-top:2px dashed var(--muted);margin-right:5px;vertical-align:middle"></i> <span>niveau normal (médiane, 90 jours)</span></span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--amber)"></i> <span>inhabituel : plus du double du niveau normal</span></span></p><p class="desc" id="cf-odd" style="margin:6px 0 0;font-size:13px"></p><p class="src">Source : <a href="https://radar.cloudflare.com/" target="_blank" rel="noopener">Cloudflare Radar</a><span>, licence</span> <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>. Une part ne dit rien du nombre d’attaques, seulement comment la Suisse se situe par rapport au reste du monde.</p></div>
+      <div class="card"><h3>Maliciels sur des domaines suisses · 7 jours</h3><p class="big" id="tf-big"></p><div id="tf-fam"></div><p class="src">Source : <a href="https://threatfox.abuse.ch/">abuse.ch ThreatFox</a>. Les sites piratés ne sont pas nommés.</p></div>
+    </div>
+  </section>
+  <section id="rules">
+    <div class="sec-head">
+      <h2>Réglementation : qui doit annoncer quoi</h2>
+      <p>Les principales obligations d’annonce en Suisse après un cyberincident. Un simple repère, pas un avis juridique : le texte officiel fait foi.</p>
+    </div>
+    <div class="card table-wrap"><table>
+      <thead><tr><th>Qui</th><th>Quoi annoncer</th><th>À qui · délai</th><th>Source officielle</th></tr></thead>
+      <tbody>
+        <tr><td><b>Exploitants d’infrastructures critiques</b></td><td class="desc">Cyberattaques visées par la loi sur la sécurité de l’information (en vigueur depuis le 1er avril 2025). Amendes jusqu’à 100 000 CHF depuis le 1er octobre 2025.</td><td class="desc">OFCS · dans les 24 heures après la découverte, complétée dans les 14 jours</td><td><a href="https://www.bacs.admin.ch/en/faq-reporting-obligation" target="_blank" rel="noopener">FAQ de l’OFCS →</a></td></tr>
+        <tr><td><b>Toute personne qui traite des données personnelles</b> (responsables du traitement)</td><td class="desc">Violations de la sécurité des données entraînant probablement un risque élevé pour les personnes concernées (nLPD, art. 24).</td><td class="desc">PFPDT · dans les meilleurs délais ; informer les personnes concernées si leur protection l’exige</td><td><a href="https://www.edoeb.admin.ch/en/guidelines-data-breach" target="_blank" rel="noopener">Guide du PFPDT →</a></td></tr>
+        <tr><td><b>Banques, assurances et autres établissements surveillés par la FINMA</b></td><td class="desc">Cyberattaques contre des fonctions critiques (communications FINMA 05/2020 et 03/2024).</td><td class="desc">FINMA · première annonce dans les 24 heures, rapport complet dans les 72 heures, en jours ouvrables bancaires (attaques graves : 24 heures même en dehors)</td><td><a href="https://www.finma.ch/en/news/2024/06/20240607-mm-am-cyberrisiken/" target="_blank" rel="noopener">FINMA →</a><br><a href="https://www.grantthornton.ch/en/insights/cyber-attacks-finma/" target="_blank" rel="noopener">Jours ouvrables : Grant Thornton →</a></td></tr>
+        <tr><td><b>Tous les autres</b></td><td class="desc">Pas d’obligation générale. Annoncer aide à avertir les autres.</td><td class="desc">OFCS · volontaire</td><td><a href="https://www.report.ncsc.admin.ch/en/" target="_blank" rel="noopener">Annoncer à l’OFCS →</a></td></tr>
+      </tbody>
+    </table></div>
+    <p class="src"><b>À venir :</b> le 25 septembre 2026, le Conseil fédéral a demandé un projet de loi sur la cybersécurité, à mettre en consultation d’ici juin 2027 ; l’obligation d’annoncer doit y être transférée. <a href="https://www.bacs.admin.ch/en/26-cybersicherheitsgesetz-en" target="_blank" rel="noopener">Communiqué officiel →</a></p>
+    <div class="grid-2" style="margin-top:16px">
+      <div class="card"><h3>Calendrier</h3><ul class="list">
+        <li><b>1er sept. 2023</b> · nouvelle loi (LPD) et ordonnance (OPDo) sur la protection des données en vigueur</li>
+        <li><b>17 oct. 2024</b> · délai de l’UE pour transposer NIS2 en droit national</li>
+        <li><b>1er avril 2025</b> · obligation suisse d’annoncer pour les infrastructures critiques en vigueur</li>
+        <li><b>1er oct. 2025</b> · amendes en cas de non-annonce</li>
+        <li><b>11 sept. 2026</b> · règlement européen sur la cyberrésilience : les fabricants doivent notifier</li>
+        <li><b>Juin 2027</b> · projet de loi suisse sur la cybersécurité attendu en consultation</li>
+        <li><b>11 déc. 2027</b> · principales obligations du règlement sur la cyberrésilience applicables</li>
+      </ul></div>
+      <div class="card"><h3>Règles de l’UE qui peuvent toucher des entreprises suisses</h3>
+        <p><b>NIS2.</b> Ce n’est pas du droit suisse. Elle peut concerner une entreprise suisse qui fournit des services visés dans l’UE, et des clients européens peuvent l’exiger de leurs fournisseurs. <a href="https://digital-strategy.ec.europa.eu/en/policies/nis2-directive" target="_blank" rel="noopener">Commission européenne →</a></p>
+        <p><b>Cyber Resilience Act.</b> Les fabricants de produits numériques vendus dans l’UE doivent notifier les failles activement exploitées et les incidents graves. <a href="https://digital-strategy.ec.europa.eu/en/policies/cra-reporting" target="_blank" rel="noopener">Commission européenne →</a></p>
+        <h3>Une annonce au PFPDT contient</h3>
+        <p>Nature de la violation, moment et durée, données et personnes concernées, conséquences et risques, mesures prises, personne de contact (OPDo, art. 15). Les détails manquants peuvent suivre. Documentez la violation et gardez ce dossier au moins deux ans.</p>
+        <p class="src">Contacts officiels : <a href="https://www.ncsc.admin.ch/" target="_blank" rel="noopener">OFCS</a> · <a href="https://www.govcert.ch/" target="_blank" rel="noopener">GovCERT.ch</a> · <a href="https://www.edoeb.admin.ch/" target="_blank" rel="noopener">PFPDT</a> · <a href="https://www.finma.ch/" target="_blank" rel="noopener">FINMA</a></p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px" id="ofcs-card" hidden><h3>Attaques annoncées à l’OFCS selon l’obligation légale · par mois</h3>
+      <p class="hint" id="ofcs-sum" style="margin:0 0 8px"></p><div id="chart-ofcs" class="chart"></div><div id="ofcs-types" style="margin-top:12px"></div>
+      <p class="src">Chiffres officiels de l’Office fédéral de la cybersécurité (OFCS) : chaque cyberattaque que les exploitants d’infrastructures critiques ont dû annoncer. Beaucoup n’arrivent jamais dans la presse. <span id="ofcs-when"></span> <a href="https://www.bacs.admin.ch/en/statistics-reporting-obligation" target="_blank" rel="noopener">Statistiques officielles →</a></p></div>
+    <div class="card" style="margin-top:16px"><h3>Infrastructures critiques · derniers incidents, 30 jours</h3><div class="mini" id="infra-list"></div><p class="src">Affaires liées à l’énergie, à l’eau, aux transports et aux télécoms, reconnues d’après leur titre et leur résumé. <a href="#incidents" onclick="KIND='all';CANTON=null;SECTOR='infra';LIM=12;renderFeed()">Toutes →</a></p></div>
+    <div class="card" style="margin-top:16px"><h3>Qui contacter</h3><ul class="list"><li><a href="https://www.report.ncsc.admin.ch/en/" target="_blank" rel="noopener"><b>OFCS</b></a> · annoncer un cyberincident</li><li><a href="https://www.antiphishing.ch/" target="_blank" rel="noopener"><b>antiphishing.ch</b></a> · transmettre un message ou une page d’hameçonnage</li><li><a href="https://www.cybercrimepolice.ch/" target="_blank" rel="noopener"><b>Cybercrimepolice.ch</b></a> · arnaques actuelles, par la police cantonale zurichoise</li><li><a href="https://databreach.edoeb.admin.ch/report" target="_blank" rel="noopener"><b>PFPDT</b></a> · annoncer une violation de la protection des données</li><li><a href="https://www.skppsc.ch/" target="_blank" rel="noopener"><b>Prévention suisse de la criminalité</b></a> · conseils de prévention pour tous</li></ul><p class="src">Pour déposer plainte, adressez-vous à votre police cantonale.</p></div>
+  </section>
+
+  <section id="subscribe">
+    <div class="sec-head">
+      <h2>Recevoir le résumé hebdomadaire par e-mail</h2>
+      <p>Gratuit, un e-mail par semaine, désinscription en un clic. Les attaques, revendications de rançongiciels, hameçonnages et alertes officielles qui concernent la Suisse. Le résumé est en anglais.</p>
+    </div>
+    <div class="card">
+      <form class="nl" id="nlf"><div class="nl-ch" style="justify-content:center;text-align:center"><input type="hidden" name="w" value="exploitwatch"><span><b>Swiss Threat Watch</b> · chaque semaine · attaques, rançongiciels, hameçonnage et alertes en Suisse</span></div><input type="email" name="email" placeholder="vous@entreprise.ch" required aria-label="Adresse e-mail"><button type="submit">S’abonner</button></form>
+      <div class="nl-ok" id="nlok" hidden>Presque fini : ouvrez votre boîte e-mail et confirmez chaque abonnement.</div>
+      <p class="src">Envoyé avec Buttondown · voir notre <a href="/privacy.html">politique de confidentialité</a></p>
+      <p class="src"><b>Seulement ce qui vous concerne :</b> choisissez votre canton, votre secteur, vos technologies et les types de menaces, et suivez-les par RSS, sans adresse e-mail. <a href="/alerts.html">Configurer mes alertes suisses →</a></p>
+    </div>
+  </section>
+<section id="about-data" style="border:1px solid var(--line);border-radius:14px;background:var(--panel);padding:18px 22px;margin:34px 0 26px">
+<h2 style="font-size:18px;margin:0 0 8px">À propos de nos données</h2>
+<p style="margin:0 0 8px;font-size:14px;line-height:1.6;color:var(--muted)"><b>D’où elles viennent.</b> Uniquement des sources publiques : organismes officiels (OFCS, polices cantonales, CISA, NIST NVD), organisations de sécurité (Ransomware.live, abuse.ch, Cloudflare Radar, Shodan) et presse. Chaque élément renvoie à sa source d’origine.</p>
+<p style="margin:0 0 8px;font-size:14px;line-height:1.6;color:var(--muted)"><b>Ce qui peut être faux.</b> La collecte et le tri sont automatiques. Un élément peut manquer, arriver en retard, être compté deux fois ou être mal classé. Les totaux peuvent aussi différer entre nos sites : ils ne se mettent pas à jour à la même minute, et deux vues peuvent couvrir une période ou un périmètre différents.</p>
+<p style="margin:0;font-size:14px;line-height:1.6;color:var(--muted)"><b>Ce que nous faisons.</b> Nous vérifions les données chaque jour et corrigeons les erreurs confirmées le plus vite possible. Vous voyez une erreur ? <a href="mailto:contact@swissthreatwatch.ch?subject=Correction%20Swiss%20Threat%20Watch">Dites-le-nous</a>. Comment nous comptons : <a href="/methodology.html">méthodologie</a>.</p>
+</section>
+</main>
+<footer class="ff">
+  <div class="fcols">
+<div class="fc"><h2>Attaques</h2><ul><li><a href="/register.html">Registre des attaques</a></li><li><a href="#incidents">Incidents</a></li><li><a href="#cantons">Carte par canton</a></li><li><a href="#ransomware">Rançongiciels</a></li><li><a href="#breaches">Fuites de données</a></li></ul></div>
+<div class="fc"><h2>Failles</h2><ul><li><a href="#vulnerabilities">Alertes et correctifs</a></li><li><a href="#exposure">Exposition</a></li><li><a href="/cloud.html">Hébergement et cloud suisses</a></li></ul></div>
+<div class="fc"><h2>Outils et données</h2><ul><li><a href="/dashboard.html">Tableau de bord</a></li><li><a href="/alerts.html">Mes alertes suisses</a></li><li><a href="#check">Mes données ont-elles fuité ?</a></li><li><a href="#hit">Victime d’un rançongiciel ?</a></li></ul></div>
+<div class="fc"><h2>Lire</h2><ul><li><a href="/brief.html">Cette semaine</a></li><li><a href="/brief/">Résumés hebdomadaires</a></li><li><a href="/retro/">Rétrospectives mensuelles</a></li><li><a href="#rules">Réglementation</a></li></ul></div>
+<div class="fc"><h2>À propos</h2><ul><li><a href="/methodology.html">Méthodologie</a></li><li><a href="https://thethreatwatch.com/about.html">À propos</a></li><li><a href="/changelog.html">Journal des versions</a></li><li><a href="mailto:contact@swissthreatwatch.ch?subject=Swiss%20Threat%20Watch%20%E2%80%94%20error%20report">Signaler une erreur</a></li><li><a href="https://thethreatwatch.com/sponsors.html">Partenaires et soutiens</a></li></ul></div>
+  </div>
+  <div class="fend">
+  <span data-ref="our-sites" style="font-weight:600">Nos sites : <a href="https://thethreatwatch.com/">The Threat Watch</a> · <a href="https://exploitwatch.net/">ExploitWatch</a> · <a href="https://aithreatwatch.net/">AI Threat Watch</a> · <a href="https://swissthreatwatch.ch/">Swiss Threat Watch</a> · <a href="https://cyberlabx.ch/">CyberLabX</a> · <a href="https://thethreatwatch.com/child-online-safety/">🛡 Protection des enfants en ligne</a></span>
+  <span class="fsoc"><a aria-label="Suivre The Threat Watch sur X" href="https://x.com/TheThreatWatch" target="_blank" rel="noopener me" style="display:inline-block;padding:3px 10px;border:1px solid currentColor;border-radius:999px;text-decoration:none;font-weight:600">𝕏 Suivre</a> <a aria-label="The Threat Watch sur LinkedIn" href="https://www.linkedin.com/company/147140078/" target="_blank" rel="noopener me" style="display:inline-block;padding:3px 10px;border:1px solid currentColor;border-radius:999px;text-decoration:none;font-weight:600">in Suivre</a> <a aria-label="The Threat Watch sur Mastodon" href="https://mastodon.social/@thethreatwatch" target="_blank" rel="noopener me" style="display:inline-block;padding:3px 10px;border:1px solid currentColor;border-radius:999px;text-decoration:none;font-weight:600">Mastodon</a> <a aria-label="The Threat Watch sur Bluesky" href="https://bsky.app/profile/thethreatwatch.bsky.social" target="_blank" rel="noopener me" style="display:inline-block;padding:3px 10px;border:1px solid currentColor;border-radius:999px;text-decoration:none;font-weight:600">Bluesky</a> <a class="bmc" href="https://buymeacoffee.com/thethreatwatch" target="_blank" rel="noopener" style="display:inline-block;padding:3px 10px;border:1px solid currentColor;border-radius:999px;text-decoration:none;font-weight:600">🍕 Nous soutenir · aide à payer l’hébergement</a></span>
+  <span style="display:none" data-ref="ttw-ch">ttw-ch-swissthreatwatch</span><span>Swiss Threat Watch · <a href="mailto:contact@swissthreatwatch.ch">contact@swissthreatwatch.ch</a></span>
+  <span><a href="/privacy.html">Confidentialité et avertissement</a> · <a href="/privacy.html#terms">Conditions d’utilisation</a> · Titres © leurs éditeurs · Sans cookies, comptage anonyme des visites</span>
+  <p class="srcnote">Le contenu est collecté automatiquement à partir de sources publiques et dépend de leur exactitude et de leur disponibilité ; vérifiez toujours la source d’origine avant d’agir. Ce produit utilise l’API de la NVD mais n’est ni approuvé ni certifié par la NVD.</p>
+  </div>
+</footer>
+<dialog id="sdlg"><input id="sq" type="search" placeholder="Chercher actualités, cantons, CVE, groupes de rançongiciels, hameçonnage…" autocomplete="off"><div id="sres"></div><p class="hint" style="margin:10px 0 0">↑ ↓ pour se déplacer · Entrée pour ouvrir · Esc pour fermer</p></dialog>
+<dialog id="gdlg"><div id="gdlg-body"></div><form method="dialog"><button class="more">Fermer</button></form></dialog>
+<button id="totop" aria-label="Haut de page" title="Haut de page">↑</button>
+<script src="/lang.js?v=02ee28213b"></script><script src="/guides.js?v=202701011200"></script><script src="/app.js?v=202701011400"></script>
+<script data-goatcounter="https://thethreatwatch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="/xmas.js?v=202612302030" defer></script><style>.landed{outline:2px solid #f59e0b;outline-offset:14px;border-radius:8px}</style>
+<script>
+/* lien direct vers une rubrique : la page se remplit après l'arrivée et repousse la rubrique ; on y reste calé tant que le visiteur n'a pas bougé */
+(() => {
+  if (/[?&](story|cve|stack|country)=/.test(location.search)) return;
+  let until = 0, el = null;
+  const jump = () => { if (el && !el.hidden && Date.now() < until) el.scrollIntoView({behavior: 'instant', block: 'start'}); };
+  const start = ms => {
+    let id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    el = id && document.getElementById(id); if (!el) return;
+    until = Date.now() + ms;
+    if (el.matches('section,.card')) { const t = el; t.classList.add('landed'); setTimeout(() => t.classList.remove('landed'), ms + 1500); }
+  };
+  const stop = () => { until = 0; };
+  ['wheel', 'touchstart', 'mousedown', 'keydown'].forEach(e => addEventListener(e, stop, {passive: true}));
+  start(8000); jump();
+  if (el) { try { history.scrollRestoration = 'manual'; } catch (e) {} const iv = setInterval(() => { jump(); if (Date.now() >= until) clearInterval(iv); }, 300); }
+  if (window.ResizeObserver) new ResizeObserver(jump).observe(document.body);
+  addEventListener('load', jump);
+  addEventListener('hashchange', () => { start(2500); setTimeout(jump, 900); });
+})();
+</script>
+<script src="/totop.js" defer></script></body>
+</html>

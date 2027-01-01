@@ -9,6 +9,11 @@
 <title>Cyberattacks in Switzerland, Live | Swiss Threat Watch</title>
 <meta name="description" content="Cyberattacks, ransomware and phishing hitting Switzerland, by canton. Free live threat intelligence, updated every 30 minutes.">
 <link rel="canonical" href="https://swissthreatwatch.ch/">
+<link rel="alternate" hreflang="en" href="https://swissthreatwatch.ch/">
+<link rel="alternate" hreflang="fr" href="https://swissthreatwatch.ch/fr/">
+<link rel="alternate" hreflang="de" href="https://swissthreatwatch.ch/de/">
+<link rel="alternate" hreflang="it" href="https://swissthreatwatch.ch/it/">
+<link rel="alternate" hreflang="x-default" href="https://swissthreatwatch.ch/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Swiss Threat Watch">
 <meta property="og:title" content="Swiss Threat Watch · Cyber threats in Switzerland">
@@ -22,8 +27,8 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Swiss Threat Watch","url":"https://swissthreatwatch.ch/","description":"Cyber threat intelligence for Switzerland, updated every 30 minutes: incidents by canton, ransomware, AI-driven attacks, phishing, exposure and vulnerabilities.","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"The Threat Watch","url":"https://thethreatwatch.com/"}}</script>
 <link rel="stylesheet" href="/fonts/fonts.css">
 <link rel="stylesheet" href="style.css?v=202612301500">
-<link rel="stylesheet" href="swiss.css?v=202612241830">
-<link rel="stylesheet" href="/center.css?v=648ec69c25"></head>
+<link rel="stylesheet" href="swiss.css?v=202701011400">
+<link rel="stylesheet" href="/center.css?v=cb292dc358"></head>
 <body>
 <header class="top">
   <a class="brand" href="https://swissthreatwatch.ch/" style="text-decoration:none">
@@ -41,7 +46,8 @@
     <a href="brief.html" class="navbtn">Weekly brief</a>
     <a href="#subscribe">Subscribe</a>
   </nav>
-  <div class="tright"><button class="sbtn" id="sbtn" title="Search everything (Ctrl+K)"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+  <div class="tright"><div class="dd lang"><button type="button" aria-label="Language">EN <span class="car">▾</span></button><div class="ddm"><a href="/" lang="en" hreflang="en" aria-current="true">English</a><a href="/fr/" lang="fr" hreflang="fr">Français</a><a href="/de/" lang="de" hreflang="de">Deutsch</a><a href="/it/" lang="it" hreflang="it">Italiano</a></div></div>
+  <button class="sbtn" id="sbtn" title="Search everything (Ctrl+K)"><svg viewBox="0 0 24 24" width="16" height="16"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
   <button class="sbtn" id="wallbtn" title="Wall mode: full screen, views rotate every 20 s (Esc to exit)"><svg viewBox="0 0 24 24" width="16" height="16"><rect x="3" y="4" width="18" height="12" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 20h8M12 16v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Wall</span></button>
   <div class="pulse" id="pulse"><i></i><span>…</span></div></div>
 </header>
@@ -87,7 +93,7 @@
       <div class="card"><div class="legend" id="cmap-legend" style="margin:0 0 10px"></div><div id="cmap"><div class="empty">Loading…</div></div></div>
       <div class="card table-wrap"><table id="ctable"></table></div>
     </div>
-    <div class="card table-wrap" style="margin-top:16px"><h3 style="padding:14px 14px 10px;margin:0">Month against month, canton by canton</h3><table id="cmonth"></table><p class="hint" style="padding:0 14px 14px;margin:10px 0 0">Stories naming the canton. History starts when collection started, so older figures can be incomplete.</p></div>
+    <div class="card table-wrap" style="margin-top:16px"><h3 style="padding:14px 14px 10px;margin:0">Month against month, canton by canton</h3><table id="cmonth"></table><p class="hint" style="padding:0 14px 14px;margin:10px 0 0">Stories naming the canton. Older figures can be incomplete.</p></div>
     <div class="card table-wrap" style="margin-top:16px"><h3 style="padding:14px 14px 10px;margin:0">All 26 cantons: last publication and police search</h3><table id="call"></table><p class="hint" style="padding:0 14px 14px;margin:10px 0 0">Last story in our data that names the canton. The search link opens Google News for the cantonal police and cyber. Police news is read through press searches in German, French and Italian; cybercrimepolice.ch (Zurich police) is read directly.</p></div>
   </section>
 
@@ -114,7 +120,7 @@
   <section id="ai">
     <div class="sec-head">
       <h2>AI-driven attacks</h2>
-      <p>Swiss stories about attacks that use or target artificial intelligence (deepfake fraud, AI-written phishing, attacks on AI tools and agents), and the flaws in AI tools most likely to be exploited. Full coverage on <a href="https://aithreatwatch.net/">AI Threat Watch</a>. See also the <a href="https://aithreatwatch.net/register.html#cases&amp;fc=CH">documented AI cases with victims in Switzerland</a>, a separate list that is not added to the numbers here.</p>
+      <p>Swiss stories about attacks that use or target artificial intelligence (deepfake fraud, AI-written phishing, attacks on AI tools and agents), and the flaws in AI tools most likely to be exploited. Full coverage on <a href="https://aithreatwatch.net/">AI Threat Watch</a>. See also the <a href="https://aithreatwatch.net/register.html#cases&amp;fc=CH">documented AI cases with victims in Switzerland</a>, a separate list that is not added to the numbers here. <span>New: what is</span> <a href="https://aithreatwatch.net/artex.html">ARTEX, the AI attack framework, and how to defend yourself →</a></p>
     </div>
     <div class="grid-2">
       <div class="card"><h3>In Switzerland</h3><div class="mini" id="ai-ch"></div></div>
@@ -238,14 +244,14 @@
       <p>Share of the world’s mitigated web attacks aimed at Switzerland (Cloudflare Radar), and malware infrastructure seen on Swiss domains (abuse.ch ThreatFox).</p>
     </div>
     <div class="grid-2">
-      <div class="card"><h3>Switzerland’s share of web attacks · daily</h3><p class="big" id="cf-big"></p><div id="chart-cf" class="chart"></div></div>
+      <div class="card"><h3>Web attacks on Swiss sites</h3><p class="big" id="cf-big"></p><div class="seg sm" id="cf-days"><button data-v="30" class="on">30 days</button><button data-v="90">90 days</button></div><div id="chart-cf" class="chart"></div><p class="legend" style="flex-wrap:wrap"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--violet2)"></i> <span>Share per day</span></span><span><i style="display:inline-block;width:16px;border-top:2px dashed var(--muted);margin-right:5px;vertical-align:middle"></i> <span>usual level (median, 90 days)</span></span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;background:var(--amber)"></i> <span>unusual: more than twice the usual level</span></span></p><p class="desc" id="cf-odd" style="margin:6px 0 0;font-size:13px"></p><p class="src">Source: <a href="https://radar.cloudflare.com/" target="_blank" rel="noopener">Cloudflare Radar</a><span>, licence</span> <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a>. A share says nothing about the number of attacks, only how Switzerland compares with the rest of the world.</p></div>
       <div class="card"><h3>Malware on Swiss domains · 7 days</h3><p class="big" id="tf-big"></p><div id="tf-fam"></div><p class="src">Source: <a href="https://threatfox.abuse.ch/">abuse.ch ThreatFox</a>. Compromised sites are not named.</p></div>
     </div>
   </section>
   <section id="rules">
     <div class="sec-head">
       <h2>Regulation: who must report what</h2>
-      <p>The main Swiss reporting duties after a cyber incident, last checked on 22 December 2026. A short orientation, not legal advice: the official text applies.</p>
+      <p>The main Swiss reporting duties after a cyber incident. A short orientation, not legal advice: the official text applies.</p>
     </div>
     <div class="card table-wrap"><table>
       <thead><tr><th>Who</th><th>What to report</th><th>To whom · deadline</th><th>Official source</th></tr></thead>
@@ -307,7 +313,7 @@
 <div class="fc"><h2>Vulnerabilities</h2><ul><li><a href="#vulnerabilities">Warnings &amp; patches</a></li><li><a href="#exposure">Exposure</a></li><li><a href="cloud.html">Swiss hosting and cloud</a></li></ul></div>
 <div class="fc"><h2>Tools and data</h2><ul><li><a href="dashboard.html">Dashboard</a></li><li><a href="alerts.html">My Swiss alerts</a></li><li><a href="#check">Was my data leaked?</a></li><li><a href="#hit">Hit by ransomware?</a></li></ul></div>
 <div class="fc"><h2>Read</h2><ul><li><a href="brief.html">This week</a></li><li><a href="brief/">Weekly briefs</a></li><li><a href="retro/">Monthly retrospectives</a></li><li><a href="#rules">Regulation</a></li></ul></div>
-<div class="fc"><h2>About</h2><ul><li><a href="methodology.html">Methodology</a></li><li><a href="https://thethreatwatch.com/about.html">About</a></li><li><a href="https://thethreatwatch.com/changelog.html">What's new</a></li><li><a href="mailto:contact@swissthreatwatch.ch?subject=Correction%20Swiss%20Threat%20Watch">Report an error</a></li><li><a href="https://thethreatwatch.com/sponsors.html">Partners &amp; Supporters</a></li></ul></div>
+<div class="fc"><h2>About</h2><ul><li><a href="methodology.html">Methodology</a></li><li><a href="https://thethreatwatch.com/about.html">About</a></li><li><a href="changelog.html">Changelog</a></li><li><a href="mailto:contact@swissthreatwatch.ch?subject=Swiss%20Threat%20Watch%20%E2%80%94%20error%20report">Report an error</a></li><li><a href="https://thethreatwatch.com/sponsors.html">Partners &amp; Supporters</a></li></ul></div>
   </div>
   <div class="fend">
   <span data-ref="our-sites" style="font-weight:600">Our sites: <a href="https://thethreatwatch.com/">The Threat Watch</a> · <a href="https://exploitwatch.net/">ExploitWatch</a> · <a href="https://aithreatwatch.net/">AI Threat Watch</a> · <a href="https://swissthreatwatch.ch/">Swiss Threat Watch</a> · <a href="https://cyberlabx.ch/">CyberLabX</a> · <a href="https://thethreatwatch.com/child-online-safety/">🛡 Child Online Safety</a></span>
@@ -320,7 +326,7 @@
 <dialog id="sdlg"><input id="sq" type="search" placeholder="Search Swiss news, cantons, CVEs, ransomware groups, phishing…" autocomplete="off"><div id="sres"></div><p class="hint" style="margin:10px 0 0">↑ ↓ to move · Enter to open · Esc to close</p></dialog>
 <dialog id="gdlg"><div id="gdlg-body"></div><form method="dialog"><button class="more">Close</button></form></dialog>
 <button id="totop" aria-label="Back to top" title="Back to top">↑</button>
-<script src="guides.js?v=202612302000"></script><script src="app.js?v=202612302000"></script>
+<script src="guides.js?v=202701011200"></script><script src="app.js?v=202701011400"></script>
 <script data-goatcounter="https://thethreatwatch.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="xmas.js?v=202612302030" defer></script><style>.landed{outline:2px solid #f59e0b;outline-offset:14px;border-radius:8px}</style>
 <script>

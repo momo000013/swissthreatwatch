@@ -76,3 +76,6 @@ nav#nav{flex-wrap:wrap;min-width:0}
 .top #sbtn{background:#0f766e;border:1.5px solid #5eead4;color:#fff;font-weight:700;font-size:14.5px;padding:8px 18px;box-shadow:0 0 0 3px color-mix(in srgb,#0f766e 30%,transparent)}.top #sbtn:hover{background:#115e59;color:#fff}.top #sbtn span{display:inline}.top #sbtn:focus-visible{outline:2px solid #5eead4;outline-offset:3px}
 
 .navbtn.dash{border-color:var(--violet);color:var(--violet);background:color-mix(in srgb,var(--violet) 14%,transparent);font-weight:600}
+/* choix de la langue */
+.top .lang{border:0;padding:0;margin:0;background:none;font:inherit}.top .lang>button{padding:0 6px;border:0}.top .lang .ddm a{font:500 13px var(--sans)}.top .lang .ddm{left:auto;right:0;min-width:130px}.lang .ddm a[aria-current]{color:var(--text);background:var(--panel2)}
+@media (min-width:1351px){html:not([lang=en]) .top nav#nav>a,html:not([lang=en]) .top .dd>button{font-size:12.5px;padding:0 4px!important}html:not([lang=en]) .top .sbtn kbd{display:none}html:not([lang=en]) .top #sbtn{padding-left:12px;padding-right:12px}}

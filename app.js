@@ -4,7 +4,8 @@ const EW = 'https://exploitwatch.net', AI = 'https://aithreatwatch.net';
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
-const fmt = n => n == null ? '–' : Number(n).toLocaleString('en-GB');
+const LOC = window.LOC || 'en-GB', TT = window.TR || (s => s);   // pages /fr/, /de/ et /it/ : lang.js
+const fmt = n => n == null ? '–' : Number(n).toLocaleString(LOC);
 const CV = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const CAT = {incident: 'Incident', claim: 'Claimed · not confirmed', law: 'Law enforcement', advisory: 'Advisory', threat: 'Threat intel', policy: 'Policy', other: 'Other'};
 const CANTONS = {AG: 'Aargau', AI: 'Appenzell I.', AR: 'Appenzell A.', BE: 'Bern', BL: 'Basel-Land', BS: 'Basel-Stadt', FR: 'Fribourg', GE: 'Geneva', GL: 'Glarus', GR: 'Graubünden', JU: 'Jura', LU: 'Lucerne', NE: 'Neuchâtel', NW: 'Nidwalden', OW: 'Obwalden', SG: 'St. Gallen', SH: 'Schaffhausen', SO: 'Solothurn', SZ: 'Schwyz', TG: 'Thurgau', TI: 'Ticino', UR: 'Uri', VD: 'Vaud', VS: 'Valais', ZG: 'Zug', ZH: 'Zurich'};
@@ -42,9 +43,9 @@ function ago(iso) {
    pour que « aucun incident » ne soit jamais confondu avec « collecte arrêtée » */
 const LATE_H = 2;
 const isLate = () => !!(D && D.generated) && Date.now() - Date.parse(D.generated) > LATE_H * 3600e3;
-const lateWhen = () => new Date(D.generated).toLocaleString('en-GB', {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
+const lateWhen = () => new Date(D.generated).toLocaleString(LOC, {day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit'});
 const emptyOrLate = msg => isLate() ? `<div class="empty"><b>Data late</b>: last update ${lateWhen()}. ${msg} (in the data we have)</div>` : `<div class="empty">${msg}</div>`;
-const dshort = iso => new Date(iso).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'});
+const dshort = iso => new Date(iso).toLocaleDateString(LOC, {day: 'numeric', month: 'short'});
 const kpi = (l, v, s = '', c = 'var(--violet)') => `<div class="kpi" style="--c:${c}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`;
 function hbars(rows) {
   if (!rows || !rows.length) return '<div class="empty">No data</div>';
@@ -56,7 +57,7 @@ function delta(cur, prev) {
   const d = cur - prev; if (!d) return '<span class="delta off">=</span>';
   return `<span class="delta ${d > 0 ? 'up' : 'down'}">${d > 0 ? '▲' : '▼'} ${Math.abs(d)}</span>`;
 }
-function barChart(el, labels, stacks, colors, {h = 180, yfmt = v => v} = {}) {
+function barChart(el, labels, stacks, colors, {h = 180, yfmt = v => v, ref = 0} = {}) {
   const W = 760, H = h, pl = 34, pb = 22, pt = 8, n = labels.length;
   const tot = labels.map((_, i) => stacks.reduce((a, s) => a + (s[i] || 0), 0));
   const max = Math.max(...tot, 1) * 1.1, bw = (W - pl) / n;
@@ -69,9 +70,10 @@ function barChart(el, labels, stacks, colors, {h = 180, yfmt = v => v} = {}) {
   labels.forEach((lab, i) => {
     let y = H - pb;
     stacks.forEach((s, j) => { const v = s[i] || 0, bh = (H - pb - pt) * v / max; y -= bh;
-      if (v) g += `<rect x="${pl + i * bw + bw * .15}" y="${y}" width="${bw * .7}" height="${bh}" rx="2" fill="${colors[j]}"><title>${esc(lab)} : ${yfmt(+v.toFixed(3))}</title></rect>`; });
+      if (v) g += `<rect x="${pl + i * bw + bw * .15}" y="${y}" width="${bw * .7}" height="${bh}" rx="2" fill="${typeof colors[j] === 'function' ? colors[j](i) : colors[j]}"><title>${esc(lab)} : ${yfmt(+v.toFixed(3))}</title></rect>`; });
     if (i % Math.ceil(n / 8) === 0) g += `<text x="${pl + i * bw + bw / 2}" y="${H - 6}" text-anchor="middle">${esc(lab)}</text>`;
   });
+  if (ref) { const y = H - pb - (H - pb - pt) * ref / max; g += `<line x1="${pl}" x2="${W}" y1="${y}" y2="${y}" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"><title>Usual level: ${yfmt(+ref.toFixed(2))}</title></line>`; }
   el.innerHTML = `<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
 }
 const sevC = v => v >= 9 ? 'crit' : v >= 7 ? 'high' : '';
@@ -106,7 +108,7 @@ function openCount(label, value, rows, more, moreTxt, note = '') {
     d = document.createElement('dialog'); d.id = 'cnt-dlg'; d.setAttribute('aria-labelledby', 'cnt-h'); document.body.appendChild(d);
     d.addEventListener('click', e => { if (e.target === d || e.target.closest('a[href^="#"],.cnt-x')) d.close(); });
   }
-  const li = r => `<li><time>${new Date(r[0]).toLocaleDateString('en-GB', {day: '2-digit', month: 'short'})}</time><div>${/^https?:/.test(r[1]) ? `<a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[2])}</a>` : `<b>${esc(r[2])}</b>`}<span>${esc(r[3])}</span></div></li>`;
+  const li = r => `<li><time>${new Date(r[0]).toLocaleDateString(LOC, {day: '2-digit', month: 'short'})}</time><div>${/^https?:/.test(r[1]) ? `<a href="${esc(r[1])}" target="_blank" rel="noopener">${esc(r[2])}</a>` : `<b>${esc(r[2])}</b>`}<span>${esc(r[3])}</span></div></li>`;
   const draw = () => {
     d.innerHTML = `<button class="cnt-x" type="button" aria-label="Close">✕</button><h3 id="cnt-h">${esc(label)}: ${esc(value)}</h3>${note ? `<p class="hint">${esc(note)}</p>` : ''}
       ${rows.length ? `<ol>${rows.slice(0, n).map(li).join('')}</ol>` : '<p class="hint">Nothing counted in this period.</p>'}
@@ -120,7 +122,7 @@ function countLists(s30, rw, cf, ph) {
   const story = c => [c.first, c.link, c.title, (c.sources || []).map(SRC).slice(0, 3).join(', ')], byDate = (a, b) => b[0].localeCompare(a[0]);
   const dom = ((D.phishing || {}).items || []).filter(x => x.scope === 'ch'), days = (cf.series || []).slice(-30).reverse();
   return [
-    [s30.filter(c => c.category === 'incident').map(story).sort(byDate), 'register.html', 'Register of attacks'],
+    [s30.filter(c => c.category === 'incident').map(story).sort(byDate), '/register.html', 'Register of attacks'],
     rw.last30 && [rw.last30.map(x => [x.when, '', x.group, x.sector && !/^not\s/i.test(x.sector) ? x.sector : 'sector not stated']), '#ransomware', 'Ransomware section', 'Claims by the gangs, not confirmed. Victims are never named here.'],
     [s30.filter(c => c.official).map(story).sort(byDate), '#incidents', 'All Swiss stories'],
     dom.length && [dom.map(x => [x.first, '', x.domain, `${x.brand} · first seen`]), '#phishing', 'Phishing section', dom.length < ph.active ? `The ${dom.length} most recent of ${fmt(ph.active)} are listed here. Do not visit these addresses.` : 'Do not visit these addresses.'],
@@ -396,11 +398,15 @@ function renderVulns() {
 }
 
 /* ---------- web et malware ---------- */
+let CFDAYS = 30;
 function renderWeb() {
-  const cf = D.cloudflare || {}, s = (cf.series || []).slice(-60);
+  const cf = D.cloudflare || {}, s = (cf.series || []).slice(-CFDAYS), usual = cf.median || 0;
   if (cf.ok && s.length) {
-    $('#cf-big').innerHTML = `<b>${(cf.share30 ?? 0).toFixed(2)} %</b> of the world’s mitigated web attacks · 30 days · <span class="off">#${cf.rank30 ?? '–'} worldwide</span>`;
-    barChart($('#chart-cf'), s.map(x => dshort(x.date)), [s.map(x => +(x.share || 0).toFixed(3))], [CV('--violet2')], {h: 200, yfmt: v => v + ' %'});
+    const avg = s.reduce((a, x) => a + (x.share || 0), 0) / s.length, odd = s.filter(x => x.unusual);
+    $('#cf-big').innerHTML = CFDAYS === 30 ? `<b>${(cf.share30 ?? avg).toFixed(2)} %</b> of the world’s mitigated web attacks · 30 days · <span class="off">#${cf.rank30 ?? '–'} worldwide</span>`
+      : `<b>${avg.toFixed(2)} %</b> of the world’s mitigated web attacks · ${s.length} days · <span class="off">daily average</span>`;
+    barChart($('#chart-cf'), s.map(x => dshort(x.date)), [s.map(x => +(x.share || 0).toFixed(3))], [i => CV(s[i].unusual ? '--amber' : '--violet2')], {h: 200, yfmt: v => v + ' %', ref: usual});
+    $('#cf-odd').textContent = (usual ? `Usual level: ${usual.toFixed(2)} % · ` : '') + (odd.length ? `${odd.length} unusual day${odd.length > 1 ? 's' : ''}: ${odd.map(x => dshort(x.date)).join(', ')}` : 'No unusual day in this period.');
   } else $('#chart-cf').innerHTML = '<div class="empty">Temporarily unavailable.</div>';
   const tf = (D.threatfox || {}).swiss || [], fam = {};
   tf.forEach(x => { fam[x.malware] = (fam[x.malware] || 0) + 1; });
@@ -507,7 +513,7 @@ function renderNow() {
 function renderBreaches() {
   const b = D.breaches || {}, rows = b.rows || [];
   if (!b.ok || !rows.length) { $('#breaches').hidden = true; $('#nav a[href="#breaches"]').hidden = true; return; }
-  const day = s => s ? new Date(s).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}) : '–';
+  const day = s => s ? new Date(s).toLocaleDateString(LOC, {day: 'numeric', month: 'short', year: 'numeric'}) : '–';
   $('#br-table').innerHTML = `<thead><tr><th>Organisation</th><th class="num">Accounts</th><th>Data exposed</th><th class="num">Breach date</th></tr></thead><tbody>${
     rows.map(r => `<tr><td><a href="https://haveibeenpwned.com/Breach/${encodeURIComponent(r.name)}" target="_blank" rel="noopener"><b>${esc(r.title)}</b></a>${r.sensitive ? ' <span class="tag" title="Marked sensitive by Have I Been Pwned: its public search does not show who is affected">sensitive</span>' : ''}<div class="desc">${esc(r.domain)}</div></td>
     <td class="num"><b>${fmt(r.count)}</b></td><td class="desc">${esc(r.classes.slice(0, 5).join(', '))}${r.classes.length > 5 ? ` +${r.classes.length - 5}` : ''}</td><td class="num">${day(r.breach_date)}</td></tr>`).join('')}</tbody>`;
@@ -560,8 +566,8 @@ function renderOfcs() {
   card.hidden = !o.ok;
   if (!o.ok) return;
   const rows = o.months.slice(-12);
-  const mlabel = k => new Date(k + '-01T12:00:00Z').toLocaleDateString('en-GB', {month: 'short', year: '2-digit'});
-  const ml = k => new Date(k + '-01T12:00:00Z').toLocaleDateString('en-GB', {month: 'long', year: 'numeric'});
+  const mlabel = k => new Date(k + '-01T12:00:00Z').toLocaleDateString(LOC, {month: 'short', year: '2-digit'});
+  const ml = k => new Date(k + '-01T12:00:00Z').toLocaleDateString(LOC, {month: 'long', year: 'numeric'});
   const prev = o.months.length > 1 ? o.months[o.months.length - 2].count : null;
   $('#ofcs-sum').innerHTML = `<b>${fmt(o.last.count)}</b> attacks reported in ${ml(o.last.month)}${prev != null ? ` ${delta(o.last.count, prev)} vs the month before` : ''}.`;
   barChart($('#chart-ofcs'), rows.map(r => mlabel(r.month)), [rows.map(r => r.count)], [CV('--violet')], {h: 200});
@@ -573,9 +579,10 @@ function renderAll() {
   [renderHead, renderNow, renderTicker, renderAttacks, renderStealers, renderBreaches, renderNotes, renderCantons, renderMonths, renderFeed, renderAI, renderRansomware, renderPhishing, renderExposure, renderVulns, renderWeb, renderOfcs, openFromUrl].forEach(safe);
 }
 $$('#period button').forEach(b => b.onclick = () => { PERIOD = +b.dataset.v; $$('#period button').forEach(x => x.classList.toggle('on', x === b)); renderCantons(); });
+$$('#cf-days button').forEach(b => b.onclick = () => { CFDAYS = +b.dataset.v; $$('#cf-days button').forEach(x => x.classList.toggle('on', x === b)); if (D) renderWeb(); });
 $$('#metric button').forEach(b => b.onclick = () => { METRIC = b.dataset.v; $$('#metric button').forEach(x => x.classList.toggle('on', x === b)); renderCantons(); });
 $$('#f-kind button').forEach(b => b.onclick = () => { KIND = b.dataset.v; LIM = 7; renderFeed(); });
-fetch('cantons.json').then(r => r.json()).then(j => { CMAP = j; if (D) renderCantons(); }).catch(() => {});
+fetch('/cantons.json').then(r => r.json()).then(j => { CMAP = j; if (D) renderCantons(); }).catch(() => {});
 Promise.all([
   fetch(EW + '/swiss.json', {cache: 'no-cache'}).then(r => r.json()),
   fetch(AI + '/summary.json', {cache: 'no-cache'}).then(r => r.json()).catch(() => null),
@@ -588,7 +595,7 @@ Promise.all([
   f.addEventListener('submit', e => {
     e.preventDefault();
     const em = f.email.value.trim(), ws = $$('input[name=w]', f).filter(x => x.type === 'hidden' || x.checked).map(x => x.value);
-    if (!em || !ws.length) { alert('Choose at least one newsletter.'); return; }
+    if (!em || !ws.length) { alert(TT('Choose at least one newsletter.')); return; }
     ws.forEach(u => { const d = new FormData(); d.append('email', em); d.append('tag', 'swissthreatwatch'); d.append('embed', '1');
       fetch('https://buttondown.com/api/emails/embed-subscribe/' + u, {method: 'POST', body: d, mode: 'no-cors'}).catch(() => {}); });
     f.hidden = true; $('#nlok').hidden = false;
